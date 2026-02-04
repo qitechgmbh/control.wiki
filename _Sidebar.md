@@ -44,3 +44,8 @@
 
 ## 🏭 Machines
 - [Laser DRE](Laser-DRE)
+
+## 🐧 NixOS
+- [Overview](NixOS-Overview)
+- [Quick Start](NixOS-Quick-Start)
+- [Implementation Details](NixOS-Details)
