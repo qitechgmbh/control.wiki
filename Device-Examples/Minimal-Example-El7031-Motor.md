@@ -87,13 +87,13 @@ After wiring, your module should look like **Figure 1**.
 ---
 
 #### **Figure 1 — EK1100 Minimal Wiring**
-<img src="../assets/ek1100.jpeg" width="400">
+<img src="assets/ek1100.jpeg" width="400">
 
 ---
 
 #### **Figure 2 — EL7031-0030 Terminal**
 
-<img src="../assets/EL7031_0030.jpg" width="300">
+<img src="assets/EL7031_0030.jpg" width="300">
 
 Slide the EL7031-0030 onto the right side of the EK1100 until it locks.
 The EtherCAT E-Bus and power contacts connect automatically — **no wiring required**.
@@ -101,12 +101,12 @@ The EtherCAT E-Bus and power contacts connect automatically — **no wiring requ
 ---
 
 #### **Figure 3 — Motor**
-<img src="../assets/motor.jpg" width="300">
+<img src="assets/motor.jpg" width="300">
 
 ---
 
 #### **Figure 4 — Motor Wiring**
-<img src="../assets/motor_wiring.jpg" width="300">
+<img src="assets/motor_wiring.jpg" width="300">
 
 Now the motor is wired via the pins 4, 5, 12, 13 on the EL7031-0030.
 
@@ -114,7 +114,7 @@ Now the motor is wired via the pins 4, 5, 12, 13 on the EL7031-0030.
 
 #### **Figure 5 — EL7031 Integration Connected**
 
-<img src="../assets/EL7031_0030_connected.jpg" width="400">
+<img src="assets/EL7031_0030_connected.jpg" width="400">
 
 That's what the pin should look like.
 

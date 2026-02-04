@@ -75,7 +75,7 @@ Perform the following wiring on the Ethernet-Switch:
 2. Black wire (0V) → RPS-
  
 #### **Figure 1 —**
-<img src="../assets/WAGO750_402_switch.JPG" width="400">
+<img src="assets/WAGO750_402_switch.JPG" width="400">
 
 ---
 
@@ -86,7 +86,7 @@ Wire the **750-354 EtherCAT Coupler** to the power supply
 2. yellow (0V)
 
 #### **Figure 2 —**
-<img src="../assets/WAGO750_402_coupler.JPG" width="400">
+<img src="assets/WAGO750_402_coupler.JPG" width="400">
 
 ---
 
@@ -105,7 +105,7 @@ Perform the next wiring Steps:
 5. Yellow wire (0V) from **750-354 EtherCAT Coupler** → **Terminal 7**
 
 #### **Figure 3 — Wiring**
-<img src="../assets/WAGO750_402_power_terminal.JPG" width="400">
+<img src="assets/WAGO750_402_power_terminal.JPG" width="400">
 
 ---
 
@@ -116,7 +116,7 @@ Slide the **750-402 EtherCAT Terminal** onto to **right side of the 750-602 Ethe
 Wire from the **24V DC Lab Adapter** → **Terminal 1**
 
 #### **Figure 4 — Wiring**
-<img src="../assets/WAGO750_402_terminal.JPG" width="400">
+<img src="assets/WAGO750_402_terminal.JPG" width="400">
 
 ## 3.6 750-600 Final Assemly
 
@@ -125,7 +125,7 @@ Slide the **750-600 EtherCAT Endmodule** onto to **right side of the 7750-402 Et
 No wiring is required
 
 #### **Figure 5 — 750-402 + 750-600 Connected**
-<img src="../assets/WAGO750_402_end_modul.JPG" width="400">
+<img src="assets/WAGO750_402_end_modul.JPG" width="400">
 
 ## 3.7 Power & Etherneet 
 
@@ -140,7 +140,7 @@ Use a standard LAN cable to connect to your PC → **852-1322 Ethernet-Switch**
 And another from **852-1322 Ethernet-Switch** → **750-354 EtherCAT Coupler**
 
 #### **Figure 6 — Ethernet**
-<img src="../assets/WAGO750_402_ethernet.JPG" width="400">
+<img src="assets/WAGO750_402_ethernet.JPG" width="400">
 
 ## 4. Software Setup
 

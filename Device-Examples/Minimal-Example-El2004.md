@@ -89,7 +89,7 @@ After wiring, your module should look like **Figure 1**.
 ---
 
 #### **Figure 1 — EK1100 Minimal Wiring**
-<img src="../assets/ek1100.jpeg" width="400">
+<img src="assets/ek1100.jpeg" width="400">
 
 
 ---
@@ -100,14 +100,14 @@ Slide the EL2004 onto the **right side of the EK1100** until it locks.
 The EtherCAT E-Bus and power contacts connect automatically — **no wiring required**.
 
 #### **Figure 2 — EL2004 Terminal**
-<img src="../assets/el2004.jpeg" width="400">
+<img src="assets/el2004.jpeg" width="400">
 
 ---
 
 ### 3.4 Final Assembled Setup
 
 #### **Figure 3 — EK1100 + EL2004 Connected**
-<img src="../assets/complete.jpeg" width="400">
+<img src="assets/complete.jpeg" width="400">
 
 ---
 
@@ -117,14 +117,14 @@ The EtherCAT E-Bus and power contacts connect automatically — **no wiring requ
 Connect the 24 V adapter to the hollow plug used earlier.
 **Example AC/DC Adapter (Figure 4):**
 
-<img src="../assets/adapter.jpeg" width="400">
+<img src="assets/adapter.jpeg" width="400">
 
 
 #### Ethernet  
 Use a standard LAN cable to connect your PC → EK1100.
 The final powered up and connected setup should look like this:
 
-<img src="../assets/power.jpeg" width="400">
+<img src="assets/power.jpeg" width="400">
 
 ---
 

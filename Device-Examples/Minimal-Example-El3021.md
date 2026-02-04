@@ -60,7 +60,7 @@ After wiring, your module should look like **Figure 1**.
 ---
 
 #### **Figure 1 — EK1100 Minimal Wiring**
-<img src="../assets/ek1100.jpeg" width="400">
+<img src="assets/ek1100.jpeg" width="400">
 
 
 ---
@@ -72,7 +72,7 @@ The EtherCAT E-Bus and power contacts connect automatically.
 Then you need to wire the adjustable power supply to the EL3021.
 
 #### **Figure 2 — EL3021 Terminal**
-<img src="../assets/EL3021.jpg" width="400">
+<img src="assets/EL3021.jpg" width="400">
 
 1. Wire ⊕ to **Terminal 1**
 2. Wire ⊖ to **Terminal 2**
@@ -81,7 +81,7 @@ Then you need to wire the adjustable power supply to the EL3021.
 ### 3.4 Final Assembled Setup
 
 #### **Figure 3 — EK1100 + EL3021 Connected**
-<img src="../assets/EK1100+EL3021.jpg" width="400">
+<img src="assets/EK1100+EL3021.jpg" width="400">
 
 ---
 
@@ -92,14 +92,14 @@ Connect the 24 V adapter to the hollow plug used earlier.
 
 #### Example AC/DC Adapter (Figure 4):
 
-<img src="../assets/adapter.jpeg" width="400">
+<img src="assets/adapter.jpeg" width="400">
 
 
 ### 3.5.2 Ethernet  
 Use a standard LAN cable to connect your PC → EK1100.
 The final powered up and connected setup should look like this:
 
-<img src="../assets/EL3021_power+eth.jpg" width="400">
+<img src="assets/EL3021_power+eth.jpg" width="400">
 
 ---
 
