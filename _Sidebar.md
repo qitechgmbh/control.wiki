@@ -50,4 +50,4 @@
 
 ## 📚 Resources
 - [Hardware Examples](Hardware-Examples)
-- [NixOS Docs](https://github.com/qitechgmbh/control/tree/master/docs/nixos)
+- [NixOS Docs](NixOS-Overview)
