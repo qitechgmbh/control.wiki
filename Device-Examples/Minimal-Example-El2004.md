@@ -47,7 +47,7 @@ It represents the simplest possible hardware interaction in the system:
 
 ### 3.1 Schematic
 
-![](../assets/schematic.png)
+![](assets/schematic.png)
 
 ---
 
@@ -68,7 +68,7 @@ Working on live EtherCAT terminals can cause serious damage or electrical shock.
 2. Insert the stripped wire into the round opening.  
 3. Remove the screwdriver — the spring clamp locks the wire.
 
-![](../assets/wiring.png)
+![](assets/wiring.png)
 
 ---
 
@@ -175,7 +175,7 @@ Once the backend + frontend are running, you should see:
 - EK1100 Coupler
 
 - EL2004 Digital Output Terminal
-![](../assets/discovery.png)
+![](assets/discovery.png)
 
 Steps:
 
@@ -183,12 +183,12 @@ Steps:
 
 - Select TestMachine V1
  
-![](../assets/setmachine.png)
+![](assets/setmachine.png)
 
 
 - Enter a serial number (use the same for EK1100 + EL2004)
 
-![](../assets/serserial.png)
+![](assets/serserial.png)
 
 - Click Write
 
@@ -198,10 +198,10 @@ Steps:
 Navigate to:
 
 Machines → TestMachine
-![](../assets/machinedetected.png)
+![](assets/machinedetected.png)
 You will see this interface:
 
-![](../assets/machinecontrol.png)
+![](assets/machinecontrol.png)
 
 **You can now toggle the four digital outputs of the EL2004.**
 

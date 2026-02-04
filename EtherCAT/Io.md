@@ -2,7 +2,7 @@
 The IO abstraction types create a device-agnostic interface between the machine logic and the devices.
 With this possibility, different functionalities can be virtually routed to different devices if they match the IO type.
 
-![](../assets/io-layer-example.jpg)
+![](assets/io-layer-example.jpg)
 
 A hypothetical functionality "XY" needs three digital outputs. On a logical level, it's not important which devices these are; they just have to be digital output devices.
 The digital output devices can still have different electrical characteristics which might be important for the application but are not relevant for the machine logic, like direct drive or relay.

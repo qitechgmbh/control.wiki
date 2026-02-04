@@ -1,5 +1,5 @@
 # Architecture Overview
-![](../assets/architecture-overview.png)
+![](assets/architecture-overview.png)
 
 ## The Application is Split Into 3 Main Layers
 - **Electron**: Electron frontend

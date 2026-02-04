@@ -68,7 +68,7 @@ Working on live EtherCAT terminals can cause serious damage or electrical shock.
 2. Insert the stripped wire into the round opening.
 3. Remove the screwdriver — the spring clamp locks the wire.
 
-![](../assets/wiring.png)
+![](assets/wiring.png)
 
 ---
 
@@ -195,19 +195,19 @@ This launches the QiTech Control dashboard.
 
 Once the backend + frontend are running, you should see:
 
-![](../assets/UI_start_motor.png)
+![](assets/UI_start_motor.png)
 
 Make sure that under "Assign" → "Machine Assignment"
 the correct serial number is selected (each device should have the same one, here it is 1).
 Under "Machine" select your new Machine however you named it (I named it "TestMotor V1"), else it will detect that there is something connected to it but the connection won't work.
 
-![](../assets/machine_assigment_motor.png)
+![](assets/machine_assigment_motor.png)
 
 **NOW THE MOTOR SHOULD TURN!**
 
 In the interface "TestMotor" on the left side, you can now control the motor (its state and its speed).
 
-![](../assets/UI_motor.png)
+![](assets/UI_motor.png)
 
 ---
 

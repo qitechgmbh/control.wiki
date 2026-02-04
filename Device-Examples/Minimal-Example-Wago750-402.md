@@ -48,7 +48,7 @@ Displaying the Digital Inputs using the QiTech Control Dashboard.
 
 ### 3.1 Schematic
 
-![](../assets/WAGO750_402_schematic.png)
+![](assets/WAGO750_402_schematic.png)
 
 ---
 
@@ -61,7 +61,7 @@ Working on live EtherCAT terminals can cause serious damage or electrical shock.
 2. Insert the stripped wire into the round opening.  
 3. Remove the screwdriver — the spring clamp locks the wire.
 
-![](../assets/wiring.png)
+![](assets/wiring.png)
 
 ---
 
@@ -190,7 +190,7 @@ Once the backend + frontend are running, you should see:
 
 - wago module (Digital Input Terminal)
 
-![](../assets/WAGO750_402_discovery.png)
+![](assets/WAGO750_402_discovery.png)
 
 Steps:
 
@@ -198,12 +198,12 @@ Steps:
 
 - Select Digital Input Machine V1
  
-![](../assets/WAGO750_402_setmachine.png)
+![](assets/WAGO750_402_setmachine.png)
 
 
 - Enter a serial number except for 0
 
-![](../assets/WAGO750_402_serserial.png)
+![](assets/WAGO750_402_serserial.png)
 
 - Click Write
 
@@ -212,18 +212,18 @@ Navigate to:
 
 Machines → DigitalInputMachine
 
-![](../assets/WAGO750_402_machinedetected.png)
+![](assets/WAGO750_402_machinedetected.png)
 
 You will see this interface:
 
-![](../assets/WAGO750_402_machinecontrol1.png)
+![](assets/WAGO750_402_machinecontrol1.png)
 
 Now you can apply a Voltage of the Range of 15V-30V (+24V recommended) from the DC lab power supply to the Terminal.
 The Terminal can read the digital input, which is signaled by the LED on the Terminal and should be displayed in the Control software.
 
 In our example it lights up the first LED
 
-![](../assets/WAGO750_402_machinecontrol2.png)
+![](assets/WAGO750_402_machinecontrol2.png)
 
 ## 6. References
 This guide incorporates information from official WAGO documentation.

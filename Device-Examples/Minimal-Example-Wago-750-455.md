@@ -49,7 +49,7 @@ Working on live EtherCAT modules can cause serious damage or electrical shock.
 2. Insert the stripped wire into the round opening.
 3. Remove the screwdriver — the spring clamp locks the wire.
 
-![](../assets/wiring.png)
+![](assets/wiring.png)
 
 ---
 

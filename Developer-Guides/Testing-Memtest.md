@@ -18,7 +18,7 @@ We already have USB-Sticks flashed with memtest though.
 
 It works if the screen looks something like this:
 
-![](../assets/Memtest86_v83p.png)
+![](assets/Memtest86_v83p.png)
 
 Simply let it do one Pass ~20 minutes and shutdown and unplug usb stick afterwards
 

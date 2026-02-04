@@ -1,5 +1,5 @@
 # Control Loop
-![Diagram](../assets/control-loop.png)
+![Diagram](assets/control-loop.png)
 
 ## TX/RX
 The control loop starts with the TX/RX handled by Ethercrab. It sends the EtherCat frome to all devices and waits for recieval.

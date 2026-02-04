@@ -41,11 +41,11 @@ EL3001 is a 1-channel analog input device.
 
 #### Process data overview in TwinCAT
 
-![PDO EL3001 in TwinCat](../assets/pdo-el3001-twincat.jpeg)
+![PDO EL3001 in TwinCat](assets/pdo-el3001-twincat.jpeg)
 
 #### Analysis
 
-![PDO EL3001](../assets/pdo-el3001.jpg)
+![PDO EL3001](assets/pdo-el3001.jpg)
 
 It just uses the RxPdo assignment.
 
@@ -162,10 +162,10 @@ impl PdoPreset<EL3001TxPdo, EL3001RxPdo> for EL3001PredefinedPdoAssignment {
 EL2024 is a 4-channel digital output (relay) device.
 
 #### Process data overview in TwinCAT
-![PDO EL2024 in TwinCat](../assets/pdo-el2024-twincat.jpeg)
+![PDO EL2024 in TwinCat](assets/pdo-el2024-twincat.jpeg)
 
 #### Analysis
-![PDO EL2024](../assets/pdo-el2024.jpg)
+![PDO EL2024](assets/pdo-el2024.jpg)
 
 It uses the RxPdo assignment and does not support CoE, since no custom assignment and no preferred PDO assignments.
 
@@ -219,10 +219,10 @@ impl TxPdoObject for BoolPdoObject {
 EL2521 is a 1-channel pulse train output device. It can generate digital pulses in different frequencies (not PWM, more like PFM) (output). It also has a counter which counts the pulses generated (input).
 
 #### Process data overview in TwinCAT
-![PDO EL2521 in TwinCat](../assets/pdo-el2521-twincat.jpeg)
+![PDO EL2521 in TwinCat](assets/pdo-el2521-twincat.jpeg)
 
 #### Analysis
-![PDO EL2521](../assets/pdo-el2521.jpg)
+![PDO EL2521](assets/pdo-el2521.jpg)
 
 It uses both TxPdo and RxPdo assignment.
 The pulse train output, status and encoder status and control is split into different PDO objects. Sometimes there is a compact variant of a PDO object available.

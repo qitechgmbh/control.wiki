@@ -26,7 +26,7 @@ The EL3021 Analog Input example demonstrates how to measure analog current on a 
 ## 3. Hardware Setup
 
 ### 3.1 Schematic
-![](../assets/EL3021_schematic.png)
+![](assets/EL3021_schematic.png)
 The 24V supply powers the EL2004, while the adjustable power supply generates the analog input signal for the EL3021.
 
 #### ⚠️ Safety Warning  
@@ -39,7 +39,7 @@ Working on live EtherCAT terminals can cause serious damage or electrical shock.
 2. Insert the stripped wire into the round opening.  
 3. Remove the screwdriver — the spring clamp locks the wire.
 
-![](../assets/wiring.png)
+![](assets/wiring.png)
 
 ---
 
@@ -145,26 +145,26 @@ This launches the QiTech Control dashboard.
 
 ### 5.1 Assigning Devices in the Dashboard
 Once both backend and frontend are running, the Setup -> EtherCat page should look something like this:
-![](../assets/EL3021_overview.png)
+![](assets/EL3021_overview.png)
 Listing the EK1100 and the EL3021.
 
 To assign the two devices to a machine, click "Assign" on both devices. This should open the following pop-up modal:
 
 **EK1100**
-![](../assets/EL3021_assign.png)
+![](assets/EL3021_assign.png)
 1. Select "AnalogTest V1" under "Machine"
 2. Choose a serial number to uniquely identify the machine (1 in this example)
 3. Under "Device Role" select "0 - Bus Coupler"
 
 **EL3021**
-![](../assets/EL3021_assign2.png)
+![](assets/EL3021_assign2.png)
 1. Select "AnalogTest V1" under "Machine"
 2. Use the same serial number you chose for the EK1100
 3. Under "Device Role" select "1 - EL3021"
 ---
 The machine is now configured.
 A new Tab "AnalogTest" should appear in the right sidebar. Clicking that tab should show the machine control interface:
-![](../assets/EL3021_control.png)
+![](assets/EL3021_control.png)
 Results should show the current measured by the analog input - the current set on the adjustable power supply.
 
 
