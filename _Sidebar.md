@@ -44,8 +44,10 @@
 
 ## 🏭 Machines
 - [Laser DRE](Laser-DRE)
+- [All Machines](QiTech-Machines)
 
-## 🐧 NixOS
-- [Overview](NixOS-Overview)
-- [Quick Start](NixOS-Quick-Start)
-- [Implementation Details](NixOS-Details)
+---
+
+## 📚 Resources
+- [Hardware Examples](Hardware-Examples)
+- [NixOS Docs](https://github.com/qitechgmbh/control/tree/master/docs/nixos)

@@ -6,9 +6,19 @@ QiTech Control is a real-time industrial control software designed for EtherCAT-
 
 ## Quick Start
 
-- **New Users**: Start with the [Getting Started](Getting-Started) guide
-- **Developers**: Review the [Developer Guides](#developer-guides) section
-- **Machine Configuration**: Learn how to [Add a Machine](Adding-A-Machine)
+**For New Users:**
+- Start with the [Getting Started](Getting-Started) guide to set up your development environment
+- Follow a [Hardware Example](Hardware-Examples) tutorial for hands-on learning
+- Understand the [Architecture Overview](Architecture-Overview) to grasp system design
+
+**For Developers:**
+- Review [Code Style Backend](Code-Style-Backend) for Rust conventions
+- Learn how to [Add a Machine](Adding-A-Machine) configuration
+- Explore the [REST API](Rest-Api) reference for integration
+
+**For Machine Operators:**
+- View the [QiTech Machines](QiTech-Machines) catalog
+- Check [Troubleshooting](Troubleshooting) for common issues
 
 ## Documentation
 
