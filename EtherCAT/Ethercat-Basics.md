@@ -71,4 +71,4 @@ There are mainly three different addressing modes but they have multiple names:
 
 ## Device Configuration (CoE)
 Some device support can be configured before operational. We can configure the process data schema, metedata about connected sensors, operation modes, limits, and more.
-[Read how to configure devices with Ethercat HAL](Coe.md)
+[Read how to configure devices with Ethercat HAL](Coe)

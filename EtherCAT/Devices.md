@@ -37,14 +37,14 @@ Here is a checklist of what we need to implement:
   - implement `Configuration` trait
   - field `pdo_assignment` of type `EL0000PredefinedPdoAssignment`
   - fields for the configuration parameters
-- [Device Identification Adresses](../System-Features/Identification.md)
+- [Device Identification Adresses](Identification)
 
 These are helpful resources:
 - Other implementations of similar devices
 - Configuration Values: the official datasheet
-- Configuration Implementation: [Docs](Coe.md)
+- Configuration Implementation: [Docs](Coe)
 - PDO Schema: The "Process Data" tab in the TwinCAT Software by Beckhoff
-- PDO Implementation: [Docs](Pdo.md)
+- PDO Implementation: [Docs](Pdo)
 - Identification: Attach the device and read the identity values with QiTech Control in the "Setup > EtherCAT > Devices" tab
 
 ESI Files are not needed but could be an alternative reference, though not a very readable one.

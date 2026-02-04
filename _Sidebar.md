@@ -2,45 +2,45 @@
 
 ---
 
-## 🏗️ [Architecture](Architecture)
-- [Overview](Architecture/Architecture-Overview)
-- [Control Loop](Architecture/Control-Loop)
-- [Threading](Architecture/Threading)
-- [Actors](Architecture/Actors)
+## 🏗️ Architecture
+- [Overview](Architecture-Overview)
+- [Control Loop](Control-Loop)
+- [Threading](Threading)
+- [Actors](Actors)
 
-## 🔌 [EtherCAT](EtherCAT)
-- [Basics](EtherCAT/Ethercat-Basics)
-- [Devices](EtherCAT/Devices)
-- [PDO](EtherCAT/Pdo)
-- [CoE](EtherCAT/Coe)
-- [IO](EtherCAT/Io)
-- [Mitsubishi Inverter](EtherCAT/Mitsubishi-Inverter)
-- [Wiring Mitsubishi](EtherCAT/Wiring-Mitsubishi)
+## 🔌 EtherCAT
+- [Basics](Ethercat-Basics)
+- [Devices](Devices)
+- [PDO](Pdo)
+- [CoE](Coe)
+- [IO](Io)
+- [Mitsubishi Inverter](Mitsubishi-Inverter)
+- [Wiring Mitsubishi](Wiring-Mitsubishi)
 
-## ⚙️ [System Features](System-Features)
-- [REST API](System-Features/Rest-Api)
-- [Logging](System-Features/Logging)
-- [Identification](System-Features/Identification)
-- [Troubleshooting](System-Features/Troubleshooting)
+## ⚙️ System Features
+- [REST API](Rest-Api)
+- [Logging](Logging)
+- [Identification](Identification)
+- [Troubleshooting](Troubleshooting)
 
-## 👨‍💻 [Developer Guides](Developer-Guides)
-- [Getting Started](Developer-Guides/Getting-Started)
-- [Adding a Machine](Developer-Guides/Adding-A-Machine)
-- [Code Style](Developer-Guides/Code-Style-Backend)
-- [Performance](Developer-Guides/Performance-Stability)
-- [Testing](Developer-Guides/Testing-Memtest)
-- [Presets](Developer-Guides/Presets)
-- [Xtrem Protocol](Developer-Guides/Xtrem-Protocol)
+## 👨‍💻 Developer Guides
+- [Getting Started](Getting-Started)
+- [Adding a Machine](Adding-A-Machine)
+- [Code Style](Code-Style-Backend)
+- [Performance](Performance-Stability)
+- [Testing](Testing-Memtest)
+- [Presets](Presets)
+- [Xtrem Protocol](Xtrem-Protocol)
 
-## 📝 [Device Examples](Device-Examples)
+## 📝 Device Examples
 **Beckhoff:**
-- [EL2004](Device-Examples/Minimal-Example-El2004)
-- [EL3021](Device-Examples/Minimal-Example-El3021)
-- [EL7031 Motor](Device-Examples/Minimal-Example-El7031-Motor)
+- [EL2004](Minimal-Example-El2004)
+- [EL3021](Minimal-Example-El3021)
+- [EL7031 Motor](Minimal-Example-El7031-Motor)
 
 **WAGO:**
-- [750-455](Device-Examples/Minimal-Example-Wago-750-455)
-- [750-402](Device-Examples/Minimal-Example-Wago750-402)
+- [750-455](Minimal-Example-Wago-750-455)
+- [750-402](Minimal-Example-Wago750-402)
 
-## 🏭 [Machines](Machines)
-- [Laser DRE](Machines/Laser-DRE)
+## 🏭 Machines
+- [Laser DRE](Laser-DRE)

@@ -186,11 +186,11 @@ The module includes wiring error detection. If you see a wiring error flag:
 - EtherCAT configuration guide for Wago systems
 
 ### QiTech Control
-- [Architecture Overview](../Architecture/Architecture-Overview.md)
-- [EtherCAT Basics](../EtherCAT/Ethercat-Basics.md)
-- [Device Documentation](../EtherCAT/Devices.md)
-- [Getting Started Guide](../Developer-Guides/Getting-Started.md)
+- [Architecture Overview](Architecture-Overview)
+- [EtherCAT Basics](Ethercat-Basics)
+- [Device Documentation](Devices)
+- [Getting Started Guide](Getting-Started)
 
 ### Related Examples
-- [Minimal Example — EL3021](Minimal-Example-El3021.md) (Single channel analog input)
-- [Minimal Example — EL2004](Minimal-Example-El2004.md) (Digital output)
+- [Minimal Example — EL3021](Minimal-Example-El3021) (Single channel analog input)
+- [Minimal Example — EL2004](Minimal-Example-El2004) (Digital output)

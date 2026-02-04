@@ -87,16 +87,16 @@ We recommend you to use an Editor with rust-analyzer support like VSCode to spee
 
 To get started with actual hardware, check out these step-by-step tutorials:
 
-- **[LED Control with EL2004](../Device-Examples/Minimal-Example-El2004.md)** - Digital output control, the simplest possible hardware setup
-- **[Analog Input with EL3021](../Device-Examples/Minimal-Example-El3021.md)** - Reading analog current measurements
-- **[Stepper Motor Control with EL7031-0030](../Device-Examples/Minimal-Example-El7031-Motor.md)** - Complete motor control integration with velocity control
+- **[LED Control with EL2004](Minimal-Example-El2004)** - Digital output control, the simplest possible hardware setup
+- **[Analog Input with EL3021](Minimal-Example-El3021)** - Reading analog current measurements
+- **[Stepper Motor Control with EL7031-0030](Minimal-Example-El7031-Motor)** - Complete motor control integration with velocity control
 
 These examples provide complete hardware wiring diagrams and software setup instructions.
 
 
 # More Docs 
 
-- [x] [Architecture & Data Flow](../Architecture/Architecture-Overview.md)
+- [x] [Architecture & Data Flow](Architecture-Overview)
 
   - [x] Example Winder V2
 
@@ -118,8 +118,8 @@ These examples provide complete hardware wiring diagrams and software setup inst
 
 - Server
 
-  - [x] [Threading](../Architecture/Control-Loop.md)
-  - [x] [Logging](../System-Features/Logging.md)
+  - [x] [Threading](Control-Loop)
+  - [x] [Logging](Logging)
   - [ ] Control Loop Setup
     - Control Loop Thread
       - [ ] realtime
@@ -129,8 +129,8 @@ These examples provide complete hardware wiring diagrams and software setup inst
     - Identifying Groups
     - Validating Machines
     - Run Control Loop
-  - [x] [Control Loop](../Architecture/Control-Loop.md)
-  - [x] [Machine/Device Identification](../System-Features/Identification.md)
+  - [x] [Control Loop](Control-Loop)
+  - [x] [Machine/Device Identification](Identification)
   - [ ] Machines
     - When to create a new Machine?
       - Versioning
@@ -152,7 +152,7 @@ These examples provide complete hardware wiring diagrams and software setup inst
 
 - [ ] Control Core
 
-  - [x] [Actors](../Architecture/Actors.md)
+  - [x] [Actors](Actors)
   - [ ] SocketIO
     - Namespaces & Caching
     - Joining leaving namespaces
@@ -164,11 +164,11 @@ These examples provide complete hardware wiring diagrams and software setup inst
 
 - [x] Ethercat HAL
 
-  - [x] [Devices](../EtherCAT/Devices.md)
-  - [x] [Configuration (CoE)](../EtherCAT/Coe.md)
-  - [x] [IO](../EtherCAT/Io.md)
-  - [x] [PDO](../EtherCAT/Pdo.md)
+  - [x] [Devices](Devices)
+  - [x] [Configuration (CoE)](Coe)
+  - [x] [IO](Io)
+  - [x] [PDO](Pdo)
 
-- [x] [Ethercat Basics](../EtherCAT/Ethercat-Basics.md)
+- [x] [Ethercat Basics](Ethercat-Basics)
 
 - [x] [NixOS Operating System](./docs/nixos/README.md)
