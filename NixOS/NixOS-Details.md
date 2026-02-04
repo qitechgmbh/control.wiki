@@ -1,5 +1,3 @@
-# QiTech Control
-
 ## Nix Configuration
 
 This document explains the Nix configuration for the QiTech Control, covering how packages are built, how to use the NixOS module, and local development workflows.

@@ -1,4 +1,3 @@
-# Configuration over EtherCAT (CoE)
 Each EtherCAT has a key-value store that is accessible via SDA register reads and writes.
 
 A value can be a primitive type like `bool`, `u8`, and so on, or an array of values.

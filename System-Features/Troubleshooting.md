@@ -1,5 +1,3 @@
-# Ethercat Tab shows no Ethercat Terminals!
-
 When the Ethercat page does not show any terminals, this can be due to multiple reasons
 
 ## 1: Incorrect Connection of EK1100

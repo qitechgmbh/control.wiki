@@ -1,5 +1,3 @@
-# XTREM Communication Protocol
-
 **Version:** 3.007
 **Device:** XTREM / XTREM-S Weighing Module
 **Standard:** OIML R76:2006 / EN45501:2015 compliant

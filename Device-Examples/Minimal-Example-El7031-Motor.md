@@ -1,4 +1,3 @@
-# Minimal Example — Beckhoff EL7031-0030 Stepper Motor Integration  
 A complete hardware + software walkthrough
 
 ---

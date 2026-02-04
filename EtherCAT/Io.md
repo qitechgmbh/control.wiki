@@ -1,4 +1,3 @@
-# IO Types
 The IO abstraction types create a device-agnostic interface between the machine logic and the devices.
 With this possibility, different functionalities can be virtually routed to different devices if they match the IO type.
 

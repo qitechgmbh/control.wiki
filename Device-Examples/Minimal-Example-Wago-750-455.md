@@ -1,5 +1,3 @@
-# Minimal Example — Analog Input Wago 750-455
-
 ## Table of Contents
 1. [Introduction](#1-introduction)
 2. [Requirements](#2-requirements)

@@ -1,5 +1,3 @@
-# Laser DRE Device Documentation
-
 ## Overview
 The **Laser DRE** is a precision measurement device designed for real-time diameter measurement of rotating objects. It communicates over a **USB Serial interface** using the **Modbus RTU** protocol.
 

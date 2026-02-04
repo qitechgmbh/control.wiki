@@ -1,4 +1,3 @@
-# Performance/Stability Tweaks 
 ## EtherCrab Config
 We set ethercrab to default settings for everything except for RetryBehaviour, so that one unlikely failure doesnt destroy the EtherCAT network.
 

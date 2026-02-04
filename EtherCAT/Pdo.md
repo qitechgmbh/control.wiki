@@ -1,5 +1,3 @@
-# PDO
-
 Every EtherCAT device has a schema for its process data.
 
 ## Structure

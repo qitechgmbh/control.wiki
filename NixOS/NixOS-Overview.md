@@ -1,5 +1,3 @@
-# NixOS Docs
-
 Nixos is a Linux distro tightly integrated with the Nix package manager. It is known for its declarative configuration, reproducibility, and powerful package management capabilities.
 
 This is why we chose nixos

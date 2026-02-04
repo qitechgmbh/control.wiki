@@ -1,5 +1,3 @@
-# EtherCAT Basics
-
 ## State Machine
 ![State Machine](assets/ethercat-state-machine.png)
 The EtherCAT state machine is a fundamental concept on setting up an EtherCAT network.

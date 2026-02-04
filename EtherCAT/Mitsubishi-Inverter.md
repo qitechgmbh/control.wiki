@@ -1,5 +1,3 @@
-# Communication Settings
-
 ## **117 N020 PU Communication Station**
 
 **Range:** 00 to 31  

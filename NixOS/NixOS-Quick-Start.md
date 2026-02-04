@@ -1,5 +1,3 @@
-# QiTech Control - NixOS Quick Start Guide
-
 ## Introduction
 
 This guide will help you set up a NixOS system with QiTech Control and manage updates.

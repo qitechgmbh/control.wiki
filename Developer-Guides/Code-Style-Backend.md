@@ -1,5 +1,3 @@
-# Code Style
-
 # General Code styling
 
 Try to adhere to the rust style guide:

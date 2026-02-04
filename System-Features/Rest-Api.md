@@ -1,4 +1,3 @@
-# REST API `/api/v2`
 
 The Qitech Control Panel exposes a small HTTP interface for discovering machines and reading their current values. All examples below assume you are connected to the panel’s Ethernet subnet and talk directly to the panel at:
 

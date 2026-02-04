@@ -1,5 +1,3 @@
-# QiTech Machines
-
 This page provides an overview of all machines built with QiTech Control, including their status, specifications, and documentation.
 
 ## Machine Overview

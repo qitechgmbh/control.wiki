@@ -1,4 +1,3 @@
-# Minimal Example — LED Control on the WAGO750-402
 A complete hardware + software walkthrough
 
 ---

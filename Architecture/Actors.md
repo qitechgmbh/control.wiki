@@ -1,5 +1,3 @@
-# Actors
-
 Every cycle in the control loop all "actors" are called. Actors are structs that implement the `Actor` trait which exposes the `act` function.
 In the `act` function the actor can execute code like reading or writing to IOs.
 

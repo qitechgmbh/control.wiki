@@ -1,5 +1,3 @@
-# Logging and Tracing Configuration
-
 This document describes the logging and tracing system for the QiTech control server, including structured logging, distributed tracing, and different output formats.
 
 ## Overview

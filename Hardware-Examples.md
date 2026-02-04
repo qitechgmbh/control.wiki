@@ -1,5 +1,3 @@
-# Hardware Examples
-
 This page provides an overview of supported hardware modules and step-by-step tutorials for setting them up with QiTech Control.
 
 For complete tutorials including wiring diagrams and software configuration, see the individual documentation pages linked below.

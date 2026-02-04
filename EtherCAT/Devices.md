@@ -1,5 +1,3 @@
-# Devices
-
 We need to implement devices to communicate, configure, and identify them.
 
 ## Implementation Checklist

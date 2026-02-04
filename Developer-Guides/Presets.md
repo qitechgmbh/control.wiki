@@ -1,5 +1,3 @@
-# Presets
-
 To allow the user to save the current configuration of a machine, they can create a preset in the presets page. Presets are presited in electron's local storage.
 
 Presets are all handled by the `PresetsPage`. To use the `PresetsPage` for a single machine, one must implement the following.

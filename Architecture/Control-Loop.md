@@ -1,4 +1,3 @@
-# Control Loop
 ![Diagram](assets/control-loop.png)
 
 ## TX/RX

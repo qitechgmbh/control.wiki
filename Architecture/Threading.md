@@ -1,4 +1,3 @@
-# Threads & Async
 We utilize different threads and mix `smol` with `tokio`.
 Mid-term we want to get rid of `tokio` for the ethercat part but keep it for `axum` (REST) and `socketioxide` (SocketIO).
 

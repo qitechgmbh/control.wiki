@@ -1,4 +1,3 @@
-# Minimal Example — LED Control on the EL2004  
 A complete hardware + software walkthrough
 
 ---

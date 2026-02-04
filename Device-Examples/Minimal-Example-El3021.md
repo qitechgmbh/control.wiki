@@ -1,5 +1,3 @@
-# Minimal Example — Analog Input EL3021
-
 ## Table of Contents
 1. [Introduction](#1-introduction)
 2. [Requirements](#2-requirements)

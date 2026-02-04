@@ -1,5 +1,3 @@
-# Identification
-
 As explained in the [EtherCAT Basics](Ethercat-Basics), there are different ways to address and identify devices in EtherCAT.
 However, those are not suitable for use because we build the one software to rule them all.
 
