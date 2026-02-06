@@ -38,7 +38,7 @@ At a minimum, this folder needs the following files:
 
 ## 2. Register the module
 
-Add your machine to `server/machines/mod.rs`:
+Add your machine to `machines/mod.rs`:
 
 ```rust
 // mod.rs
