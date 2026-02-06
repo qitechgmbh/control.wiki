@@ -25,7 +25,7 @@ Tip: Start simple (copy MockMachine) and grow complexity as needed (add EtherCAT
 ## 1. Create the folder
 
 Create a new directory:
-server/machines/YOUR_MACHINE_NAME
+machines/YOUR_MACHINE_NAME
 
 At a minimum, this folder needs the following files:
 
