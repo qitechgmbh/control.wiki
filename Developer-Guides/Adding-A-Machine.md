@@ -1,6 +1,6 @@
 # How can I add a new Machine?
 
-Adding a new machine follows a common structure in `server/machines/`.
+Adding a new machine follows a common structure in `machines/`.
 
 
 
@@ -10,7 +10,7 @@ Summary
 
 When adding a new machine:
 
-- Create Folder server/machines/YOUR_MACHINE_NAME/.
+- Create Folder machines/YOUR_MACHINE_NAME/.
 - Add the 4 files (mod.rs, new.rs, act.rs, api.rs).
 - Register it in machines/mod.rs with a unique constant.
 - mod.rs: define the struct + emit functions.
