@@ -24,10 +24,10 @@ Working on this repository requires you to use cargo and npm. In the following d
 To Compile backend code and run it on Linux:
 
 ```bash
-./cargo_run_linux.sh
+cargo run --features development-mode
 ```
 
-The script sets capabilities on the compiled binary like raw socket access.
+This command compiles and runs the backend with the development-mode feature, which sets up capabilities like raw socket access. 
 Here it is required that you are connected to atleast one machine that is communicated with over ethercat or usb/serial.
 The Most minimal working setup would be to connect over ethernet to an ek1100 beckhoff terminal.
 
@@ -36,11 +36,11 @@ The Most minimal working setup would be to connect over ethernet to an ek1100 be
 The Mock-Machine can be used to test code that does not require an actual machine connection.
 Like Frontend Code for example.
 
-Mock machines can be used if the compile feature mock-machine is enabled.
+Running with the mock-machine feature:
 
 ```bash
 # in root git folder
-./cargo_run_linux.sh mock-machine
+sudo cargo run --features development-mode --features mock-machine
 ```
 
 ## Frontend
