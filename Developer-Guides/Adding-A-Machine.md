@@ -10,9 +10,9 @@ Summary
 
 When adding a new machine:
 
-- Create Folder machines/YOUR_MACHINE_NAME/.
+- Create Folder machines/src/YOUR_MACHINE_NAME/.
 - Add the 4 files (mod.rs, new.rs, act.rs, api.rs).
-- Register it in machines/mod.rs with a unique constant.
+- Register it in machines/src/lib.rs with a unique constant.
 - mod.rs: define the struct + emit functions.
 - new.rs: assemble devices/controllers into the machine.
 - act.rs: implement the machine loop (MachineAct).
@@ -25,7 +25,7 @@ Tip: Start simple (copy MockMachine) and grow complexity as needed (add EtherCAT
 ## 1. Create the folder
 
 Create a new directory:
-machines/YOUR_MACHINE_NAME
+machines/src/YOUR_MACHINE_NAME
 
 At a minimum, this folder needs the following files:
 
@@ -38,10 +38,10 @@ At a minimum, this folder needs the following files:
 
 ## 2. Register the module
 
-Add your machine to `machines/mod.rs`:
+Add your machine to `machines/src/lib.rs`:
 
 ```rust
-// mod.rs
+// machines/src/lib.rs
 pub mod buffer1;
 pub mod extruder1;
 pub mod laser;
