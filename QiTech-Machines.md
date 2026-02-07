@@ -7,7 +7,7 @@ This page provides an overview of all machines built with QiTech Control, includ
 | Winder V1         | Winding Filaments & Similar | -          | Legacy      | [Video](https://youtu.be/4aE4cFhioKA?si=Xdj_LVnFrAYWnLm6)       | -                                     |
 | Winder V2         | Winding Filaments & Similar | 2          | Production  | [Video](https://youtu.be/f2kzh6kpQWE?si=HEYcLOaC9gWSp2Wo)       | [Manual](Winder-Manual)      |
 | XL Winder V1      | Large Scale Winder          | 2          | Production  | [Video](https://youtu.be/ynI6ioWIQQY?si=4EDVKXbgIqrvGGtY)       | [Manual](Winder-Manual)      |
-| Extruder V2       | Single Screw Extruder       | 4          | Legacy      | [Video](https://youtu.be/gchoG-yGczI?si=bEM4daf5eOVaU5_2)       | [Manual](Extruder-Manual)    |
+| Extruder V2       | Single Screw Extruder       | 4          | Production  | [Video](https://youtu.be/gchoG-yGczI?si=bEM4daf5eOVaU5_2)       | [Manual](Extruder-Manual)    |
 | Laser V1          | Diameter Measuring Laser    | 6          | Production  | [Video](https://youtu.be/WDM34lj4afM?si=MZzUKkHCrzH4P0aA)       | [Laser DRE](Laser-DRE)                |
 | Mock              | Mock Machine for Testing    | 7          | Production  | -                                                               | -                                     |
 | Buffer V1         | Filament buffering system   | 8          | Reserved    | [Video](https://youtu.be/VR5mEdZDPA0?si=eip7dQXU4zaXK7Ev)       | -                                     |
