@@ -40,7 +40,7 @@ Running with the mock-machine feature:
 
 ```bash
 # in root git folder
-sudo cargo run --features development-mode --features mock-machine
+cargo run --features development-mode --features mock-machine
 ```
 
 ## Frontend
