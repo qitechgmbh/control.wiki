@@ -117,7 +117,8 @@ Slide the **750-1506 EtherCAT Terminal** onto to **right side of the 750-602 Eth
 Wire from any output terminal (9-16) to any input terminal (1-8)
 
 #### **Figure 4 — Wiring**
-![WAGO750_1505_terminal](https://github.com/user-attachments/assets/12eff940-fc16-4c50-bb2b-0d2769ffa021)
+<img width="1024" height="1024" alt="1" src="https://github.com/user-attachments/assets/f007d721-7112-411e-abc9-f34d765022b3" />
+
 
 ## 3.6 750-600 Final Assemly
 
@@ -126,7 +127,8 @@ Slide the **750-600 EtherCAT Endmodule** onto to **right side of the 7750-1506 E
 No further wiring is required
 
 #### **Figure 5 — 750-1506 + 750-600 Connected**
-![WAGO750_1506_end_modul](https://github.com/user-attachments/assets/ce1455b0-e90f-4cb8-aced-bce9fdb6cab5)
+<img width="1024" height="1024" alt="2" src="https://github.com/user-attachments/assets/9e772a52-1b79-4fef-9acd-1c905a1e5b07" />
+
 
 ## 3.7 Power & Ethernet 
 
