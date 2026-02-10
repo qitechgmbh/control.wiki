@@ -1,4 +1,7 @@
 **⚠️UNFINISHED⚠️**
+@TODO 
+1. Add images for setup in software
+2. Proofread everything
 
 A complete hardware + software walk-through-
 
