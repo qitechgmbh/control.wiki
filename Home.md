@@ -76,7 +76,7 @@ Minimal working examples for common EtherCAT devices.
 #### WAGO Terminals
 - [WAGO 750-455](Minimal-Example-Wago-750-455) - Incremental encoder module
 - [WAGO 750-402](Minimal-Example-Wago750-402) - Digital input module
-- [WAGO 750-1506](Minimal-Example-Wago750-1506) - Digital 8-Channel I/O module
+- [WAGO 750-1506](Minimal‐Example‐Wago750‐1506) - Digital 8-Channel I/O module
 
 ### Machines
 
