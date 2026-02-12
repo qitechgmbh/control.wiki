@@ -31,7 +31,7 @@ This example demonstrates the simplest possible interaction: toggling the output
 
 
 ### Software
-*Installation guide provided in Section 5*
+*Installation guide provided in Section 4*
 + Rust toolchain (for building backend machine code)
 + Node.js and npm/yarn (for frontend control interface)
 + The project repository cloned locally (it has necessary dependencies and HAL bindings for the devices used in this example )
