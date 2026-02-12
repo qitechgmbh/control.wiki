@@ -220,4 +220,3 @@ Referenced Manuals
 This tutorial is inspired by the clarity and educational quality of Beckhoff manuals.
 All wiring illustrations and hardware descriptions in this guide are provided for demonstration purposes only and do not replace official Beckhoff installation guidelines.
 
-Special thanks to the QiTech engineering team for providing the backend architecture, EtherCAT HAL abstraction, and the TestMachine framework that makes this example possible.
