@@ -235,7 +235,7 @@ Expected behavior:
 
 This guide incorporates information from official WAGO documentation.
 
-- WAGO 750-402 Documentation
-- WAGO 750-354 Documentation
-- WAGO 750-602 Documentation
-- WAGO 750-600 Documentation
+- [WAGO 750-402 Documentation](https://www.wago.com/global/i-o-systems/fieldbus-coupler-ethercat/p/750-354)
+- [WAGO 750-354 Documentation](https://www.wago.com/global/i-o-systems/fieldbus-coupler-ethercat/p/750-354)
+- [WAGO 750-602 Documentation](https://www.wago.com/global/i-o-systems/power-supply/p/750-602)
+- [WAGO 750-600 Documentation](https://www.wago.com/global/i-o-systems/end-module/p/750-600)
