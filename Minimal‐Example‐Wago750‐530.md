@@ -88,7 +88,7 @@ Working on live EtherCAT terminals can cause serious damage or electrical shock.
 2. Insert the stripped wire into the round opening.  
 3. Remove the screwdriver — the spring clamp locks the wire.
 
-<img src="assets/wiring.png" width="60%">
+<img src="assets/wiring.png" width="100%">
 
 ---
 
