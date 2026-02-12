@@ -1,108 +1,162 @@
-Controlling Digital Outputs with WAGO 750-530 with the QiTech machine framework(hardware and software walkthrough)
--- 
+# Controlling Digital Outputs with WAGO 750-530  
+Complete Hardware + Software Walkthrough
+
+---
+
 ## Table of Contents
+
 1. [Introduction](#1-introduction)
 2. [Requirements](#2-requirements)
 3. [Hardware Setup](#3-hardware-setup)
 4. [Software Setup](#4-software-setup)
 5. [Demo](#5-demo)
-6. [References](#6-references)
---- 
-## 1.Introduction
+6. [Referenced Manuals](#6-referenced-manuals)
+
+---
+
+# 1. Introduction
 
 Modern industrial PLC systems use distributed fieldbus I/O modules such as the WAGO 750-530 to interface with real-world signals. These modules extend the controller by providing physical input and output channels.
 
-I/O modules exist in various types, including analog inputs, analog outputs, digital inputs, and digital outputs. From a programming perspective, each channel corresponds to a mapped variable inside the control system.
+I/O modules exist in various types, including:
 
-The WAGO 750-530 provides **eight digital output channels**, each represented as a boolean value (`true` / `false`). These outputs can be used to switch relays, control indicator lights, drive contactors, or activate external devices.
+- Analog inputs  
+- Analog outputs  
+- Digital inputs  
+- Digital outputs  
+
+From a programming perspective, each channel corresponds to a mapped variable inside the control system.
+
+The WAGO 750-530 provides **eight digital output channels**, each represented as a boolean value (`true` / `false`). These outputs can be used to:
+
+- Switch relays  
+- Control indicator lights  
+- Drive contactors  
+- Activate external devices  
 
 This example demonstrates the simplest possible interaction: toggling the output values on and off using the QiTech Control frontend and observing the corresponding physical signal changes on the module.
-## 2.Requirements
-### Hardware 
-- WAGO 750-530
-- WAGO 750-602
-- WAGO 750-554
-- WAGO 750-600
-- 24 V DC power source (an AC/DC adapter with 24 V output is sufficient for this example)
-- Connecting wires (0.5–1.5 mm² recommended) and DC hollow plug
-- Linux PC (Ubuntu/Debian recommended)
-- Ethernet cable    
-- Flat-head screwdriver
-
---- 
-
-### Software
-*Installation guide provided in Section 4*
-+ Rust toolchain (for building backend machine code)
-+ Node.js and npm/yarn (for frontend control interface)
-+ The project repository cloned locally (it has necessary dependencies and HAL bindings for the devices used in this example )
-
-## 3. Hardware Setup
-
-### 3.1 Schematic
-![](assets/WAGO750_530_schematic.png)
 
 ---
-#### ⚠️ Safety Warning  
+
+# 2. Requirements
+
+## 2.1 Hardware
+
+- WAGO 750-530 (8-channel digital output)
+- WAGO 750-602 EtherCAT Power Terminal
+- WAGO 750-354 EtherCAT Coupler
+- WAGO 750-600 End Module
+- 24 V DC power source (AC/DC adapter with 24 V output is sufficient)
+- Connecting wires (0.5–1.5 mm² recommended)
+- DC hollow plug
+- Linux PC (Ubuntu/Debian recommended)
+- Ethernet cable
+- Flat-head screwdriver
+
+---
+
+## 2.2 Software
+
+(Installation guide provided in Section 4)
+
+- Rust toolchain (backend machine code)
+- Node.js + npm/yarn (frontend interface)
+- Project repository cloned locally (includes HAL bindings and dependencies)
+
+---
+
+# 3. Hardware Setup
+
+---
+
+## 3.1 Schematic
+
+<img src="assets/WAGO750_530_schematic.png" width="60%">
+
+---
+
+### ⚠️ Safety Warning
+
 Always disconnect power before wiring.  
 Working on live EtherCAT terminals can cause serious damage or electrical shock.
 
-#### 3.2 Safe Wiring Procedure Safe Wiring Procedure 
+---
+
+## 3.2 Safe Wiring Procedure
+
 1. Insert a screwdriver **straight** into the square release hole.  
 2. Insert the stripped wire into the round opening.  
 3. Remove the screwdriver — the spring clamp locks the wire.
 
-![](assets/wiring.png)
+<img src="assets/wiring.png" width="60%">
 
 ---
 
+## 3.3 Wiring Steps (Used in This Example)
 
-### 3.2 Wiring Steps (Used in This Example)
-#### 3.2.1 Power supply
-We supply power to the other devices by using the **750-602 EtherCAT Power Terminal**,this device requires a 24V DC. In this example we use a standar AC/DC 24V adapter and a hollow plug (similar to this product: https://www.amazon.de/dp/B093FTFZ8Q). This is a simple and efficient way for an example of this scale. 
+### 3.3.1 Power Supply
 
-Perform the following wiring on the 750 530:
+The 750-602 EtherCAT Power Terminal requires 24V DC.  
+In this example, a standard 24V AC/DC adapter with a hollow plug is used.
+
+Perform the following wiring on the 750-530:
+
 1. Hollow plug red wire **(+24 V)** → Terminal **6**  
-2. Hollow plug black wire **(0 V)** → Terminal **7**  
+2. Hollow plug black wire **(0 V)** → Terminal **7**
 
-![750 602 Wiring](assets/WAGO750_602_wired.JPG)
+<img src="assets/WAGO750_602_wired.JPG" width="60%">
 
-#### 3.2.2 Coupler intergration
+---
 
+### 3.3.2 Coupler Integration
 
 Slide the 750-602 EtherCAT Power Terminal onto the right side of the 750-354 Coupler until it locks.
 
-![Coupler Integration](assets/coupler_integrated.JPG)
-![](assets/coupler_locked.JPG)
+<img src="assets/coupler_integrated.JPG" width="60%">
+<img src="assets/coupler_locked.JPG" width="60%">
 
 Perform the following wiring:
-1. Red wire Terminal **2** of 750 602 → supply voltage port **(+24 V)** of the 750 354
-1. BLack wire Terminal **3** of 750 602 → supply voltage port **(0 V)** of the 750 354
 
-![Coupler Wired](assets/coupler_wired.JPG)
+1. Red wire Terminal **2** of 750-602 → Supply voltage port **(+24 V)** of the 750-354  
+2. Black wire Terminal **3** of 750-602 → Supply voltage port **(0 V)** of the 750-354  
+
+<img src="assets/coupler_wired.JPG" width="60%">
+
 ---
-#### 3.2.3 Digital Output module integration:
+
+### 3.3.3 Digital Output Module Integration
 
 Slide the 750-530 EtherCAT Terminal onto the right side of the 750-602 until it locks.
 
-![Digital Output module integrated](assets/DO_locked.JPG)
+<img src="assets/DO_locked.JPG" width="60%">
 
-#### 3.2.4 End Module Integration
-Slide the 750-600 EtherCAT Terminal onto the right side of the 750-530 until it locks.
+---
 
-![End module integrated](assets/End_locked.JPG)
+### 3.3.4 End Module Integration
 
-#### 3.2.5 Power & Ethernet Connections
-Plug an 24V AC/DC adapter to the hollow plug previously installed to the power supply.
+Slide the 750-600 End Module onto the right side of the 750-530 until it locks.
 
-![24V Adapter](assets/adapter.jpeg)
+<img src="assets/End_locked.JPG" width="60%">
+
+---
+
+### 3.3.5 Power & Ethernet Connections
+
+Connect the 24V AC/DC adapter to the hollow plug installed earlier.
+
+<img src="assets/adapter.jpeg" width="60%">
 
 ### Ethernet
-Connect your PC to one of the Ethernet ports of the 750-354 Coupler
 
-![Complete setup](assets/Final.JPG)
+Connect your PC to one of the Ethernet ports of the 750-354 Coupler.
+
+<img src="assets/Final.JPG" width="60%">
+
+---
 
 # 4. Software Setup
+
+---
 
 ## 4.1 Installation (Ubuntu/Debian)
 
@@ -126,9 +180,10 @@ npm install
 ```
 
 This script:
-- Builds the backend
-- Grants required system capabilities (raw sockets)
-- Starts EtherCAT communication
+
+- Builds the backend  
+- Grants required system capabilities (raw sockets)  
+- Starts EtherCAT communication  
 
 Ensure the hardware is connected before running.
 
@@ -145,32 +200,50 @@ This launches the QiTech Control Dashboard.
 
 ---
 
+# 5. Demo
+
+---
 
 ## 5.1 Assigning Devices
 
-After backend and frontend are running, you should see in the EtherCat tab:
+After backend and frontend are running, open the **EtherCAT** tab.
 
-- WAGO 750-354 (Coupler)
-- WAGO 750-530 (Digital Output Terminal)
+You should see:
+
+- WAGO 750-354 (Coupler)  
+- WAGO 750-530 (Digital Output Terminal)  
 
 For both devices:
 
-1. Click Assign on the WAGO module
-2. Select Wago DO Test V1
-3. Enter a serial number (must not be 0 and must be the same for both devices)
-4. Click Write
+1. Click **Assign**
+2. Select **Wago DO Test V1**
+3. Enter a serial number  
+   - Must not be 0  
+   - Must be the same for both devices  
+4. Click **Write**
 
-Finally restart the backend, on the vertical navigation bar Wago DO Test should appear.Click on it:
+<img src="assets/assign_354.png" width="60%">
+<img src="assets/assign_530.png" width="60%">
 
-**You can now toggle the eight outputs of the 750_530.**
+---
+
+Restart the backend.
+
+In the vertical navigation bar, **Wago DO Test** should now appear. Click on it:
+
+<img src="assets/machine_ok.png">
+
+---
+
+You can now toggle the eight outputs of the 750-530:
+
+<img src="assets/control_8DO.png">
+
+---
 
 # 6. Referenced Manuals
 
-[WAGO 750-530 Documentation](https://www.wago.com/global/i-o-systems/8-channel-digital-output/p/750-530)
-
-[WAGO 750-354 Documentation](https://www.wago.com/global/i-o-systems/fieldbus-coupler-ethercat/p/750-354)
-
-[WAGO 750-602 Documentation](https://www.wago.com/global/i-o-systems/power-supply/p/750-602)
-
-[WAGO 750-600 Documentation](https://www.wago.com/global/i-o-systems/end-module/p/750-600)
-
+- WAGO 750-530 Documentation  
+- WAGO 750-354 Documentation  
+- WAGO 750-602 Documentation  
+- WAGO 750-600 Documentation  
