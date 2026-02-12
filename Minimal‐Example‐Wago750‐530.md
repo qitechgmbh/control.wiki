@@ -164,7 +164,7 @@ Finally restart the backend, on the vertical navigation bar Wago DO Test should 
 
 **You can now toggle the eight outputs of the 750_530.**
 
-Referenced Manuals
+# 6. Referenced Manual
 
 [WAGO 750-530 Documentation](https://www.wago.com/global/i-o-systems/8-channel-digital-output/p/750-530)
 
