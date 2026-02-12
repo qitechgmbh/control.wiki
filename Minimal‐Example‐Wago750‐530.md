@@ -92,9 +92,7 @@ Working on live EtherCAT terminals can cause serious damage or electrical shock.
 
 ---
 
-## 3.3 Wiring Steps (Used in This Example)
-
-### 3.3.1 Power Supply
+## 3.3 Power Supply
 
 The 750-602 EtherCAT Power Terminal requires 24V DC.  
 In this example, a standard 24V AC/DC adapter with a hollow plug is used.
@@ -108,7 +106,7 @@ Perform the following wiring on the 750-530:
 
 ---
 
-### 3.3.2 Coupler Integration
+## 3.4 Coupler Integration
 
 Slide the 750-602 EtherCAT Power Terminal onto the right side of the 750-354 Coupler until it locks.
 
@@ -124,7 +122,7 @@ Perform the following wiring:
 
 ---
 
-### 3.3.3 Digital Output Module Integration
+## 3.5 Digital Output Module Integration
 
 Slide the 750-530 EtherCAT Terminal onto the right side of the 750-602 until it locks.
 
@@ -132,7 +130,7 @@ Slide the 750-530 EtherCAT Terminal onto the right side of the 750-602 until it 
 
 ---
 
-### 3.3.4 End Module Integration
+## 3.6 End Module Integration
 
 Slide the 750-600 End Module onto the right side of the 750-530 until it locks.
 
@@ -140,13 +138,13 @@ Slide the 750-600 End Module onto the right side of the 750-530 until it locks.
 
 ---
 
-### 3.3.5 Power & Ethernet Connections
+## 3.7 Power 
 
 Connect the 24V AC/DC adapter to the hollow plug installed earlier.
 
 <img src="assets/adapter.jpeg" width="60%">
 
-### Ethernet
+## 3.8 Ethernet
 
 Connect your PC to one of the Ethernet ports of the 750-354 Coupler.
 
