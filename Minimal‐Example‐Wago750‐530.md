@@ -71,7 +71,7 @@ This example demonstrates the simplest possible interaction: toggling the output
 
 ## 3.1 Schematic
 
-<img src="WAGO750_602_wired.JPG" width="100%">
+![](assets/schema.png)
 
 ---
 
