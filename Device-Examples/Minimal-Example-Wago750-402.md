@@ -124,4 +124,118 @@ Wire from the 24V DC lab power supply → Terminal 1.
 
 ## 3.7 End Module Assembly
 
-Slide the 750-600 EtherCAT End Module onto the right side of the 750-402 Terminal
+Slide the 750-600 EtherCAT End Module onto the right side of the 750-402 Terminal until it locks.
+
+No wiring required.
+
+![End Module Connection](assets/WAGO750_402_end_modul.JPG)
+
+---
+
+## 3.8 Power & Ethernet Connections
+
+### Power
+
+Connect the 2787-2144 power supply to a power outlet.
+
+### Ethernet
+
+1. PC → 852-1322 Ethernet Switch
+2. Switch → 750-354 EtherCAT Coupler
+
+![Ethernet Connection](assets/WAGO750_402_ethernet.JPG)
+
+---
+
+# 4. Software Setup
+
+## 4.1 Installation (Ubuntu/Debian)
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+sudo apt update
+sudo apt install -y npm nodejs git
+
+git clone git@github.com:qitechgmbh/control.git
+cd control/electron
+npm install
+```
+
+---
+
+## 4.2 Running the Backend
+
+```bash
+./cargo_run_linux.sh
+```
+
+This script:
+- Builds the backend
+- Grants required system capabilities (raw sockets)
+- Starts EtherCAT communication
+
+Ensure the hardware is connected before running.
+
+---
+
+## 4.3 Running the Frontend
+
+```bash
+cd electron
+npm run start
+```
+
+This launches the QiTech Control Dashboard.
+
+---
+
+# 5. Demo
+
+## 5.1 Assigning Devices
+
+After backend and frontend are running, you should see:
+
+- WAGO 750-354 (Coupler)
+- WAGO Module (Digital Input Terminal)
+
+Steps:
+
+1. Click Assign on the WAGO module
+2. Select Digital Input Machine V1
+3. Enter a serial number (must not be 0)
+4. Click Write
+
+![Device Discovery](assets/WAGO750_402_discovery.png)
+![Set Machine](assets/WAGO750_402_setmachine.png)
+![Serial Input](assets/WAGO750_402_serserial.png)
+
+---
+
+## 5.2 Displaying Digital Inputs
+
+Navigate to:
+
+Machines → DigitalInputMachine
+
+Apply 15V–30V (24V recommended) to Terminal 1.
+
+Expected behavior:
+
+- The terminal LED lights up
+- The input state is shown in the Control software
+
+![Machine Detected](assets/WAGO750_402_machinedetected.png)
+![Machine Control](assets/WAGO750_402_machinecontrol1.png)
+![LED Active](assets/WAGO750_402_machinecontrol2.png)
+
+---
+
+# 6. References
+
+This guide incorporates information from official WAGO documentation.
+
+- WAGO 750-402 Documentation
+- WAGO 750-354 Documentation
+- WAGO 750-602 Documentation
+- WAGO 750-600 Documentation
