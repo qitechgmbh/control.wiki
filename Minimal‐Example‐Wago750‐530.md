@@ -71,7 +71,7 @@ This example demonstrates the simplest possible interaction: toggling the output
 
 ## 3.1 Schematic
 
-<img src="assets/WAGO750_530_schematic.png" width="60%">
+<img src="assets/WAGO750_530_schematic.png" width="100%">
 
 ---
 
