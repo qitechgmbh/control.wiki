@@ -70,14 +70,14 @@ Minimal working examples for common EtherCAT devices.
 
 #### Beckhoff Terminals
 - [EL2004](Minimal-Example-El2004) - Digital output terminal (4-channel)
-- [EL3021](Minimal-Example-El3021) - Analog input terminal (single-ended)
-- [EL7031 Motor](Minimal-Example-El7031-Motor) - Stepper motor control
+- [EL3021](Minimal-Example-El3021) - Analog input terminal (1-channel)
+- [EL7031 Motor](Minimal-Example-El7031-Motor) - Stepper motor control(1-channel motion interface)
 
 #### WAGO Terminals
-- [WAGO 750-455](Minimal-Example-Wago-750-455) - Incremental encoder module
-- [WAGO 750-402](Minimal-Example-Wago750-402) - Digital input module
-- [WAGO 750-1506](Minimal‐Example‐Wago750‐1506) - Digital 8-Channel I/O module
-- [WAGO 750-530](Minimal‐Example‐Wago750‐530) - Digital 8-Channel Digital output module
+- [WAGO 750-455](Minimal-Example-Wago-750-455) - Analog input module (4-channel, incremental encoder)
+- [WAGO 750-402](Minimal-Example-Wago750-402) - Digital input terminal (4-channel)
+- [WAGO 750-1506](Minimal‐Example‐Wago750‐1506) - Digital input/output terminal (8-channel each)
+- [WAGO 750-530](Minimal‐Example‐Wago750‐530) - Digital output module(8-channel)
 ### Machines
 
 Machine-specific configurations and documentation.
