@@ -42,7 +42,7 @@ Displaying the Digital Inputs using the QiTech Control Dashboard.
 ### Software
 *(Installation steps in Section 4)*
 
-- Rust tollchain
+- Rust toolchain
 - Node-js + npm
 - Git
 - QiTech Control repository
