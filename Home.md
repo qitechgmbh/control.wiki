@@ -63,6 +63,7 @@ Resources for developers working on or with QiTech Control.
 - [Testing (Memtest)](Testing-Memtest) - Testing procedures
 - [Presets](Presets) - Configuration presets
 - [Xtrem Protocol](Xtrem-Protocol) - Xtrem communication protocol
+- [Wago 750-671 & 750-672](Wago-Stepper-Controller) - Wago Stepper Controllers
 
 ### Device Examples
 
@@ -78,7 +79,6 @@ Minimal working examples for common EtherCAT devices.
 - [WAGO 750-402](Minimal-Example-Wago750-402) - Digital input terminal (4-channel)
 - [WAGO 750-1506](Minimal‐Example‐Wago750‐1506) - Digital input/output terminal (8-channel each)
 - [WAGO 750-530](Minimal‐Example‐Wago750‐530) - Digital output module(8-channel)
-- [Wago 750-671 & 750-672](Wago-Stepper-Controller) - Wago Stepper Controllers
 ### Machines
 
 Machine-specific configurations and documentation.
