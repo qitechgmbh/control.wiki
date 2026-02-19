@@ -41,6 +41,7 @@
 **WAGO:**
 - [750-455](Minimal-Example-Wago-750-455)
 - [750-402](Minimal-Example-Wago750-402)
+- [IP20-EC-DI8-DO8](Minimal-Example-IP20-EC-DI8-DO8)
 
 ## 🏭 Machines
 - [Laser DRE](Laser-DRE)
