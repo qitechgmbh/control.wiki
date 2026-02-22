@@ -10,34 +10,55 @@ This article shows how the currently supplied voltage, current and other values 
 
 ### Hardware
 - **Wago 2789-9052**
-- **Wago Power Supply**: This guide will use the 2787-2144. However, any Wago power supply the 2789-9052 can connect to should work.
-- One or more **LAN cables**.
-- **PC** with a LAN Jack (or WIFI, if you use a WIFI capable router)
+- **Wago Power Supply**: This guide will use the 2787-2144. However, any Wago power supply the 2789-9052 can connect to should work
+- One or more **Ethernet cables**
+- **PC** with a Ethernet Jack (or WIFI, if you use a WIFI capable router)
 - A network router (if you don't have one available, see how to DHCP on your PC bellow)
 
 ### Software
 - Rust tool-chain
 - Basic Modbus TCP implementation (see below)
 
-### Connecting the device
+### Connecting the hardware
 
-1. Connect the 2789-9052 to your router with a LAN cable.
+1. Connect the 2789-9052 to your router with a Ethernet cable.
 2. Connect your PC with network. Either
-    - the other LAN port on the 2789-9052,
-    - LAN port on your router,
+    - the other Ethernet port on the 2789-9052,
+    - Ethernet port on your router,
     - or via WIFI.
 
     The 2789-9052 should begin to blink rapidly due to network traffic.
 3. In your router's admin interface you should see that both your PC and the 2789-9052 have been assigned an IP address.
 From now on <MODBUSIP> stands for the IP address the 2789-9052 has been assigned to.
-If the 2789-9052 refused to request an IP, try powering it on after all cables have been set.
+If the 2789-9052 refused to request an IP, try powering it on with all cables connected.
 4. Test the connection on your PC by running:
 ```
 ping <MODBUSIP>
 ```
 5. Additionally, you should be able to open `http://<MODBUSIP>/` in your browser and see the 2789-9052's admin interface.
+  <img width="100%" height="auto" src="https://github.com/user-attachments/assets/b980196e-d9fc-49f9-b370-432061e36633" />
+  <p align="center">Working admin interface.</p>
 
 From here, you are already able to read values or configure/enable/disable to power supply by hand.
+The following shows a few possible connection setups.
+Pick whatever fits your use case best.
+
+<div align="center"><img width="auto" height="700px" src="https://github.com/user-attachments/assets/c9dee9ac-8a7a-4bb5-9769-47010836e91f" /></div>
+<p align="center">The 2789‐9052 with one Ethernet port connected above the 2787-2144 (but could be also be another power supply).</p>
+
+<img width="100%" height="auto" src="https://github.com/user-attachments/assets/c64c6c14-5465-4111-92e9-2ee5352e0e07" />
+<p align="center">Direct connection (requires DHCP, see below).</p>
+
+<img width="100%" height="auto" src="https://github.com/user-attachments/assets/bc22d33f-6d29-4cae-ae33-18dfb26ced26" />
+<p align="center">Both the 2787-2144 and the PC connected to the same router (recommended setup).</p>
+
+<img width="100%" height="auto" src="https://github.com/user-attachments/assets/c8236936-1a52-41c1-9815-0325f0d765b0" />
+<p align="center">Both the router and the PC connected to the 2787-2144. This can be used when there is only one Ethernet port free on the router.</p>
+
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/eeec30eb-71c5-4951-8fcc-20781a3cd52a" />
+</div>
+<p align="center">A successful connection should look something like this.</p>
 
 ## Running DHCP manually
 
@@ -67,19 +88,21 @@ Following are two options to run the DHCP server locally. In both cases, you sho
 
 1) Install [Linux Router](https://github.com/garywill/linux-router).
 
-2) Run Linux Router with the correct interface
+2) Run Linux Router (as root) with the correct interface:
 ```
-sudo lnxrouter -i enp2s0
+lnxrouter -i enp2s0
 ```
-This should already take care of everything.
-
+The following line shows that the setup was successful:
+```
+== Setting up completed, now linux-router should be working ==
+```
 ### Using dnsmasq
 
 1) Install [dnsmasq](https://dnsmasq.org/doc.html).
 
 2) Assign IP to your interface. The IP has to match the IP address range defined in step 3.
 ```
-$ sudo ip addr add 10.10.10.1/24 dev enp2s0
+ip addr add 10.10.10.1/24 dev enp2s0
 ```
 3) Create a simple `dnsmasq.conf` file with the following content
 ```
@@ -87,7 +110,7 @@ $ sudo ip addr add 10.10.10.1/24 dev enp2s0
 port=0
 
 # Serve only one Interface.
-# Otherwise you mought cause trouble of your also connected to another network (i.e. via WIFI).
+# Otherwise you might cause issues in another networks your connected to (i.e. via WIFI).
 interface=enp2s0
 
 # Serve IP addresses via DHCP in the IP range defined in step 2.
@@ -96,8 +119,15 @@ dhcp-range=10.10.10.10,10.10.10.250,12h
 
 4) Run dnsmasq (as root)
 ```
-dnsmasq --conf-file=./dnsmasq.conf
+dnsmasq --log-facility=- --keep-in-foreground --conf-file=dnsmasq.conf
 ```
+
+### Successful lease
+In both cases, the following line shows that the 2789‐9052 has connected successfully:
+```
+Feb 22 18:38:13 dnsmasq-dhcp[198273]: DHCPACK(enp2s0) 10.10.10.248 00:30:de:47:33:4b
+```
+This, for example, means the 2789‐9052 now has the IP address `10.10.10.248`.
 
 ## Additional Resources
 
