@@ -1,12 +1,12 @@
 Article in Construction und **NOT** tested yet
 
-## Overview
+## 1. Introduction
 
 The [Wago 2789-9052](https://www.wago.com/global/power-supply-modules/communication-module/p/2789-9052) is an intermediate device that allows communicating with several Wago power supplies (such as the 2787-2144) via [Modbus TCP](https://en.wikipedia.org/wiki/Modbus#Modbus_TCP). The device is attached on top of the power supply and allows connecting up to two Ethernet cables.
 
 This article shows how the currently supplied voltage, current and other values can be read and how how the power supply can be enable/disabled using the 2789-9052 and Modbus TCP.
 
-## Requirements
+## 2. Requirements
 
 ### Hardware
 - **Wago 2789-9052**
@@ -19,23 +19,23 @@ This article shows how the currently supplied voltage, current and other values 
 - Rust tool-chain
 - Basic Modbus TCP implementation (see below)
 
-### Connecting the hardware
+### 3. Hardware Setup
 
-1. Connect the 2789-9052 to your router with a Ethernet cable.
-2. Connect your PC with network. Either
+1) Connect the 2789-9052 to your router with a Ethernet cable.
+2) Connect your PC with network. Either
     - the other Ethernet port on the 2789-9052,
     - Ethernet port on your router,
     - or via WIFI.
 
     The 2789-9052 should begin to blink rapidly due to network traffic.
-3. In your router's admin interface you should see that both your PC and the 2789-9052 have been assigned an IP address.
+3) In your router's admin interface you should see that both your PC and the 2789-9052 have been assigned an IP address.
 From now on <MODBUSIP> stands for the IP address the 2789-9052 has been assigned to.
 If the 2789-9052 refused to request an IP, try powering it on with all cables connected.
-4. Test the connection on your PC by running:
+4) Test the connection on your PC by running:
 ```
 ping <MODBUSIP>
 ```
-5. Additionally, you should be able to open `http://<MODBUSIP>/` in your browser and see the 2789-9052's admin interface.
+5) Additionally, you should be able to open `http://<MODBUSIP>/` in your browser and see the 2789-9052's admin interface.
   <img width="100%" height="auto" src="https://github.com/user-attachments/assets/b980196e-d9fc-49f9-b370-432061e36633" />
   <p align="center">Working admin interface.</p>
 
@@ -60,7 +60,7 @@ Pick whatever fits your use case best.
 </div>
 <p align="center">A successful connection should look something like this.</p>
 
-## Minimal Controller in Rust
+## 4. Minimal Controller in Rust
 
 1) Install Rust Toolchain, run
 ```
@@ -381,9 +381,9 @@ Current: 186mA, Voltage: 24020mV
 ```
 when run with `cargo run`.
 
-## Controlling with QiTech
+## 5. Controlling with QiTech
 
-### Installation
+### 5.1 Installation
 
 ```
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -396,7 +396,7 @@ cd control/electron
 npm install
 ```
 
-### Running the Backend
+### 5.2 Running the Backend
 
 ```
 ./cargo_run_linux.sh
@@ -408,7 +408,7 @@ This script:
 
 Ensure the hardware is connected before running.
 
-### Running the Frontend
+### 5.3 Running the Frontend
 
 ```
 cd electron
@@ -417,7 +417,7 @@ npm run start
 This launches the QiTech Control Dashboard.
 ```
 
-### Demo
+### 5.4 Demo
 
 In the vertical navigation bar, WAGO Power should automatically appear.
 Click on it:  
@@ -426,7 +426,7 @@ Click on it:
 You can now turn power on and off:  
 <img width="100%" height="auto" src="https://github.com/user-attachments/assets/38f71700-c170-4e67-b73f-bc14941b7f73" />
 
-## Running DHCP manually
+## 6. Running DHCP manually
 
 [DHCP](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol) is the protocol that is used by almost all network devices to request an IP address from an DHCP Server. This section will show you, how you can temporarily turn you PC into an DHCP server.
 
@@ -450,7 +450,7 @@ The correct interface should look something like this `ethXXX` or like this `enp
 
 Following are two options to run the DHCP server locally. In both cases, you should be once completed, you should see the 2789‐9052 requesting an IP address in the logs.
 
-### Using Linux Router
+### 6.1 Using Linux Router
 
 1) Install [Linux Router](https://github.com/garywill/linux-router).
 
@@ -462,7 +462,7 @@ The following line shows that the setup was successful:
 ```
 == Setting up completed, now linux-router should be working ==
 ```
-### Using dnsmasq
+### 6.2 Using dnsmasq
 
 1) Install [dnsmasq](https://dnsmasq.org/doc.html).
 
@@ -495,7 +495,7 @@ Feb 22 18:38:13 dnsmasq-dhcp[198273]: DHCPACK(enp2s0) 10.10.10.248 00:30:de:47:3
 ```
 This, for example, means the 2789‐9052 now has the IP address `10.10.10.248`.
 
-## Additional Resources
+## 7. Additional Resources
 
 - [Official Manual from Wago for the 2789-9052](https://www.wago.com/de/d/6955874#accessories)
 - [Blog Post explaining the Modbus TCP packet structure](https://modbuskit.com/en/blog/modbus-tcp-basic-tutorial#1-what-is-modbus-tcp)
