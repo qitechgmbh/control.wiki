@@ -139,7 +139,7 @@ Wire as follows:
 
 Connect the motor power supply positive to the terminal's motor voltage input, and negative to the motor ground.
 
-![Stepper Terminal Wiring](assets/WAGO750_671_terminal.JPG)
+![stepper_board](https://github.com/user-attachments/assets/d6e3894f-53c5-4770-b1c6-1e20c94765d9)
 
 ---
 
