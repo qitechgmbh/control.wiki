@@ -2,7 +2,7 @@ Article in Construction und **NOT** tested yet
 
 ## Overview
 
-The [Wago 2789-9052](https://www.wago.com/global/power-supply-modules/communication-module/p/2789-9052) is an intermediate device that allows communicating with several Wago power supplies (such as the 2787-2144) via [Modbus TCP](https://en.wikipedia.org/wiki/Modbus#Modbus_TCP). The device is attached on top of the power supply and allows connecting up to two RJ45 (LAN) connectors.
+The [Wago 2789-9052](https://www.wago.com/global/power-supply-modules/communication-module/p/2789-9052) is an intermediate device that allows communicating with several Wago power supplies (such as the 2787-2144) via [Modbus TCP](https://en.wikipedia.org/wiki/Modbus#Modbus_TCP). The device is attached on top of the power supply and allows connecting up to two Ethernet cables.
 
 This article shows how the currently supplied voltage, current and other values can be read and how how the power supply can be enable/disabled using the 2789-9052 and Modbus TCP.
 
@@ -380,6 +380,47 @@ Power turned on with 24V
 Current: 186mA, Voltage: 24020mV
 ```
 when run with `cargo run`.
+
+## Controlling with QiTech
+
+### Installation
+
+```
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+sudo apt update
+sudo apt install -y npm nodejs git
+
+git clone git@github.com:qitechgmbh/control.git
+cd control/electron
+npm install
+```
+
+### Running the Backend
+
+```
+./cargo_run_linux.sh
+```
+
+This script:
+- Builds the backend
+- Starts Modbus communication
+
+Ensure the hardware is connected before running.
+
+### Running the Frontend
+
+```
+cd electron
+npm run start
+
+This launches the QiTech Control Dashboard.
+```
+
+### Demo
+
+In the vertical navigation bar, Wago Power should automatically appear.
+Click on it:
 
 ## Running DHCP manually
 
