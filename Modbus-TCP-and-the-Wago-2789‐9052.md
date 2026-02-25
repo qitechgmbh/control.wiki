@@ -1,5 +1,3 @@
-Article in Construction und **NOT** tested yet
-
 ## 1. Introduction
 
 The [Wago 2789-9052](https://www.wago.com/global/power-supply-modules/communication-module/p/2789-9052) is an intermediate device that allows communicating with several Wago power supplies (such as the 2787-2144) via [Modbus TCP](https://en.wikipedia.org/wiki/Modbus#Modbus_TCP). The device is attached on top of the power supply and allows connecting up to two Ethernet cables.
