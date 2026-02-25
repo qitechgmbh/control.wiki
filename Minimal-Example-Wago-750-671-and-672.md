@@ -1,88 +1,16 @@
-<html><head></head><body><h1>WAGO 750-671 / 750-672 Stepper Controller Example</h1>
-<p>Complete Hardware + Software Walkthrough</p>
-<hr>
-<h2>Table of Contents</h2>
-<ol>
-<li><a href="#1-introduction">Introduction</a></li>
-<li><a href="#2-requirements">Requirements</a></li>
-<li><a href="#3-hardware-setup">Hardware Setup</a></li>
-<li><a href="#4-software-setup">Software Setup</a></li>
-<li><a href="#5-demo">Demo</a></li>
-<li><a href="#6-references">References</a></li>
-</ol>
-<hr>
-<h1>1. Introduction</h1>
-<p>The WAGO 750-671 / 750-672 Stepper Controller Example is a minimal demonstration showing how to drive a stepper motor via EtherCAT using the QiTech Machine Framework.</p>
-<p>It represents one of the simplest possible motor control interactions in the system:</p>
-<p>Controlling stepper motor velocity from the QiTech Control Dashboard.</p>
-<h3>Model Differences at a Glance</h3>
-
-Feature | 750-671 | 750-672
--- | -- | --
-Max Voltage | 50 VDC | 70 VDC
-Max Current | 5 A | 7.5 A
-Speed Control Mode | Set via WAGO I/O CHECK config (Application_Selector = 2) | Set via Control Byte C1 command (0x18)
-
-
-<p><img src="assets/WAGO750_671_prescalers.png" alt="Prescaler Settings"></p>
-<hr>
-<h2>5.3 Enabling the Motor &amp; Setting Velocity</h2>
-<p>Navigate to:</p>
-<p><strong>Machines → StepperVelocityMachine</strong></p>
-<p>Steps:</p>
-<ol>
-<li>Click <strong>Enable</strong> — the controller runs through its initialization sequence (typically 5–10 ms).</li>
-<li>Once the status shows <strong>Running</strong>, enter a target velocity (e.g., <code>5000</code>).</li>
-<li>Click <strong>Set Velocity</strong>.</li>
-</ol>
-<p>Expected behavior:</p>
-<ul>
-<li>The stepper motor begins rotating.</li>
-<li>The <strong>On Speed</strong> indicator lights up once the target velocity is reached.</li>
-<li>The <strong>Actual Velocity</strong> readout updates in real time.</li>
-</ul>
-<p>Apply a different velocity value and click <strong>Set Velocity</strong> again to change speed at runtime.</p>
-<blockquote>
-<p>ℹ Each velocity change internally triggers a new <strong>Start pulse</strong> — this is handled automatically by the firmware.</p>
-</blockquote>
-<p><img src="assets/WAGO750_671_machinedetected.png" alt="Machine Detected">
-<img src="assets/WAGO750_671_machinecontrol1.png" alt="Machine Control - Stopped">
-<img src="assets/WAGO750_671_machinecontrol2.png" alt="Machine Control - Running"></p>
-<hr>
-<h2>5.4 Disabling the Motor</h2>
-<p>Click <strong>Disable</strong> in the dashboard.</p>
-<p>The motor will decelerate to a stop and the controller will return to the <strong>Off</strong> state.</p>
-<hr>
-<h2>5.5 Error Recovery</h2>
-<p>If an error occurs (e.g., overcurrent, overvoltage), the controller will:</p>
-<ol>
-<li>Set the <strong>Error</strong> flag in Status Byte S2.</li>
-<li>Log an error message in the backend console.</li>
-<li>Automatically attempt to re-enable by restarting the initialization sequence.</li>
-</ol>
-<p>If the error persists, check the <strong>LED H</strong> blink pattern on the terminal and refer to the WAGO manual section 3.3 for error codes.</p>
-<hr>
-<h1>6. References</h1>
-<p>This guide incorporates information from official WAGO documentation.</p>
-<ul>
-<li><a href="https://www.wago.com/global/i-o-systems/stepper-controller/p/750-671">WAGO 750-671 Documentation</a></li>
-<li><a href="https://www.wago.com/global/i-o-systems/stepper-controller/p/750-672">WAGO 750-672 Documentation</a></li>
-<li><a href="https://www.wago.com/global/i-o-systems/fieldbus-coupler-ethercat/p/750-354">WAGO 750-354 Documentation</a></li>
-<li><a href="https://www.wago.com/global/i-o-systems/power-supply/p/750-602">WAGO 750-602 Documentation</a></li>
-<li><a href="https://www.wago.com/global/i-o-systems/end-module/p/750-600">WAGO 750-600 Documentation</a></li>
-</ul></body></html># WAGO 750-671 / 750-672 Stepper Controller Example
+# WAGO 750-671 / 750-672 Stepper Controller Example
 Complete Hardware + Software Walkthrough
 
 ---
 
 ## Table of Contents
 
-1. [[Introduction](https://github.com/qitechgmbh/control/wiki/Minimal-Example-Wago-750-671-and-672/_edit#1-introduction)](#1-introduction)
-2. [[Requirements](https://github.com/qitechgmbh/control/wiki/Minimal-Example-Wago-750-671-and-672/_edit#2-requirements)](#2-requirements)
-3. [[Hardware Setup](https://github.com/qitechgmbh/control/wiki/Minimal-Example-Wago-750-671-and-672/_edit#3-hardware-setup)](#3-hardware-setup)
-4. [[Software Setup](https://github.com/qitechgmbh/control/wiki/Minimal-Example-Wago-750-671-and-672/_edit#4-software-setup)](#4-software-setup)
-5. [[Demo](https://github.com/qitechgmbh/control/wiki/Minimal-Example-Wago-750-671-and-672/_edit#5-demo)](#5-demo)
-6. [[References](https://github.com/qitechgmbh/control/wiki/Minimal-Example-Wago-750-671-and-672/_edit#6-references)](#6-references)
+1. [Introduction](#1-introduction)
+2. [Requirements](#2-requirements)
+3. [Hardware Setup](#3-hardware-setup)
+4. [Software Setup](#4-software-setup)
+5. [Demo](#5-demo)
+6. [References](#6-references)
 
 ---
 
@@ -391,8 +319,8 @@ If the error persists, check the **LED H** blink pattern on the terminal and ref
 
 This guide incorporates information from official WAGO documentation.
 
-- [[WAGO 750-671 Documentation](https://www.wago.com/global/i-o-systems/stepper-controller/p/750-671)](https://www.wago.com/global/i-o-systems/stepper-controller/p/750-671)
-- [[WAGO 750-672 Documentation](https://www.wago.com/global/i-o-systems/stepper-controller/p/750-672)](https://www.wago.com/global/i-o-systems/stepper-controller/p/750-672)
-- [[WAGO 750-354 Documentation](https://www.wago.com/global/i-o-systems/fieldbus-coupler-ethercat/p/750-354)](https://www.wago.com/global/i-o-systems/fieldbus-coupler-ethercat/p/750-354)
-- [[WAGO 750-602 Documentation](https://www.wago.com/global/i-o-systems/power-supply/p/750-602)](https://www.wago.com/global/i-o-systems/power-supply/p/750-602)
-- [[WAGO 750-600 Documentation](https://www.wago.com/global/i-o-systems/end-module/p/750-600)](https://www.wago.com/global/i-o-systems/end-module/p/750-600)
+- [WAGO 750-671 Documentation](https://www.wago.com/global/i-o-systems/stepper-controller/p/750-671)
+- [WAGO 750-672 Documentation](https://www.wago.com/global/i-o-systems/stepper-controller/p/750-672)
+- [WAGO 750-354 Documentation](https://www.wago.com/global/i-o-systems/fieldbus-coupler-ethercat/p/750-354)
+- [WAGO 750-602 Documentation](https://www.wago.com/global/i-o-systems/power-supply/p/750-602)
+- [WAGO 750-600 Documentation](https://www.wago.com/global/i-o-systems/end-module/p/750-600)
