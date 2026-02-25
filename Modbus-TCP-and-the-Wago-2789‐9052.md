@@ -419,8 +419,12 @@ This launches the QiTech Control Dashboard.
 
 ### Demo
 
-In the vertical navigation bar, Wago Power should automatically appear.
-Click on it:
+In the vertical navigation bar, WAGO Power should automatically appear.
+Click on it:  
+<img width="100%" height="auto" src="https://github.com/user-attachments/assets/3fc510cc-c1c1-4ef5-8389-fba25ee079f0" />
+
+You can now turn power on and off:  
+<img width="100%" height="auto" src="https://github.com/user-attachments/assets/38f71700-c170-4e67-b73f-bc14941b7f73" />
 
 ## Running DHCP manually
 
