@@ -22,6 +22,7 @@
 - [Logging](Logging)
 - [Identification](Identification)
 - [Troubleshooting](Troubleshooting)
+- [HMI WiFi Login](HMI-Wifi)
 
 ## 👨‍💻 Developer Guides
 - [Getting Started](Getting-Started)
@@ -41,6 +42,8 @@
 **WAGO:**
 - [750-455](Minimal-Example-Wago-750-455)
 - [750-402](Minimal-Example-Wago750-402)
+
+**Elrest:**
 - [IP20-EC-DI8-DO8](Minimal-Example-IP20-EC-DI8-DO8)
 - [2789‐9052](https://github.com/qitechgmbh/control/wiki/The-Wago-2789%E2%80%909052-to-Control-Wago-Power-Supplies-via-Modbus-TCP)
 

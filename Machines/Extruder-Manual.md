@@ -53,10 +53,6 @@ Note: References of the EC directives, harmonized standards and standards and sp
 
 Darmstadt, 10/06/2025
 
-64392 Darmstadt,
-
-<img src="assets/extruder/signature.jpeg" width="300" height="60"/>
-
 Milan von dem Bussche
 
 <br><br><br>
