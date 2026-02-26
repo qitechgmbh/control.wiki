@@ -203,22 +203,22 @@ Steps:
 
 - Keep the device role unchanged if it is set to "Wago 75-354 Bus Coupler"
 
-<img width="1034" height="1182" alt="1506_setup" src="https://github.com/user-attachments/assets/7b06affc-5104-4097-96b0-8bcaabc8c344" />
+<img alt="1506_setup" src="https://github.com/user-attachments/assets/7b06affc-5104-4097-96b0-8bcaabc8c344" />
 
 - Repeat these theps for the 750-1506 module using the same non-zero serial number
 
-<img width="1034" height="1182" alt="354 setup" src="https://github.com/user-attachments/assets/bb2a604e-e421-431a-827e-4dc7d62af3f7" />
+<img alt="354 setup" src="https://github.com/user-attachments/assets/bb2a604e-e421-431a-827e-4dc7d62af3f7" />
 
 - Finally, restart the Backend-Process
 
 ### 5.2 Testing in- and output
 In the left sidebar, WAGO 8ch DIO Test should appear. Click it.
 
-<img width="2500" height="1774" alt="machinedetected" src="https://github.com/user-attachments/assets/8a7e640c-5dd5-4b2d-963c-feb34808cb8e" />
+<img alt="machinedetected" src="https://github.com/user-attachments/assets/8a7e640c-5dd5-4b2d-963c-feb34808cb8e" />
 
 You can now toggle outputs and view inputs. Try toggling the output you've connected to an input. Keep in mind that while input 1 corresponds to terminal 1, output 1 corresponds to terminal 9.
 
-<img width="2500" height="1774" alt="machinecontrol" src="https://github.com/user-attachments/assets/b0759a88-7d6c-4b74-bf9e-9baed849e68b" />
+<img alt="machinecontrol" src="https://github.com/user-attachments/assets/b0759a88-7d6c-4b74-bf9e-9baed849e68b" />
 
 ## 6. Referenced Manuals
 [WAGO 750-1506 Documentation](https://www.wago.com/global/i-o-systems/8-channel-digital-input-output/p/750-1506#details)
