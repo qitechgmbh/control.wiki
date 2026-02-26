@@ -191,7 +191,7 @@ Steps:
 
 - Repeat these steps for the 750-501 module using the **same** non-zero serial number
 
-<img width="1036" height="1184" alt="354setup" src="https://github.com/user-attachments/assets/34ee6fa8-c908-4d6f-87ba-2e018361232b" />
+<img alt="354setup" src="https://github.com/user-attachments/assets/34ee6fa8-c908-4d6f-87ba-2e018361232b" />
 
 - Finally, restart the Backend process
 
@@ -199,11 +199,11 @@ Steps:
 
 In the left sidebar, **Wago 750-501 DO Test** should appear. Click it.
 
-<img alt="Screenshot From 2026-02-26 20-20-28" src="https://github.com/user-attachments/assets/07d504f4-96cd-4b40-8416-8c2717a4aa31" />
+<img alt="501 machine" src="https://github.com/user-attachments/assets/07d504f4-96cd-4b40-8416-8c2717a4aa31" />
 
 You will see two output channels — **Do1** and **Do2** — each with an **On/Off** toggle.
 
-<img width="1250" height="887" alt="Screenshot From 2026-02-26 20-20-46" src="https://github.com/user-attachments/assets/2572a748-d9db-483d-9d13-741c8c8188b3" />
+<img alt="501 control" src="https://github.com/user-attachments/assets/2572a748-d9db-483d-9d13-741c8c8188b3" />
 
 Toggling an output to **On** activates the corresponding channel and lights up the LED on the 750-501 terminal face. Toggling it to **Off** deactivates the channel and turns the LED off.
 
