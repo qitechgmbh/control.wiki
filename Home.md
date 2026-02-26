@@ -79,6 +79,7 @@ Minimal working examples for common EtherCAT devices.
 - [WAGO 750-402](Minimal-Example-Wago750-402) - Digital input terminal (4-channel)
 - [WAGO 750-1506](Minimal‐Example‐Wago750‐1506) - Digital input/output terminal (8-channel each)
 - [WAGO 750-530](Minimal‐Example‐Wago750‐530) - Digital output module(8-channel)
+- [WAGO 750-501](Minimal‐Example‐Wago750‐501) - Digital output module(2-channel)
 - [WAGO 750-671 & WAGO-750-672](Minimal-Example-Wago-750-671-and-672) - Stepper Controllers
 ### Machines
 
