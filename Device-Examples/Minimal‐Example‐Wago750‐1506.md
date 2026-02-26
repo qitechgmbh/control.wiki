@@ -47,7 +47,7 @@ Displaying the Digital Inputs using the QiTech Control Dashboard.
 
 ### 3.1 Schematic
 
-<img width="1920" height="1080" alt="schema" src="https://github.com/user-attachments/assets/05191d3b-67e4-4dc3-bbcd-3ebd18ee4e42" />
+<img alt="schema" src="https://github.com/user-attachments/assets/5408df15-fcca-4de4-a6cb-bb2504805aa9" />
 
 ---
 
