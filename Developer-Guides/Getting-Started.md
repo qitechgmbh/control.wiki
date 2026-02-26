@@ -1,174 +1,155 @@
-# Environment Setup
+TL;DR (Debian based)
 
-Working on this repository requires you to use cargo and npm. In the following document the installation process will be shown
-
-## Ubuntu/Debian Installation
+1) Install
 
 ```bash
-    # Just press enter when prompted
-    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-    apt install npm
-    apt install nodejs
-    # assuming you dont have git already, Git setup not included in here
-    apt install git
-    git clone git@github.com:qitechgmbh/control.git
-    cd control
-    cd electron
-    npm install
+# Just press enter when prompted
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+apt install npm nodejs git
+git clone https://github.com/qitechgmbh/control.git
+cd control/electron
+npm install
 ```
 
-# Running Backend and Frontend Linux
-
-## Backend
-
-To Compile backend code and run it on Linux:
-
+2) Run Front-end
 ```bash
-cargo run --features development-mode
+cd control/electron
+npm start
 ```
 
-This command compiles and runs the backend with the development-mode feature, which sets up capabilities like raw socket access. 
-Here it is required that you are connected to atleast one machine that is communicated with over ethercat or usb/serial.
-The Most minimal working setup would be to connect over ethernet to an ek1100 beckhoff terminal.
+4) Connect hardware
 
-## Mock-Machine
-
-The Mock-Machine can be used to test code that does not require an actual machine connection.
-Like Frontend Code for example.
-
-Running with the mock-machine feature:
-
+3) Run Back-end
 ```bash
-# in root git folder
-cargo run --features development-mode --features mock-machine
+cd control
+# Grants permission for hardware (e.g. to use EtherCAT)
+./cargo_run_linux.sh
 ```
 
-## Frontend
+# Development Setup
 
-To run the Frontend Code:
+QiTech control requires both the Rust toolchain as well as a working Node.js installation.
+Due to their low-levelness in nature and strict timing requirements of protocols like EtherCAT,
+only Linux based operating systems are currently supported.
 
+## Dependencies
+
+### Rust Toolchain
+Either install `cargo` and `rustc` with your package manager,
+or to use rustup run
 ```bash
-# need to be in the electron folder and an additional terminal
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+See the [rust installation guide](https://rust-lang.org/tools/install/) for details.
+
+### Node.js
+Either install `npm` and `node` with your package manager,
+or to use the Node Version Manager run
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
+export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
+```
+See [NVM's installation](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating) guide for details.
+See also <https://docs.npmjs.com/downloading-and-installing-node-js-and-npm>.
+
+### QiTech Control
+
+Either clone the QiTech Control with
+```bash
+git clone https://github.com/qitechgmbh/control.git
+cd control
+```
+or download the [latest release](https://github.com/qitechgmbh/control/releases/latest) source tree.
+
+Install NPM dependencies with
+```bash
 cd electron
-npm run start
+npm install
 ```
 
-# Contributing
+## Running the Control Server
 
-Generally you contribute to the codebase by:
-
-1. Opening or Choosing an existing issue (Bug,Feature,Task etc)
-2. Work on it locally
-3. Commit your changes locally
-4. Before pushing changes, if there were changes on the master branch, rebase your branch like so:
-
+Make sure all hardware you wish to interface with is connected, then run
 ```bash
-git fetch
-git rebase origin/master
+./cargo_run_linux.sh
 ```
+This helper script sets up capabilities (e.g. for use of raw sockets) and runs the control server in development mode.
+The most minimal working hardware setup is to connect
+[Beckhoff's ek1100](https://www.beckhoff.com/en-en/products/i-o/ethercat-terminals/ek-ec1xxx-bk1xx0-ethercat-coupler/ek1100.html)
+terminal via Ethernet.
 
-5. Push changes
+### Mocking Hardware
 
+If you don't have any supported hardware at hand,
+or simply wish to work on the front-end without hardware,
+you can also let the control server run with mocked machines instead.
 ```bash
-# IF you needed to rebase
-git push --force-with-lease
-# ELSE you just push
-git push
+./cargo_run_linux.sh mock-machine
+```
+Machines will appear in the front-end, but requests won't interface with hardware.
+
+### Release Mode
+
+Run the control server without development mode with
+```bash
+./cargo_run_linux.sh release
 ```
 
-6. Open a Pull Request on Github and link the issue by writing fix #issue_number, after the pull request is merged into master the branch is closed automatically
-7. Request a Review and hope for the best :)
+**WARNING**: Release mode expects you to have configured your kernel accordingly. See details below.
+
+## Running the Front-end
+
+You can run the front-end without the control server running, however,
+you will not see any machines.
+The following command opens the front-end in electron.
+```bash
+cd electron
+npm start
+```
+Changes to the frond-end applied via Vite.
 
 # Recommended Editor Setup
 
 We recommend you to use an Editor with rust-analyzer support like VSCode to speed up development and detect errors before compiling.
 
-# Minimal Hardware Examples
+# Configure the Kernel (e.g. for Release Mode)
 
-To get started with actual hardware, check out these step-by-step tutorials:
+To achieve minimal latency when working with low-level protocols,
+the control server assumes that the Linux kernel has real-time preemption enabled
+and that certain cores are not being used by any other process.
+Two threads inside the control server, one for EtherCAT communication and the other for general computations regarding the machines logic,
+are being allocated to run isolated on the cores with ID 2 and 3 respectively.
 
-- **[LED Control with EL2004](Minimal-Example-El2004)** - Digital output control, the simplest possible hardware setup
-- **[Analog Input with EL3021](Minimal-Example-El3021)** - Reading analog current measurements
-- **[Stepper Motor Control with EL7031-0030](Minimal-Example-El7031-Motor)** - Complete motor control integration with velocity control
+Real-time preemption is part of the mainline Linux kernel.
+The following kernel parameter can be used to enable it:
+```
+    preempt=full # Enable Real-Time Preemption.
 
-These examples provide complete hardware wiring diagrams and software setup instructions.
+    pcie_aspm=off # Disable PCIe power management for NICs.
+    usbcore.autosuspend=-1 # Disable automatic suspend for USB connectors.
 
+    isolcpus=2,3 # Isolate cpus 2 and 3 from scheduler for better latency, 2 runs EtherCAT protocol and 3 runs control server's loop.
+    nohz_full=2,3 # In this mode, the periodic scheduler tick is stopped when only one task is running, reducing kernel interruptions on those CPUs.
+    rcu_nocbs=2,3 # Moves RCU (Read-Copy Update) callback processing away from CPUs 2 and 3.
+```
+Please refer to your boot-loader's or Linux-distro's documentation to see how these options can be passed to the kernel at boot.
 
-# More Docs 
+# Working on NixOS
 
-- [x] [Architecture & Data Flow](Architecture-Overview)
+If you are using NixOS (or have an nix store installed), simply use the `nix develop` shell defined in `flake.nix`.
+Build control server and front-end via
+```
+nix build .#server
+nix build .#electron
+```
+to nix' internal caching.
 
-  - [x] Example Winder V2
-
-- [ ] Electron
-
-  - Folder Structure
-  - Routing with TanStack Router
-  - Design with Tailwind & Shadcn
-  - ...
-
-- [ ] Interfacing with Electron/Server
-
-  - [ ] SocketIO
-    - Machine Namespace
-    - Main Namespace
-  - [ ] REST
-    - Machine Mutations
-    - Write Device Identification
-
-- Server
-
-  - [x] [Threading](Control-Loop)
-  - [x] [Logging](Logging)
-  - [ ] Control Loop Setup
-    - Control Loop Thread
-      - [ ] realtime
-    - Maindevice
-    - Group
-    - Extracting Device Identifications
-    - Identifying Groups
-    - Validating Machines
-    - Run Control Loop
-  - [x] [Control Loop](Control-Loop)
-  - [x] [Machine/Device Identification](Identification)
-  - [ ] Machines
-    - When to create a new Machine?
-      - Versioning
-      - Code sharing
-    - Creating/Validating a Machine
-      - Validation
-      - Configuration
-  - [ ] Machine Implementation Guide
-    - Link: How to create a Device
-    - Link: How to create an Actor
-    - Link: How to create a Machine
-      - API (SocketIO + REST)
-      - Creation/Validation Logic
-        - Optional/Mandatory Devices
-        - Validate Devices
-      - Business Logic
-    - Link: How to create Machine Abstraction (Like Traverse/Puller/...)
-    - Forward `act` in winder.
-
-- [ ] Control Core
-
-  - [x] [Actors](Actors)
-  - [ ] SocketIO
-    - Namespaces & Caching
-    - Joining leaving namespaces
-    - NamespaceId
-    - Caching
-      - Serverside Caching
-      - Clientside Caching
-  - [ ] REST
-
-- [x] Ethercat HAL
-
-  - [x] [Devices](Devices)
-  - [x] [Configuration (CoE)](Coe)
-  - [x] [IO](Io)
-  - [x] [PDO](Pdo)
-
-- [x] [Ethercat Basics](Ethercat-Basics)
-
-- [x] [NixOS Operating System](./docs/nixos/README.md)
+You can also install QiTech Control as a `configuration.nix` via
+```
+git checkout dev-on-nixos
+git rebase master # or whichever branch you wan't to work on
+sudo ./nixos-install.sh
+```
+and provide your favorite editor via Home Manager. This also takes care of setting up the kernel correctly.
+See [NixOS Install](./NixOS/NixOS-Quick-Start.md) for details.
