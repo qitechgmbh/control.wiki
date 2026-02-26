@@ -52,7 +52,7 @@
 
 ## 🔧 Terminal Drivers
 **WAGO:**
-- [Stepper Controller (750-671 & 750-672)](Terminal-Drivers/Wago-Stepper-Controller)
+- [Stepper Controller (750-671 & 750-672)](Wago-Stepper-Controller)
 
 ## 🏭 Machines
 - [Laser DRE](Laser-DRE)
