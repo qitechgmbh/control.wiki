@@ -152,4 +152,4 @@ git rebase master # or whichever branch you wan't to work on
 sudo ./nixos-install.sh
 ```
 and provide your favorite editor via Home Manager. This also takes care of setting up the kernel correctly.
-See [NixOS Install](NixOS/NixOS-Quick-Start) for details.
+See [NixOS Guide](NixOS-Quick-Start) for details.
