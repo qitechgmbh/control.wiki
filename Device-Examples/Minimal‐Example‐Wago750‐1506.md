@@ -1,8 +1,3 @@
-**⚠️UNFINISHED⚠️**
-@TODO 
-1. Add images for setup in software
-2. Proofread everything
-
 A complete hardware + software walk-through-
 
 ---
@@ -52,7 +47,7 @@ Displaying the Digital Inputs using the QiTech Control Dashboard.
 
 ### 3.1 Schematic
 
-![](assets/WAGO750_1506_schematic.png)
+<img width="1920" height="1080" alt="schema" src="https://github.com/user-attachments/assets/05191d3b-67e4-4dc3-bbcd-3ebd18ee4e42" />
 
 ---
 
@@ -60,7 +55,7 @@ Displaying the Digital Inputs using the QiTech Control Dashboard.
 Always disconnect power before wiring.  
 Working on live EtherCAT terminals can cause serious damage or electrical shock.
 
-### 3.2.1 Safe Wiring Procedure (Beckhoff Recommended)
+### 3.2.1 Safe Wiring Procedure
 1. Insert a screwdriver **straight** into the square release hole.  
 2. Insert the stripped wire into the round opening.  
 3. Remove the screwdriver — the spring clamp locks the wire.
@@ -194,53 +189,40 @@ Once the backend + frontend are running, you should see:
 
 - WAGO750-354 (Coupler)
 
-- wago module (Digital Input Terminal)
+- WAGO750-1506 (8CH DIO)
 
 ![](assets/WAGO750_1506_discovery.png)
 
 Steps:
 
-- Click Assign on the wago module
+- Click Assign on the 750-354 module
 
-- Select Digital Input Machine V1
+- Select "WAGO 8ch DIO Test V1"
  
-![](assets/WAGO750_1506_setmachine.png)
-
-
 - Enter a serial number other than 0
 
-![](assets/WAGO750_1506_serial.png)
+- Keep the device role unchanged if it is set to "Wago 75-354 Bus Coupler"
 
-- Click Write
+<img width="1034" height="1182" alt="1506_setup" src="https://github.com/user-attachments/assets/7b06affc-5104-4097-96b0-8bcaabc8c344" />
 
-### 5.2 Displaying LED
-Navigate to:
+- Repeat these theps for the 750-1506 module using the same non-zero serial number
 
-Machines → DigitalInputMachine
+<img width="1034" height="1182" alt="354 setup" src="https://github.com/user-attachments/assets/bb2a604e-e421-431a-827e-4dc7d62af3f7" />
 
-![](assets/WAGO750_1506_machinedetected.png)
+- Finally, restart the Backend-Process
 
-You will see this interface:
+### 5.2 Testing in- and output
+In the left sidebar, WAGO 8ch DIO Test should appear. Click it.
 
-![](assets/WAGO750_1506_machinecontrol1.png)
+<img width="2500" height="1774" alt="machinedetected" src="https://github.com/user-attachments/assets/8a7e640c-5dd5-4b2d-963c-feb34808cb8e" />
 
-Now you can apply a Voltage of the Range of 15V-30V (+24V recommended) from the DC lab power supply to the Terminal.
-The Terminal can read the digital input, which is signaled by the LED on the Terminal and should be displayed in the Control software.
+You can now toggle outputs and view inputs. Try toggling the output you've connected to an input. Keep in mind that while input 1 corresponds to terminal 1, output 1 corresponds to terminal 9.
 
-In our example it lights up the first LED
+<img width="2500" height="1774" alt="machinecontrol" src="https://github.com/user-attachments/assets/b0759a88-7d6c-4b74-bf9e-9baed849e68b" />
 
-![](assets/WAGO750_1506_machinecontrol2.png)
-
-## 6. References
-This guide incorporates information from official WAGO documentation.
-All diagrams, product names, and figures belong to Beckhoff Automation GmbH & Co. KG and are used here solely for educational purposes.
-
-Referenced Manuals
-
+## 6. Referenced Manuals
 [WAGO 750-1506 Documentation](https://www.wago.com/global/i-o-systems/8-channel-digital-input-output/p/750-1506#details)
 
 [WAGO 750-354 Documentation](https://www.wago.com/de/io-systeme/feldbuskoppler-ethercat/p/750-354#details)
 
-[WAGO 750-602 Documentation](https://www.wago.com/de/io-systeme/potentialeinspeisung/p/750-602#details)
-
-[WAGO 750-354 Documentation](https://www.wago.com/de/io-systeme/endmodul/p/750-600#details)
+[WAGO 750-600 Documentation](https://www.wago.com/de/io-systeme/endmodul/p/750-600#details)
