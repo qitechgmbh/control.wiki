@@ -35,18 +35,20 @@
 
 ## 📝 Device Examples
 **Beckhoff:**
-- [EL2004](Minimal-Example-El2004)
-- [EL3021](Minimal-Example-El3021)
-- [EL7031 Motor](Minimal-Example-El7031-Motor)
+- [4DO: EL2004](Minimal-Example-El2004)
+- [1AI: EL3021](Minimal-Example-El3021)
+- [Stepper: EL7031](Minimal-Example-El7031-Motor)
 
 **WAGO:**
-- [750-455](Minimal-Example-Wago-750-455)
-- [750-402](Minimal-Example-Wago750-402)
-- [2789‐9052 PSU](https://github.com/qitechgmbh/control/wiki/The-Wago-2789%E2%80%909052-to-Control-Wago-Power-Supplies-via-Modbus-TCP)
-- [WAGO 750-671 & WAGO-750-672](Minimal-Example-Wago-750-671-and-672)
+- [4DI: 750-402](Minimal-Example-Wago750-402)
+- [8DI+8DO: 750-1506](Minimal‐Example‐Wago750‐1506)
+- [4AI: 750-455](Minimal-Example-Wago-750-455)
+- [8DO: 750-530](Minimal‐Example‐Wago750‐530)
+- [Stepper: 750-671 & 750-672](Minimal-Example-Wago-750-671-and-672)
+- [PSU: 2789‐9052](https://github.com/qitechgmbh/control/wiki/The-Wago-2789%E2%80%909052-to-Control-Wago-Power-Supplies-via-Modbus-TCP)
 
 **Elrest:**
-- [IP20-EC-DI8-DO8](Minimal-Example-IP20-EC-DI8-DO8)
+- [8DI+8DO: IP20-EC-DI8-DO8](Minimal-Example-IP20-EC-DI8-DO8)
 
 ## 🏭 Machines
 - [Laser DRE](Laser-DRE)
