@@ -81,18 +81,7 @@ Ensure motor power voltage does not exceed the rated maximum for your terminal m
 2. Insert the stripped wire into the round opening.
 3. Remove the screwdriver — the spring clamp locks the wire.
 
-![Wiring Procedure](assets/wiring.png)
-
----
-
-## 3.3 Ethernet Switch Wiring
-
-Wire the Ethernet switch:
-
-1. Red wire (+24V) → PWR+
-2. Black wire (0V) → RPS−
-
-![Ethernet Switch Wiring](assets/WAGO750_671_switch.JPG)
+<img width="258" height="206" alt="wiring" src="https://github.com/user-attachments/assets/1512813c-f670-4096-986b-c2be10205005" />
 
 ---
 
@@ -101,9 +90,7 @@ Wire the Ethernet switch:
 Wire the 750-354 EtherCAT Coupler:
 
 1. Red wire (+24V)
-2. Yellow wire (0V)
-
-![Coupler Wiring](assets/WAGO750_671_coupler.JPG)
+2. Black wire (0V)
 
 ---
 
@@ -117,9 +104,10 @@ Wire as follows:
 2. Red wire (+24V) from 750-602 → Terminal 2
 3. Black wire (0V) from 750-602 → Terminal 3
 4. Red wire (+24V) from 750-354 → Terminal 6
-5. Yellow wire (0V) from 750-354 → Terminal 7
+5. Black wire (0V) from 750-354 → Terminal 7
 
-![Power Terminal Wiring](assets/WAGO750_671_power_terminal.JPG)
+<img width="3024" height="4032" alt="wiring2" src="https://github.com/user-attachments/assets/a3c47a7e-9f27-400f-8a4d-984110482d07" />
+
 
 ---
 
@@ -138,8 +126,6 @@ Wire as follows:
 
 Connect the motor power supply positive to the terminal's motor voltage input, and negative to the motor ground.
 
-![stepper_board](https://github.com/user-attachments/assets/d6e3894f-53c5-4770-b1c6-1e20c94765d9)
-
 ---
 
 ## 3.7 End Module Assembly
@@ -147,8 +133,6 @@ Connect the motor power supply positive to the terminal's motor voltage input, a
 Slide the 750-600 EtherCAT End Module onto the right side of the stepper terminal until it locks.
 
 No wiring required.
-
-![End Module Connection](assets/WAGO750_671_end_modul.JPG)
 
 ---
 
@@ -164,7 +148,7 @@ Connect the motor power supply to its outlet. **Do not exceed the rated voltage 
 1. PC → 852-1322 Ethernet Switch
 2. Switch → 750-354 EtherCAT Coupler
 
-![Ethernet Connection](assets/WAGO750_671_ethernet.JPG)
+(Optinal Plug the Ethernet Switch directly from your into the Coupler)
 
 ---
 
@@ -172,7 +156,7 @@ Connect the motor power supply to its outlet. **Do not exceed the rated voltage 
 
 The 750-671 requires speed control mode to be activated in WAGO I/O CHECK before use:
 
-1. Connect to the terminal via WAGO I/O CHECK.
+1. Connect to the terminal via WAGO I/O CHECK. (This requires a specific cable.
 2. Set `Application_Selector = 2` (Speed Control).
 3. Set `PWM_Period = 0`.
 4. Write the configuration to the terminal.
@@ -236,13 +220,9 @@ After backend and frontend are running, you should see:
 Steps:
 
 1. Click **Assign** on the WAGO module.
-2. Select **Stepper Velocity Machine V1**.
+2. Select **testmachinestepper**.
 3. Enter a serial number (must not be 0).
 4. Click **Write**.
-
-![Device Discovery](assets/WAGO750_671_discovery.png)
-![Set Machine](assets/WAGO750_671_setmachine.png)
-![Serial Input](assets/WAGO750_671_setserial.png)
 
 ---
 
@@ -261,16 +241,13 @@ Navigate to:
 | Freq Range Sel | `1` (prescaler 80) | Sets velocity scaling |
 | Acc Range Sel | `1` (multiplier 80) | Sets acceleration scaling |
 | Acceleration | `10000` | Must be non-zero before enabling |
-
-![Prescaler Settings](assets/WAGO750_671_prescalers.png)
-
 ---
 
 ## 5.3 Enabling the Motor & Setting Velocity
 
 Navigate to:
 
-**Machines → StepperVelocityMachine**
+**Machines → TestMachineStepper**
 
 Steps:
 
@@ -288,10 +265,6 @@ Apply a different velocity value and click **Set Velocity** again to change spee
 
 > ℹ Each velocity change internally triggers a new **Start pulse** — this is handled automatically by the firmware.
 
-![Machine Detected](assets/WAGO750_671_machinedetected.png)
-![Machine Control - Stopped](assets/WAGO750_671_machinecontrol1.png)
-![Machine Control - Running](assets/WAGO750_671_machinecontrol2.png)
-
 ---
 
 ## 5.4 Disabling the Motor
@@ -299,18 +272,6 @@ Apply a different velocity value and click **Set Velocity** again to change spee
 Click **Disable** in the dashboard.
 
 The motor will decelerate to a stop and the controller will return to the **Off** state.
-
----
-
-## 5.5 Error Recovery
-
-If an error occurs (e.g., overcurrent, overvoltage), the controller will:
-
-1. Set the **Error** flag in Status Byte S2.
-2. Log an error message in the backend console.
-3. Automatically attempt to re-enable by restarting the initialization sequence.
-
-If the error persists, check the **LED H** blink pattern on the terminal and refer to the WAGO manual section 3.3 for error codes.
 
 ---
 
