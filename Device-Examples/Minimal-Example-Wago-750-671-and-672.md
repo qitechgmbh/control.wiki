@@ -105,7 +105,7 @@ Wire as follows:
 4. Red wire (+24V) from 750-354 → Terminal 6
 5. Black wire (0V) from 750-354 → Terminal 7
 
-<img width="3024" height="4032" alt="wiring2" src="https://github.com/user-attachments/assets/a3c47a7e-9f27-400f-8a4d-984110482d07" />
+<img alt="wiring2" src="https://github.com/user-attachments/assets/a3c47a7e-9f27-400f-8a4d-984110482d07" />
 
 
 ---
