@@ -103,7 +103,7 @@ Slide the **750-430 EtherCAT Terminal** onto the **right side of the 750-602 Eth
 The terminal receives its power through the pin connectors — **no additional power wiring is required**.
 
 #### Wiring the Inputs
-To test the digital inputs, wire a **24VDC signal** to any of the 8 input terminals (e.g., Terminal 1 to Terminal 8). The input state will be reflected in the QiTech Control Dashboard.
+To test the digital inputs, wire a **24VDC signal** to any of the 8 input terminals (e.g., from the power supply to Terminal 4). The input state will be reflected in the QiTech Control Dashboard.
 ![430hardware](https://github.com/user-attachments/assets/0bbd554c-00e4-46f6-b343-c8920002883f)
 
 ---
