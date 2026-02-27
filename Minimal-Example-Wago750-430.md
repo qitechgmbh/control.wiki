@@ -104,6 +104,7 @@ The terminal receives its power through the pin connectors — **no additional p
 
 #### Wiring the Inputs
 To test the digital inputs, wire a **24VDC signal** to any of the 8 input terminals (e.g., Terminal 1 to Terminal 8). The input state will be reflected in the QiTech Control Dashboard.
+![430hardware](https://github.com/user-attachments/assets/0bbd554c-00e4-46f6-b343-c8920002883f)
 
 ---
 
@@ -179,18 +180,23 @@ Steps:
 - Select **"Wago 750-430 DI Test V1"**
 - Enter a serial number other than 0
 - Keep the device role unchanged if it is set to **"Wago 750-354 Bus Coupler"**
+<img alt="354setup" src="https://github.com/user-attachments/assets/4a9c2c99-3d3c-4f24-9643-9b0f8d9223ee" />
 
 - Repeat these steps for the 750-430 module using the **same** non-zero serial number
+<img alt="430setup" src="https://github.com/user-attachments/assets/bc20813e-00ee-409a-9cfb-b2d5afceaae6" />
+
 - Finally, restart the Backend process
 
 ### 5.2 Monitoring the Inputs
 
-In the left sidebar, **Wago 750-430 DI Test** should appear. Click it.
+In the left sidebar, **WAGO 750-430 8CH DI** should appear. Click it.
+<img alt="430overview" src="https://github.com/user-attachments/assets/b853fd6e-f8ef-43aa-8f21-a927c7fa70cf" />
 
 You will see 8 input channels — **Di1** to **Di8** — each displaying the current state (**On/Off**).
 
 - When a 24VDC signal is applied to an input terminal, the corresponding channel will show **On**.
 - When the signal is removed, the channel will show **Off**.
+<img alt="430control" src="https://github.com/user-attachments/assets/c5b9579a-779d-4488-baa6-d9443dd20655" />
 
 ---
 
