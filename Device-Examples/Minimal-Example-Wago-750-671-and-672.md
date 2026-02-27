@@ -63,8 +63,7 @@ Controlling stepper motor velocity from the QiTech Control Dashboard.
 # 3. Hardware Setup
 
 ## 3.1 Schematic
-
-![WAGO 750-671/672 Schematic](assets/WAGO750_671_schematic.png)
+<img width="501" height="267" alt="WAGO750_671_schematic" src="https://github.com/user-attachments/assets/9a8dcc4e-2c7d-4e82-b6ba-e73e6b9b2828" />
 
 ---
 
