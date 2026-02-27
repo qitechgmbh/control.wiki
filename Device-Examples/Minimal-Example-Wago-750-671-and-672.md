@@ -1,4 +1,3 @@
-# WAGO 750-671 / 750-672 Stepper Controller Example
 Complete Hardware + Software Walkthrough
 
 ---
