@@ -29,13 +29,13 @@
 - [Troubleshooting](Troubleshooting)
 - [HMI WiFi Login](HMI-Wifi)
 
-##  Developer Guides
+## Developing QiTech
 - [Getting Started](Getting-Started)
 - [Adding a Machine](Adding-A-Machine)
 - [Code Style](Code-Style-Backend)
 - [Performance](Performance-Stability)
 - [Testing](Testing-Memtest)
-- [Presets](Presets)
+- [Adding Presets to Machines](Presets)
 
 ## Video Tutorial Examples
 - [EP0 - Pilote Episode](https://github.com/qitechgmbh/control/discussions/categories/pilot-episode)

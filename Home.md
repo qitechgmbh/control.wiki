@@ -52,7 +52,7 @@ Core system capabilities, APIs, and operational features.
 - [Identification](Identification) - Device identification system
 - [Troubleshooting](Troubleshooting) - Common issues and solutions
 
-### Developer Guides
+### Developing QiTech
 
 Resources for developers working on or with QiTech Control.
 
