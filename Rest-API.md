@@ -10,13 +10,12 @@ https://github.com/qitechgmbh/control/blob/master/docs/rest-api.md
 *
 *
 *
-**********This ist Out Dated""""""""""""""""
-*
-*
-*
-*
-*
-*
+**********Everything below here ist Out of Date""""""""""""""""
+*do
+*not
+*use
+*this
+
 
 
 The Qitech Control Panel exposes a small HTTP interface for discovering machines and reading their current values. All examples below assume you are connected to the panel’s Ethernet subnet and talk directly to the panel at:
