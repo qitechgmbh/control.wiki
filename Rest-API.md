@@ -1,4 +1,19 @@
 
+
+
+
+Current API Docs:
+
+https://github.com/qitechgmbh/control/blob/master/docs/rest-api.md
+
+
+
+
+
+**********This ist Out Dated""""""""""""""""
+
+
+
 The Qitech Control Panel exposes a small HTTP interface for discovering machines and reading their current values. All examples below assume you are connected to the panel’s Ethernet subnet and talk directly to the panel at:
 
 - **Base URL:** `http://10.10.10.1:3001`
