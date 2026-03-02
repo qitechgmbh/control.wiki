@@ -42,7 +42,7 @@ This example demonstrates the simplest possible interaction: toggling the output
 
 ## 2.1 Hardware
 
-- WAGO 750-530 (8-channel digital output)
+- WAGO 750-652 (1-channel serial Terminal)
 - WAGO 750-602 EtherCAT Power Terminal
 - WAGO 750-354 EtherCAT Coupler
 - WAGO 750-600 End Module
