@@ -186,6 +186,17 @@ npm run start
 
 This launches the QiTech Control Dashboard.
 
+# 5. Configuration of the Serial Interface
+In the case of most "complex" Wago I/O Terminals with configuration it is handled through Wago I/O Check.
+For Demonstration purposes we configure a baudrate of 19200bps, 8 data-bits, 1 stop-bits and no parity:
+<img width="1425" height="744" alt="Screenshot 2026-03-02 130758" src="https://github.com/user-attachments/assets/fab78ef0-b4b2-448e-9e9b-ea48bba3eeab" />
+
+
+
+
+If you wish to communicate with the serial terminal, then these settings have to match the settings the communication partner has. 
+
+
 ---
 
 # 5. Demo
