@@ -16,26 +16,16 @@ Complete Hardware + Software Walkthrough
 
 # 1. Introduction
 
-Modern industrial PLC systems use distributed fieldbus I/O modules such as the WAGO 750-530 to interface with real-world signals. These modules extend the controller by providing physical input and output channels.
+Modern industrial PLC systems use distributed fieldbus I/O modules such as the WAGO 750-652 to interface with Motors or other Serial Devices. From a programming perspective, each channel corresponds to a control struct and input/output buffers.
 
-I/O modules exist in various types, including:
+The WAGO 750-652 provides one serial channel. Which can be used to:
+- Control any Serial Device
+- Read Sensor Data over serial 
+- Send Control signals to PC over serial
+- Control an Inverter 
+...
 
-- Analog inputs  
-- Analog outputs  
-- Digital inputs  
-- Digital outputs  
-
-From a programming perspective, each channel corresponds to a mapped variable inside the control system.
-
-The WAGO 750-530 provides **eight digital output channels**, each represented as a boolean value (`true` / `false`). These outputs can be used to:
-
-- Switch relays  
-- Control indicator lights  
-- Drive contactors  
-- Activate external devices  
-
-This example demonstrates the simplest possible interaction: toggling the output values on and off using the QiTech Control frontend and observing the corresponding physical signal changes on the module.
-
+This example demonstrates the simplest possible interaction: Sending a message in bytes over the serial connection, and displaying any message received.
 ---
 
 # 2. Requirements
