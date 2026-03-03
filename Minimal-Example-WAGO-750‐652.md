@@ -217,12 +217,16 @@ For both devices:
 Restart the backend.
 
 In the vertical navigation bar, **Wago Serial Test** should now appear. Click on it:
-
-
+<img width="1448" height="948" alt="Vertical Bar Wago Serial Machine" src="https://github.com/user-attachments/assets/7323b2b6-3464-4662-9b68-ed984ed9fac8" />
 
 ---
 
-You can now see the message displayed sent by the other party:
+You can send a message of up to 22 character length by typing into the input field and pressing send.
+Here you can also see any data received by the serial terminal:
+<img width="1185" height="757" alt="image" src="https://github.com/user-attachments/assets/e7db630d-5e2a-4a25-8fd1-515712e0dea1" />
+
+
+
 
 
 
@@ -230,7 +234,7 @@ You can now see the message displayed sent by the other party:
 
 # 6. Referenced Manuals
 
-- [WAGO 750-530 Documentation](https://www.wago.com/de-en/io-systems/4-channel-digital-input/p/750-652)
+- [WAGO 750-652 Documentation](https://www.wago.com/de-en/io-systems/4-channel-digital-input/p/750-652)
 - [WAGO 750-354 Documentation](https://www.wago.com/global/i-o-systems/fieldbus-coupler-ethercat/p/750-354)
 - [WAGO 750-602 Documentation](https://www.wago.com/global/i-o-systems/power-supply/p/750-602)
 - [WAGO 750-600 Documentation](https://www.wago.com/global/i-o-systems/end-module/p/750-600)
