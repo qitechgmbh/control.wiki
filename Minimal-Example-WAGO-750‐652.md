@@ -1,4 +1,4 @@
-# Controlling Digital Outputs with WAGO 750-530  
+# Serial Communication with WAGO 750-652
 Complete Hardware + Software Walkthrough
 
 ---
@@ -87,7 +87,7 @@ Working on live EtherCAT terminals can cause serious damage or electrical shock.
 The 750-602 EtherCAT Power Terminal requires 24V DC.  
 In this example, a standard 24V AC/DC adapter with a hollow plug is used.
 
-Perform the following wiring on the 750-530:
+Perform the following wiring on the 750-652:
 
 1. Hollow plug red wire **(+24 V)** → Terminal **6**  
 2. Hollow plug black wire **(0 V)** → Terminal **7**
