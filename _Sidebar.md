@@ -50,7 +50,7 @@
 - [8 Digital Out (750-530)](Minimal‐Example‐Wago750‐530)
 - [Stepper (750-671 & 750-672)](Minimal-Example-Wago-750-671-and-672)
 - [Power Supply (2789‐9052)](The-Wago-2789‐9052-to-Control-Wago-Power-Supplies-via-Modbus-TCP) 
-- [Serial Communication with WAGO 750-652](Minimal-Example-WAGO-750‐652)
+- [WAGO 750-652](Minimal-Example-WAGO-750‐652)
 
 **Elrest:**
 - [8 Digital In + 8 Digital Out (IP20-EC-DI8-DO8)](Minimal-Example-IP20-EC-DI8-DO8)
