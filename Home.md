@@ -64,7 +64,7 @@ Resources for developers working on or with QiTech Control.
 - [Presets](Presets) - Configuration presets
 - [Xtrem Protocol](Xtrem-Protocol) - Xtrem communication protocol
 - [Wago 750-671 & 750-672](Wago-Stepper-Controller) - Wago Stepper Controllers
-
+- [Serial Communication with WAGO 750-652](Minimal-Example-WAGO-750‐652)
 ### Device Examples
 
 Minimal working examples for common EtherCAT devices.
