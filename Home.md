@@ -64,7 +64,7 @@ Resources for developers working on or with QiTech Control.
 - [Presets](Presets) - Configuration presets
 - [Xtrem Protocol](Xtrem-Protocol) - Xtrem communication protocol
 - [Wago 750-671 & 750-672](Wago-Stepper-Controller) - Wago Stepper Controllers
-- [Serial Communication with WAGO 750-652](Minimal-Example-WAGO-750‐652)
+
 ### Device Examples
 
 Minimal working examples for common EtherCAT devices.
@@ -82,6 +82,7 @@ Minimal working examples for common EtherCAT devices.
 - [WAGO 750-530](Minimal‐Example‐Wago750‐530) - Digital output module(8-channel)
 - [WAGO 750-501](Minimal‐Example‐Wago750‐501) - Digital output module(2-channel)
 - [WAGO 750-671 & WAGO-750-672](Minimal-Example-Wago-750-671-and-672) - Stepper Controllers
+- [Serial Communication with WAGO 750-652](Minimal-Example-WAGO-750‐652) - WAGO serial interface
 ### Machines
 
 Machine-specific configurations and documentation.
