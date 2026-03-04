@@ -47,18 +47,75 @@ Please refer to your OS' documentation or search the Internet about how to insta
 
 
 ## Bypassing HTTPS and Authentication
-If you have an isolated network and dont wish to perform Authentication, then you can achieve this by: 
-1. Forking our repository
-2. Changing the Open Ports in nixos/os/configuration.nix:
-```
-  # All the way at the Bottom   
-  networking.firewall.allowedUDPPorts = [ 53 67 69 ];
-  # Change this 
-  networking.firewall.allowedTCPPorts = [ 443 ];
-  # To this
-  networking.firewall.allowedTCPPorts = [ 3001 ];
+If you have an isolated network and don't wish to perform Authentication, then you can achieve this by: 
+### 1. On the HMI panel
+
+```bash
+cd control
+sudo nano nixos/os/configuration.nix
 ```
 
+Find:
+
+```nix
+networking.firewall.allowedTCPPorts = [ 443 ];
+```
+
+Change to:
+
+```nix
+networking.firewall.allowedTCPPorts = [ 443 3001 ];
+```
+
+Save and exit.
+
+---
+
+### 2. Apply the configuration and reboot
+
+```bash
+sudo nixos-rebuild switch --flake .#nixos --impure
+sudo reboot
+```
+
+---
+
+### 3. Verify the server is running
+
+```bash
+systemctl status qitech-control-server --no-pager
+ss -ltnp | grep 3001
+```
+
+The service should be listening on `0.0.0.0:3001`.
+
+---
+
+### 4. Get the panel IP
+
+```bash
+hostname -I
+```
+
+Example:
+
+```
+192.168.130.195
+```
+
+---
+
+### 5. Test from Windows
+
+```powershell
+Test-NetConnection -ComputerName <PANEL_IP> -Port 3001
+```
+
+REST API test:
+
+```powershell
+curl.exe "http://<PANEL_IP>:3001/api/v2/machine"
+```
 Again, you should only ever do this if you have your own reverse proxy with authentication or you have an isolated network.
 
 
