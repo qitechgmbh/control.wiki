@@ -91,7 +91,7 @@ The service should be listening on `0.0.0.0:3001`.
 
 ---
 
-### 4. Get the panel IP
+### 4. Take not of the Panel IP
 
 ```bash
 hostname -I
