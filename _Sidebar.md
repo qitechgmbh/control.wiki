@@ -37,6 +37,9 @@
 - [Testing](Testing-Memtest)
 - [Presets](Presets)
 
+## Video Tutorial Scripts
+- [EP0 - Pilote Episode](https://github.com/qitechgmbh/control/discussions/categories/pilot-episode)
+
 ## Device Examples
 **Beckhoff:**
 - [4 Digital Out (EL2004)](Minimal-Example-El2004)
