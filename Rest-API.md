@@ -64,7 +64,7 @@ networking.firewall.allowedTCPPorts = [ 443 ];
 Change to:
 
 ```nix
-networking.firewall.allowedTCPPorts = [ 443 3001 ];
+networking.firewall.allowedTCPPorts = [ 3001 ];
 ```
 
 Save and exit.
