@@ -61,7 +61,7 @@ This example demonstrates the simplest possible interaction: Sending a message i
 
 ## 3.1 Schematic
 
-![](assets/schema.png)
+![](assets/750-652.png)
 
 ---
 
