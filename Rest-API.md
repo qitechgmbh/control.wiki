@@ -106,8 +106,8 @@ Example:
 ---
 
 ### 5. Test from Windows
-
-```powershell
+**Replace  <PANEL_IP>  with IP from previous step.**
+```powershell 
 Test-NetConnection -ComputerName <PANEL_IP> -Port 3001
 ```
 
