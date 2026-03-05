@@ -8,7 +8,7 @@ All device examples share the same software prerequisites, safety requirements, 
 
 ## 1. Software Setup
 
-Choose one of the two options below depending on your setup. Once both the frontend and backend are running, return to the device example for the device assignment and demo steps.
+Choose one of the two options below depending on your setup. Then use the always-visible **Run Control** section below to start frontend and backend on non-NixOS systems.
 
 ---
 
@@ -101,9 +101,9 @@ After an reboot the NixOS Control System can be opened and the backend service s
 ---
 
 <details>
-<summary><strong>💻 Option B: Using Your Own PC (Linux, macOS, or Windows)</strong></summary>
+<summary><strong>💻 Option B: Setup on Your Own PC (Linux, macOS, or Windows)</strong></summary>
 
-For development or a quick test, the software can be run directly on an existing PC. The following tools are required:
+For development or a quick test, the software can be run directly on an existing PC. Complete these prerequisites first:
 
 ### 1. Install Rust
 
@@ -138,7 +138,7 @@ All subsequent steps are executed within this `control` folder.
 
 ### 4. Install Frontend Dependencies
 
-First navigate into the `electron` subfolder, then install all npm packages:
+From the `control` folder:
 
 ```bash
 cd electron
@@ -147,9 +147,20 @@ npm install
 
 This step downloads all required JavaScript dependencies and may take a moment depending on your internet connection.
 
-### 5. Start the Frontend
+</details>
 
-Once installation is complete, start the frontend. This command is still run from the `electron` folder:
+---
+
+## 2. Run Control (Frontend + Backend)
+
+> **If you use Control NixOS (Option A), this section is not needed.**  
+> After reboot, the backend service starts automatically and you can open the frontend by clicking on the QiTech logo.
+
+Use this section when running control on your own Linux/macOS/Windows PC.
+
+### 2.1 Start the Frontend
+
+Still in the `electron` folder:
 
 ```bash
 npm start
@@ -160,11 +171,11 @@ npm start
 > sudo npm start
 > ```
 
-The Electron window will open – in the background, the frontend connects to the backend, which will be started in the next step.
+The Electron window will open. In the next step, start the backend in a separate terminal.
 
-### 6. Start the Backend
+### 2.2 Start the Backend
 
-The backend is started in a **separate terminal**. First navigate back to the main `control` folder:
+In a **separate terminal**, go to the main `control` folder:
 
 ```bash
 cd /path/to/control
@@ -189,18 +200,16 @@ cargo run --features development-build
 
 > **Note:** The `--features development-build` flag enables development mode with more relaxed real-time requirements. The first build may take several minutes as Rust compiles all dependencies. Subsequent builds are significantly faster.
 
-</details>
-
 ---
 
-## 2. Safety Warning
+## 3. Safety Warning
 
 > ⚠️ **Always disconnect power before wiring.**  
 > Working on live EtherCAT terminals can cause serious damage or electrical shock.
 
 ---
 
-## 3. Safe Wiring Procedure
+## 4. Safe Wiring Procedure
 
 This applies to both Beckhoff and WAGO spring-clamp terminals:
 
