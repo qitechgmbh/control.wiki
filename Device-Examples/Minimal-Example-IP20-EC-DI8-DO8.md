@@ -38,11 +38,8 @@ Unlike Beckhoff EtherCAT terminal stacks (which require an EK1100 bus coupler), 
 - Wiring tools and appropriate conductors
 
 ### Software
-*(Installation steps in Section 4)*
-- Rust toolchain
-- Node.js + npm
-- Git
-- QiTech Control repository
+
+> See [Device Example Basics](Device-Example-Basics) for software prerequisites.
 
 ---
 
@@ -56,9 +53,7 @@ The Elrest IP20-EC-DI8-DO8 combines a fieldbus coupler and I/O in a single unit.
 
 The device requires 24 V DC on its power terminals. Refer to the official Elrest documentation for the exact terminal layout of your hardware revision.
 
-#### ⚠️ Safety Warning
-Always disconnect power before wiring.
-Working on live fieldbus devices can cause serious damage or electrical shock.
+> ⚠️ Always disconnect power before wiring. See [Device Example Basics](Device-Example-Basics#2-safety-warning) for the safe wiring procedure.
 
 ### 3.3 Digital Outputs (DO1–DO8)
 
@@ -76,41 +71,7 @@ Use a standard LAN cable to connect your PC directly to the **EtherCAT** (X1) po
 
 ## 4. Software Setup
 
-### 4.1 Installing on Ubuntu/Debian
-
-```bash
-# Press Enter when prompted
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-
-sudo apt update
-sudo apt install -y npm nodejs git
-
-git clone git@github.com:qitechgmbh/control.git
-cd control/electron
-npm install
-```
-
-### 4.2 Running the Backend
-
-```bash
-./cargo_run_linux.sh
-```
-
-This script:
-- Builds the backend
-- Grants required system capabilities (raw sockets)
-- Starts EtherCAT communication
-
-Ensure the IP20-EC-DI8-DO8 is connected and powered before running.
-
-### 4.3 Running the Frontend
-
-```bash
-cd electron
-npm run start
-```
-
-This launches the QiTech Control dashboard.
+> See [Device Example Basics](Device-Example-Basics) to install and run the software, then return here for the device-specific demo steps.
 
 ---
 

@@ -31,11 +31,8 @@ The goal was to control a 24V stepper motor via EtherCAT using a custom Rust bac
 ## 2. Requirements
 
 ### Software
-- Rust toolchain
-- Node.js + npm
-- Git
-- QiTech Control repository
-- EtherCAT HAL (included inside repo)
+
+> See [Device Example Basics](Device-Example-Basics) for software prerequisites.
 
 ### Hardware
 - **EtherCAT Master:** Linux PC
@@ -55,19 +52,7 @@ The goal was to control a 24V stepper motor via EtherCAT using a custom Rust bac
 This wiring configuration powers the EL7031-0030.  
 It is not the only possible wiring but is the **simplest functional setup**.
 
-#### ⚠️ Safety Warning
-Always disconnect power before wiring.  
-Working on live EtherCAT terminals can cause serious damage or electrical shock.
-
----
-
-#### 3.2.1 Safe Wiring Procedure (Beckhoff Recommended)
-
-1. Insert a screwdriver **straight** into the square release hole.
-2. Insert the stripped wire into the round opening.
-3. Remove the screwdriver — the spring clamp locks the wire.
-
-![](assets/wiring.png)
+> ⚠️ Always disconnect power before wiring. See [Device Example Basics](Device-Example-Basics#2-safety-warning) for the safe wiring procedure.
 
 ---
 
@@ -149,42 +134,7 @@ Also, see the documentation of the EtherCAT terminal ([EL7031-0030](https://down
 
 ## 4. Software Setup
 
-### 4.1 Installing on Linux (this depends on your distro)
-
-Paste this into your terminal:
-
-```bash
-# Press Enter when prompted
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-
-sudo apt update
-sudo apt install -y npm nodejs git
-
-git clone git@github.com:qitechgmbh/control.git
-cd control/electron
-npm install
-```
-
-### 4.2 Running the Backend
-
-```bash
-./cargo_run_linux.sh
-```
-
-This script:
-- Builds the backend
-- Grants required system capabilities (raw sockets)
-- Starts EtherCAT communication
-
-### 4.3 Running the Frontend
-
-```bash
-# move to the control directory
-cd electron
-npm run start
-```
-
-This launches the QiTech Control dashboard.
+> See [Device Example Basics](Device-Example-Basics) to install and run the software, then return here for the device-specific demo steps.
 
 ---
 

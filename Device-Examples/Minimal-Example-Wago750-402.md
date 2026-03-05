@@ -41,11 +41,7 @@ Displaying digital inputs in the QiTech Control Dashboard.
 
 ## 2.2 Software
 
-- Rust toolchain
-- Node.js + npm
-- Git
-- QiTech Control repository
-- EtherCAT HAL (included in repository)
+> See [Device Example Basics](Device-Example-Basics) for software prerequisites.
 
 ---
 
@@ -57,20 +53,7 @@ Displaying digital inputs in the QiTech Control Dashboard.
 
 ---
 
-### ⚠ Safety Warning
-
-Always disconnect power before wiring.  
-Working on live EtherCAT terminals can cause serious damage or electrical shock.
-
----
-
-## 3.2 Safe Wiring Procedure
-
-1. Insert a screwdriver straight into the square release hole.
-2. Insert the stripped wire into the round opening.
-3. Remove the screwdriver — the spring clamp locks the wire.
-
-![Wiring Procedure](assets/wiring.png)
+> ⚠️ Always disconnect power before wiring. See [Device Example Basics](Device-Example-Basics#2-safety-warning) for the safe wiring procedure.
 
 ---
 
@@ -149,44 +132,7 @@ Connect the 2787-2144 power supply to a power outlet.
 
 # 4. Software Setup
 
-## 4.1 Installation (Ubuntu/Debian)
-
-```bash
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-
-sudo apt update
-sudo apt install -y npm nodejs git
-
-git clone git@github.com:qitechgmbh/control.git
-cd control/electron
-npm install
-```
-
----
-
-## 4.2 Running the Backend
-
-```bash
-./cargo_run_linux.sh
-```
-
-This script:
-- Builds the backend
-- Grants required system capabilities (raw sockets)
-- Starts EtherCAT communication
-
-Ensure the hardware is connected before running.
-
----
-
-## 4.3 Running the Frontend
-
-```bash
-cd electron
-npm run start
-```
-
-This launches the QiTech Control Dashboard.
+> See [Device Example Basics](Device-Example-Basics) to install and run the software, then return here for the device-specific demo steps.
 
 ---
 

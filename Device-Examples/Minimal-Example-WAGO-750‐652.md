@@ -47,11 +47,7 @@ This example demonstrates the simplest possible interaction: Sending a message i
 
 ## 2.2 Software
 
-(Installation guide provided in Section 4)
-
-- Rust toolchain (backend machine code)
-- Node.js + npm/yarn (frontend interface)
-- Project repository cloned locally (includes HAL bindings and dependencies)
+> See [Device Example Basics](Device-Example-Basics) for software prerequisites.
 
 ---
 
@@ -65,20 +61,7 @@ This example demonstrates the simplest possible interaction: Sending a message i
 
 ---
 
-### ⚠️ Safety Warning
-
-Always disconnect power before wiring.  
-Working on live EtherCAT terminals can cause serious damage or electrical shock.
-
----
-
-## 3.2 Safe Wiring Procedure
-
-1. Insert a screwdriver **straight** into the square release hole.  
-2. Insert the stripped wire into the round opening.  
-3. Remove the screwdriver — the spring clamp locks the wire.
-
-<img src="assets/wiring.png" width="100%">
+> ⚠️ Always disconnect power before wiring. See [Device Example Basics](Device-Example-Basics#2-safety-warning) for the safe wiring procedure.
 
 ---
 
@@ -92,7 +75,7 @@ Perform the following wiring on the 750-652:
 1. Hollow plug red wire **(+24 V)** → Terminal **6**  
 2. Hollow plug black wire **(0 V)** → Terminal **7**
 
-<img src="assets/WAGO750_602_wired.JPG" width="60%">
+<img src="/assets/WAGO750_602_wired.JPG" width="60%">
 
 ---
 
@@ -100,15 +83,15 @@ Perform the following wiring on the 750-652:
 
 Slide the 750-602 EtherCAT Power Terminal onto the right side of the 750-354 Coupler until it locks.
 
-<img src="assets/coupler_integrated.JPG" width="60%">
-<img src="assets/coupler_locked.JPG" width="60%">
+<img src="/assets/coupler_integrated.JPG" width="60%">
+<img src="/assets/coupler_locked.JPG" width="60%">
 
 Perform the following wiring:
 
 1. Red wire Terminal **2** of 750-602 → Supply voltage port **(+24 V)** of the 750-354  
 2. Black wire Terminal **3** of 750-602 → Supply voltage port **(0 V)** of the 750-354  
 
-<img src="assets/coupler_wired.JPG" width="60%">
+<img src="/assets/coupler_wired.JPG" width="60%">
 
 ---
 
@@ -132,7 +115,7 @@ Slide the 750-600 End Module onto the right side of the 750-652 until it locks.
 
 Connect the 24V AC/DC adapter to the hollow plug installed earlier.
 
-<img src="assets/adapter.jpeg" width="60%">
+<img src="/assets/adapter.jpeg" width="60%">
 
 ## 3.8 Ethernet
 
@@ -144,47 +127,7 @@ Connect your PC to one of the Ethernet ports of the 750-354 Coupler.
 
 # 4. Software Setup
 
----
-
-## 4.1 Installation (Ubuntu/Debian)
-
-```bash
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-
-sudo apt update
-sudo apt install -y npm nodejs git
-
-git clone git@github.com:qitechgmbh/control.git
-cd control/electron
-npm install
-```
-
----
-
-## 4.2 Running the Backend
-
-```bash
-./cargo_run_linux.sh
-```
-
-This script:
-
-- Builds the backend  
-- Grants required system capabilities (raw sockets)  
-- Starts EtherCAT communication  
-
-Ensure the hardware is connected before running.
-
----
-
-## 4.3 Running the Frontend
-
-```bash
-cd electron
-npm run start
-```
-
-This launches the QiTech Control Dashboard.
+> See [Device Example Basics](Device-Example-Basics) to install and run the software, then return here for the device-specific steps.
 
 # 5. Configuration of the Serial Interface
 In the case of most "complex" Wago I/O Terminals with configuration it is handled through Wago I/O Check.

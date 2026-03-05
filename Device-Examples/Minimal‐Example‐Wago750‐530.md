@@ -57,11 +57,7 @@ This example demonstrates the simplest possible interaction: toggling the output
 
 ## 2.2 Software
 
-(Installation guide provided in Section 4)
-
-- Rust toolchain (backend machine code)
-- Node.js + npm/yarn (frontend interface)
-- Project repository cloned locally (includes HAL bindings and dependencies)
+> See [Device Example Basics](Device-Example-Basics) for software prerequisites.
 
 ---
 
@@ -75,20 +71,7 @@ This example demonstrates the simplest possible interaction: toggling the output
 
 ---
 
-### ⚠️ Safety Warning
-
-Always disconnect power before wiring.  
-Working on live EtherCAT terminals can cause serious damage or electrical shock.
-
----
-
-## 3.2 Safe Wiring Procedure
-
-1. Insert a screwdriver **straight** into the square release hole.  
-2. Insert the stripped wire into the round opening.  
-3. Remove the screwdriver — the spring clamp locks the wire.
-
-<img src="assets/wiring.png" width="100%">
+> ⚠️ Always disconnect power before wiring. See [Device Example Basics](Device-Example-Basics#2-safety-warning) for the safe wiring procedure.
 
 ---
 
@@ -154,47 +137,7 @@ Connect your PC to one of the Ethernet ports of the 750-354 Coupler.
 
 # 4. Software Setup
 
----
-
-## 4.1 Installation (Ubuntu/Debian)
-
-```bash
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-
-sudo apt update
-sudo apt install -y npm nodejs git
-
-git clone git@github.com:qitechgmbh/control.git
-cd control/electron
-npm install
-```
-
----
-
-## 4.2 Running the Backend
-
-```bash
-./cargo_run_linux.sh
-```
-
-This script:
-
-- Builds the backend  
-- Grants required system capabilities (raw sockets)  
-- Starts EtherCAT communication  
-
-Ensure the hardware is connected before running.
-
----
-
-## 4.3 Running the Frontend
-
-```bash
-cd electron
-npm run start
-```
-
-This launches the QiTech Control Dashboard.
+> See [Device Example Basics](Device-Example-Basics) to install and run the software, then return here for the device-specific demo steps.
 
 ---
 

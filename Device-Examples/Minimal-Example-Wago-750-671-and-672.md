@@ -50,12 +50,8 @@ Controlling stepper motor velocity from the QiTech Control Dashboard.
 
 ## 2.2 Software
 
-- Rust toolchain
-- Node.js + npm
-- Git
-- QiTech Control repository
-- EtherCAT HAL (included in repository)
-- WAGO I/O CHECK *(750-671 only — required to set Application Selector)*
+> See [Device Example Basics](Device-Example-Basics) for software prerequisites.  
+> Additionally: **WAGO I/O CHECK** *(750-671 only — required to set Application Selector)*
 
 ---
 
@@ -66,21 +62,8 @@ Controlling stepper motor velocity from the QiTech Control Dashboard.
 
 ---
 
-### ⚠ Safety Warning
-
-Always disconnect power before wiring.  
-Working on live EtherCAT terminals or motor power lines can cause serious damage or electrical shock.  
-Ensure motor power voltage does not exceed the rated maximum for your terminal model.
-
----
-
-## 3.2 Safe Wiring Procedure
-
-1. Insert a screwdriver straight into the square release hole.
-2. Insert the stripped wire into the round opening.
-3. Remove the screwdriver — the spring clamp locks the wire.
-
-<img width="258" height="206" alt="wiring" src="https://github.com/user-attachments/assets/1512813c-f670-4096-986b-c2be10205005" />
+> ⚠️ Always disconnect power before wiring. See [Device Example Basics](Device-Example-Basics#2-safety-warning) for the safe wiring procedure.  
+> Ensure motor power voltage does not exceed the rated maximum for your terminal model.
 
 ---
 
@@ -166,44 +149,7 @@ The 750-671 requires speed control mode to be activated in WAGO I/O CHECK before
 
 # 4. Software Setup
 
-## 4.1 Installation (Ubuntu/Debian)
-
-```bash
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-
-sudo apt update
-sudo apt install -y npm nodejs git
-
-git clone git@github.com:qitechgmbh/control.git
-cd control/electron
-npm install
-```
-
----
-
-## 4.2 Running the Backend
-
-```bash
-./cargo_run_linux.sh
-```
-
-This script:
-- Builds the backend
-- Grants required system capabilities (raw sockets)
-- Starts EtherCAT communication
-
-Ensure all hardware is connected and powered before running.
-
----
-
-## 4.3 Running the Frontend
-
-```bash
-cd electron
-npm run start
-```
-
-This launches the QiTech Control Dashboard.
+> See [Device Example Basics](Device-Example-Basics) to install and run the software, then return here for the device-specific demo steps.
 
 ---
 

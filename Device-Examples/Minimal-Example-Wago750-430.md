@@ -31,28 +31,14 @@ This example shows one of the simplest hardware interactions: reading 8 digital 
 ---
 
 ### Software
-*(Installation steps in Section 4)*
 
-- Rust toolchain
-- Node-js + npm
-- Git
-- QiTech Control repository
-- EtherCAT HAL *(included inside repo)*
+> See [Device Example Basics](Device-Example-Basics) for software prerequisites.
 
 ---
 
 ## 3. Hardware Setup
 
-#### ⚠️ Safety Warning
-Always disconnect power before wiring.
-Working on live EtherCAT terminals can cause serious damage or electrical shock.
-
-### 3.1 Safe Wiring Procedure
-1. Insert a screwdriver **straight** into the square release hole.
-2. Insert the stripped wire into the round opening.
-3. Remove the screwdriver — the spring clamp locks the wire.
-
----
+> ⚠️ Always disconnect power before wiring. See [Device Example Basics](Device-Example-Basics#2-safety-warning) for the safe wiring procedure.
 
 ### 3.2 Wiring Steps (Used in This Example)
 
@@ -64,7 +50,7 @@ Perform the following wiring on the Ethernet-Switch:
 2. Black wire (0V) → RPS-
 
 #### **Figure 1 —**
-<img src="assets/WAGO750_402_switch.JPG" width="400">
+<img src="/assets/WAGO750_402_switch.JPG" width="400">
 
 ---
 
@@ -75,7 +61,7 @@ Wire the **750-354 EtherCAT Coupler** to the power supply:
 2. Yellow wire (0V)
 
 #### **Figure 2 —**
-<img src="assets/WAGO750_402_coupler.JPG" width="400">
+<img src="/assets/WAGO750_402_coupler.JPG" width="400">
 
 ---
 
@@ -92,7 +78,7 @@ Perform the following wiring steps:
 5. Yellow wire (0V) from **750-354 EtherCAT Coupler** → **Terminal 7**
 
 #### **Figure 3 — Wiring**
-<img src="assets/WAGO750_402_power_terminal.JPG" width="400">
+<img src="/assets/WAGO750_402_power_terminal.JPG" width="400">
 
 ---
 
@@ -127,44 +113,13 @@ Use a standard LAN cable to connect your PC → **852-1322 Ethernet-Switch**
 And another from **852-1322 Ethernet-Switch** → **750-354 EtherCAT Coupler**
 
 #### **Figure 4 — Ethernet**
-<img src="assets/WAGO750_402_ethernet.JPG" width="400">
+<img src="/assets/WAGO750_402_ethernet.JPG" width="400">
 
 ---
 
 ## 4. Software Setup
 
-### 4.1 Installing on Ubuntu/Debian
-Paste this into your terminal:
-
-```bash
-# Press Enter when prompted
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-
-sudo apt update
-sudo apt install -y npm nodejs git
-
-git clone git@github.com:qitechgmbh/control.git
-cd control/electron
-npm install
-```
-
-### 4.2 Running the Backend
-```bash
-./cargo_run_linux.sh
-```
-This script:
-- Builds the backend
-- Grants required system capabilities (raw sockets)
-- Starts EtherCAT communication
-
-Ensure the WAGO 750-430 is connected.
-
-### 4.3 Running the Frontend
-```bash
-cd electron
-npm run start
-```
-This launches the QiTech Control dashboard.
+> See [Device Example Basics](Device-Example-Basics) to install and run the software, then return here for the device-specific demo steps.
 
 ---
 

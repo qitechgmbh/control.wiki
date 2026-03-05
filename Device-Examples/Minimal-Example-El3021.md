@@ -27,19 +27,7 @@ The EL3021 Analog Input example demonstrates how to measure analog current on a 
 ![](assets/EL3021_schematic.png)
 The 24V supply powers the EL2004, while the adjustable power supply generates the analog input signal for the EL3021.
 
-#### ⚠️ Safety Warning  
-Always disconnect power before wiring.  
-Working on live EtherCAT terminals can cause serious damage or electrical shock.
-
-### 3.2.1 Safe Wiring Procedure (Beckhoff Recommended)
-
-1. Insert a screwdriver **straight** into the square release hole.  
-2. Insert the stripped wire into the round opening.  
-3. Remove the screwdriver — the spring clamp locks the wire.
-
-![](assets/wiring.png)
-
----
+> ⚠️ Always disconnect power before wiring. See [Device Example Basics](Device-Example-Basics#2-safety-warning) for the safe wiring procedure.
 
 ### 3.2.2 Wiring Steps (Used in This Example)
 
@@ -103,41 +91,7 @@ The final powered up and connected setup should look like this:
 
 ## 4. Software Setup
 
-### 4.1 Installing on Ubuntu/Debian
-
-Paste this into your terminal:
-
-```bash
-# Press Enter when prompted
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-
-sudo apt update
-sudo apt install -y npm nodejs git
-
-git clone git@github.com:qitechgmbh/control.git
-cd control/electron
-npm install
-```
-### 4.2 Running the Backend
-```bash
-./cargo_run_linux.sh
-```
-This script:
-
-- Builds the backend
-
-- Grants required system capabilities (raw sockets)
-
-- Starts EtherCAT communication
-
-Ensure the EK1100 is connected.
-
-### 4.3 Running the Frontend
-```bash
-cd electron
-npm run start
-```
-This launches the QiTech Control dashboard.
+> See [Device Example Basics](Device-Example-Basics) to install and run the software, then return here for the device-specific demo steps.
 
 ## 5. Demo
 
