@@ -208,4 +208,4 @@ This applies to both Beckhoff and WAGO spring-clamp terminals:
 2. Insert the stripped wire into the round opening.
 3. Remove the screwdriver — the spring clamp locks the wire.
 
-![](/assets/wiring.png)
+![](assets/wiring.png)
