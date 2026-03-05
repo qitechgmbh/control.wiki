@@ -129,7 +129,7 @@ Connect the 24V AC/DC adapter to the hollow plug installed earlier.
 
 ## 3.8 Ethernet
 
-Connect your PC to one of the Ethernet ports of the 750-354 Coupler.
+Connect your PC to the INPUT port of the 750-354 Coupler.
 
 <img src="assets/Final_Wago_8DO.JPG" width="60%">
 
