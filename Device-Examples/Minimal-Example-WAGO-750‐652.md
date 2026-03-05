@@ -75,7 +75,7 @@ Perform the following wiring on the 750-652:
 1. Hollow plug red wire **(+24 V)** → Terminal **6**  
 2. Hollow plug black wire **(0 V)** → Terminal **7**
 
-<img src="/assets/WAGO750_602_wired.JPG" width="60%">
+<img src="assets/WAGO750_602_wired.JPG" width="60%">
 
 ---
 
@@ -83,15 +83,15 @@ Perform the following wiring on the 750-652:
 
 Slide the 750-602 EtherCAT Power Terminal onto the right side of the 750-354 Coupler until it locks.
 
-<img src="/assets/coupler_integrated.JPG" width="60%">
-<img src="/assets/coupler_locked.JPG" width="60%">
+<img src="assets/coupler_integrated.JPG" width="60%">
+<img src="assets/coupler_locked.JPG" width="60%">
 
 Perform the following wiring:
 
 1. Red wire Terminal **2** of 750-602 → Supply voltage port **(+24 V)** of the 750-354  
 2. Black wire Terminal **3** of 750-602 → Supply voltage port **(0 V)** of the 750-354  
 
-<img src="/assets/coupler_wired.JPG" width="60%">
+<img src="assets/coupler_wired.JPG" width="60%">
 
 ---
 
@@ -115,7 +115,7 @@ Slide the 750-600 End Module onto the right side of the 750-652 until it locks.
 
 Connect the 24V AC/DC adapter to the hollow plug installed earlier.
 
-<img src="/assets/adapter.jpeg" width="60%">
+<img src="assets/adapter.jpeg" width="60%">
 
 ## 3.8 Ethernet
 

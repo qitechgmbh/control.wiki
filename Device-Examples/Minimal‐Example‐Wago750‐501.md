@@ -46,7 +46,7 @@ Perform the following wiring on the Ethernet-Switch:
 2. Black wire (0V) → RPS-
 
 #### **Figure 1 —**
-<img src="/assets/WAGO750_402_switch.JPG" width="400">
+<img src="assets/WAGO750_402_switch.JPG" width="400">
 
 ---
 
@@ -57,7 +57,7 @@ Wire the **750-354 EtherCAT Coupler** to the power supply:
 2. Yellow wire (0V)
 
 #### **Figure 2 —**
-<img src="/assets/WAGO750_402_coupler.JPG" width="400">
+<img src="assets/WAGO750_402_coupler.JPG" width="400">
 
 ---
 
@@ -74,7 +74,7 @@ Perform the following wiring steps:
 5. Yellow wire (0V) from **750-354 EtherCAT Coupler** → **Terminal 7**
 
 #### **Figure 3 — Wiring**
-<img src="/assets/WAGO750_402_power_terminal.JPG" width="400">
+<img src="assets/WAGO750_402_power_terminal.JPG" width="400">
 
 ---
 
@@ -110,7 +110,7 @@ Use a standard LAN cable to connect your PC → **852-1322 Ethernet-Switch**
 And another from **852-1322 Ethernet-Switch** → **750-354 EtherCAT Coupler**
 
 #### **Figure 4 — Ethernet**
-<img src="/assets/WAGO750_402_ethernet.JPG" width="400">
+<img src="assets/WAGO750_402_ethernet.JPG" width="400">
 
 ## 4. Software Setup
 
