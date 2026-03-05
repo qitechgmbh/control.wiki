@@ -41,6 +41,8 @@
 - [EP0 - Pilote Episode](https://github.com/qitechgmbh/control/discussions/categories/pilot-episode)
 
 ## Device Examples
+- [Basics](Device-Example-Basics)
+
 **Beckhoff:**
 - [4 Digital Out (EL2004)](Minimal-Example-El2004)
 - [1 Analog In (EL3021)](Minimal-Example-El3021)
@@ -48,8 +50,10 @@
 
 **WAGO:**
 - [4 Digital In (750-402)](Minimal-Example-Wago750-402)
+- [8 Digital In (750-430)](Minimal-Example-Wago750-430)
 - [8 Digital In + 8 Digital Out (750-1506)](Minimal‐Example‐Wago750‐1506)
 - [4 Analog In (750-455)](Minimal-Example-Wago-750-455)
+- [2 Digital Out (750-501)](Minimal‐Example‐Wago750‐501)
 - [8 Digital Out (750-530)](Minimal‐Example‐Wago750‐530)
 - [Stepper (750-671 & 750-672)](Minimal-Example-Wago-750-671-and-672)
 - [Power Supply (2789‐9052)](The-Wago-2789‐9052-to-Control-Wago-Power-Supplies-via-Modbus-TCP) 
