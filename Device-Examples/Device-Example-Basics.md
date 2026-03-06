@@ -46,7 +46,7 @@ The required NixOS 24.11 image can be downloaded here:
 First, open a terminal and edit the NixOS configuration:
 
 ```bash
-sudo edit /etc/nixos/configuration.nix
+sudo nano /etc/nixos/configuration.nix
 ```
 
 Scroll down in the configuration until you see the `thunderbird` entry. Add `git` on a new line below it:
