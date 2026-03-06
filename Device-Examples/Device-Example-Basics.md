@@ -35,7 +35,7 @@ The required NixOS 24.11 image can be downloaded here:
 2. Insert the flashed USB drive and press **F7** at startup to open the boot menu.
 3. In the boot menu, select the USB drive (General UDisk 5.0) instead of the default drive and confirm with **Enter**.
 
-<img width="1238" height="727" alt="diagram" src="https://github.com/user-attachments/assets/fd765b66-3c81-4094-a231-3020c4443cd9" />
+<img width="1238" height="" alt="Image showing what to click" src="https://github.com/user-attachments/assets/fd765b66-3c81-4094-a231-3020c4443cd9" />
 
 4. Run through the NixOS installer, then connect to Wi-Fi to proceed with the next steps.
 
