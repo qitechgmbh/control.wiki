@@ -37,10 +37,10 @@
 - [Testing](Testing-Memtest)
 - [Presets](Presets)
 
-## Video Tutorial Scripts
+## Video Tutorial Examples
 - [EP0 - Pilote Episode](https://github.com/qitechgmbh/control/discussions/categories/pilot-episode)
 
-## Device Examples
+## Minimal Examples
 - [Basics](Device-Example-Basics)
 
 **Beckhoff:**
