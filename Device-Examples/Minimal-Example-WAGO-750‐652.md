@@ -134,7 +134,7 @@ In the case of most "complex" Wago I/O Terminals with configuration it is handle
 
 For Demonstration purposes we configure 48 byte process image, rs485 half-duplex, a baudrate of 19200bps, 8 data-bits, 1 stop-bits and no parity:
 
-<img width="1425" height="744" alt="Screenshot 2026-03-02 130758" src="https://github.com/user-attachments/assets/fab78ef0-b4b2-448e-9e9b-ea48bba3eeab" />
+<img alt="Screenshot 2026-03-02 130758" src="https://github.com/user-attachments/assets/fab78ef0-b4b2-448e-9e9b-ea48bba3eeab" />
 
 If you wish to communicate with the serial terminal, then these settings have to match the settings the communication partner has. 
 
@@ -170,20 +170,20 @@ For both devices:
 Restart the backend.
 
 In the vertical navigation bar, **Wago Serial Test** should now appear. Click on it:
-<img width="1448" height="948" alt="Vertical Bar Wago Serial Machine" src="https://github.com/user-attachments/assets/7323b2b6-3464-4662-9b68-ed984ed9fac8" />
+<img alt="Vertical Bar Wago Serial Machine" src="https://github.com/user-attachments/assets/7323b2b6-3464-4662-9b68-ed984ed9fac8" />
 
 ---
 
 You can send a message of up to 22 character length by typing into the input field and pressing send.
 Here you can also see any data received by the serial terminal:
-<img width="1185" height="757" alt="image" src="https://github.com/user-attachments/assets/e7db630d-5e2a-4a25-8fd1-515712e0dea1" />
+<img alt="image" src="https://github.com/user-attachments/assets/e7db630d-5e2a-4a25-8fd1-515712e0dea1" />
 
 
 To send and receive you can use any program you wish.
 In this example we have used putty as it is an easy to use program for something like this.
 After configuring the settings and pressing Open, a Terminal Window opens in which you can type to send data and in which you also receive the message of the 750-652:
 
-<img width="848" height="781" alt="Screenshot From 2026-03-03 12-46-20" src="https://github.com/user-attachments/assets/24e72d2f-b2db-4db3-b815-e01036cdf44e" />
+<img alt="Screenshot From 2026-03-03 12-46-20" src="https://github.com/user-attachments/assets/24e72d2f-b2db-4db3-b815-e01036cdf44e" />
 
 
 
