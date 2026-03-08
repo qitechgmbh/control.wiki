@@ -51,6 +51,151 @@ At no point do we have to manually revert our changes to get our production line
 
 </details>
 
+# The Nix-Files involved
+
+As highlighted in the previous section, we manage the operating system configuration within this repository.
+The following provides an overview of the Nix-specific files contained in this repository.
+
+- `./flake.nix`- This file tells the Nix package manager that QiTech Control can be understood as a [Nix flake](https://nixos.wiki/wiki/flakes). It tells NixOS about the two packages contained (server and electron) and that a `configuration.nix` can be derived from this flake.
+- `./nixos/gitInfo.nix`- With this file, the Nix package manager can use information about this repository during the build process. Doing so allows us to show the installed version to the user, among other things.
+- `./nixos/packages/electron.nix`- This file defines how our front-end package should be built.
+- `./nixos/packages/server.nix`- Similarly, in this file, we build our back-end, the control server.
+- `./nixos/os/ci-hardware-configuration.nix`- This file contains made up hardware information, only used in CI builds.
+- `./nixos/os/configuration.nix`- This is the main configuration file. Here we specify what QiTech Control actually looks like as an operating system.
+- `./nixos/os/home.nix`- In addition to the previous file, this file contains user specific configuration. It mainly configures the desktop environment and how our front-end is integrated into it.
+- `./nixos/modules/qitech.nix`- This file defined additional options, that can be set to adjust QiTech Control during installation.
+- `./nixos/default.nix`- In this file, we list the defaults that should be used when developing QiTech Control on NixOS. It lists the packages described above and standard [development shell](https://nixos.wiki/wiki/Development_environment_with_nix-shell).
+
+<details>
+
+<summary><b>The Nix files in depth.</b></summary>
+
+### `./flake.nix`
+The `flake.nix` file defines the main entry point for the Nix flake system, providing:
+
+- Package outputs for both the server and electron frontend
+- Use of the Rust beta channel with specific extensions and targets
+- NixOS module export for system-wide integration
+
+This file defines the Nix flake structure and imports for the QiTech Control system:
+
+- **Inputs**:
+  - `nixpkgs` - The NixOS package repository
+  - `home-manager` - For managing user environment configuration
+  - `qitech-control` - The QiTech Control software repository
+  - `rust-overlay` - For Rust toolchain management
+
+- **Overlays**:
+  - Makes Rust toolchain available system-wide
+  - Brings QiTech packages into the system package set
+
+- **System Configuration**:
+  - Creates a complete NixOS system named "nixos"
+  - Incorporates QiTech modules and Home Manager
+  - Applies overlays to make packages available
+
+### `./nixos/packages/electron.nix`
+
+This defines how to build the Electron frontend:
+
+- Builds and packages the Electron application with npm
+- Configures desktop integration (icons, application menu entries)
+- Handles proper security and sandbox settings
+- Creates a wrapper script for launching the application
+
+### `./nixos/packages/server.nix`
+
+This defines how to build the server component:
+
+- Uses Rust beta toolchain
+- Requires libpcap and libudev for hardware access
+- Includes memory optimization for constrained build environments
+- Creates dynamically linked binary with runtime dependencies
+
+### `./nixos/os/configuration.nix`
+
+The main NixOS system configuration file:
+
+- **System Basics**:
+  - Uses systemd-boot and EFI
+  - Configures the latest Linux kernel
+  - Enables flakes support
+
+- **User and Group Management**:
+  - Creates a `realtime` group for low-latency operations
+  - Configures the `qitech` user with appropriate permissions
+  - Sets up the `qitech-service` user/group for the service
+
+- **Real-time Configuration**:
+  - Sets process priority, memory locking, and nice levels for real-time users
+  - Disables sleep/suspend/hibernate
+
+- **Desktop Environment**:
+  - Configures GNOME desktop with automatic login
+  - Removes unnecessary GNOME applications
+  - Adds required extensions and tools
+
+- **QiTech Control Integration**:
+  - Enables the QiTech service
+  - Configures firewall and networking
+  - Sets the service to run on port 3001
+
+- **Package Management**:
+  - Installs the QiTech electron app system-wide
+  - Adds required tools like git and GNOME extensions
+
+
+### `./nixos/os/home.nix`
+
+The Home Manager configuration for the `qitech` user:
+
+- **Autostart Configuration**:
+  - Adds an autostart entry for the QiTech electron app
+
+- **GNOME Desktop Customization**:
+  - Sets custom QiTech wallpaper
+  - Enables on-screen keyboard
+  - Disables screen blanking, timeout, and locking
+  - Configures power settings to prevent sleep
+
+- **Dock Configuration**:
+  - Configures the GNOME dash-to-dock extension
+  - Sets the dock to be visible on all monitors
+  - Pins the QiTech application to the dock
+
+- **Workspace Settings**:
+  - Configures display and workspace behavior
+  - Sets favorite applications
+
+
+### `./nixos/modules/qitech.nix`
+
+NixOS module for system-wide integration:
+
+- Configures the systemd service for the server
+- Sets up a dedicated user/group with appropriate permissions
+- Configures udev rules for hardware access
+- Sets up real-time privileges for low-latency operation
+- Provides firewall configuration options
+- Installs desktop integration for the Electron app
+
+### `./nixos/default.nix`
+
+This file provides a non-flake way to use the packages and defines a development shell:
+
+```bash
+## Start development shell without using flakes
+nix-shell ./nixos
+
+## Build server without flakes
+nix-build ./nixos -A server
+
+## Build electron without flakes
+nix-build ./nixos -A electron
+```
+
+</details>
+
 # How we do updates
 1. The user selects a version (commit/branch/tag) of the software they want to install
 2. The repo is cloned to the local machine
