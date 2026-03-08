@@ -38,8 +38,6 @@ ping <MODBUSIP>
   <p align="center">Working admin interface.</p>
 
 From here, you are already able to read values or configure/enable/disable to power supply by hand.
-The following shows a few possible connection setups.
-Pick whatever fits your use case best.
 
 <div align="center"><img width="auto" height="700px" src="https://github.com/user-attachments/assets/c9dee9ac-8a7a-4bb5-9769-47010836e91f" /></div>
 <p align="center">The 2789‐9052 with one Ethernet port connected above the 2787-2144 (but could be also be another power supply).</p>
@@ -77,6 +75,11 @@ cargo add anyhow
 ```
 
 4) Put the following rust code into the file `src/modbus_tcp.rs`:
+
+<details>
+
+<summary>Open to full code.</summary>
+
 ```rust
 use std::fmt::{self, Debug};
 use std::net::{SocketAddr, TcpStream};
@@ -324,6 +327,8 @@ impl ModbusTcpDevice {
 }
 ```
 This is a super minimalistic implementation of the Modbus TCP protocol. It supports reading and writing to registers (function codes 3 and 16, see Modbus TCP below).
+
+</details>
 
 5) In `src/main.rs`, you should now be able to create a Modbus TPC devices, read registers and write registers.
 The following code confirms that we are in fact connected to the 2789‐9052,
