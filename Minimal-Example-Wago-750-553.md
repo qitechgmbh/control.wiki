@@ -43,8 +43,6 @@ Each channel can be set individually or all at once via sliders in the QiTech Co
 
 The WAGO 750-553 is a 4-channel analog output module that generates 0–20 mA DC current signals. Each channel uses a 2-wire actuator connection with 8 CAGE CLAMP® terminals in total. The module has a green function LED (A) and a red error LED (B). It requires a 24 VDC field-side supply voltage via the power jumper contacts in addition to the 5 VDC system supply through the backplane.
 
-<!-- TODO: Add photo of the 750-553 module front view -->
-
 ### 3.2 Wiring the Ethernet-Switch
 
 We supply power to the other devices by using the **750-602 EtherCAT Power Terminal**.
@@ -93,39 +91,6 @@ Slide the **750-553 EtherCAT Terminal** onto the **right side of the 750-602 Eth
 
 The terminal receives its system power (5 VDC) through the backplane data contacts. The field-side supply (24 VDC) is provided via the power jumper contacts from the 750-602 — **no additional power wiring on the 750-553 is required**.
 
-<!-- TODO: Add photo of the 750-553 module mounted on the DIN rail -->
-
-#### Wiring the Outputs
-
-The 750-553 has 4 analog output channels. Each channel requires two terminals for the load:
-
-**Channel 1 (AO1):**
-- Terminal 1: ⊕ Output (+)
-- Terminal 5: ⊖ Output (−)
-
-**Channel 2 (AO2):**
-- Terminal 2: ⊕ Output (+)
-- Terminal 6: ⊖ Output (−)
-
-**Channel 3 (AO3):**
-- Terminal 3: ⊕ Output (+)
-- Terminal 7: ⊖ Output (−)
-
-**Channel 4 (AO4):**
-- Terminal 4: ⊕ Output (+)
-- Terminal 8: ⊖ Output (−)
-
-For this minimal example, connect a load resistor or test device to at least one channel:
-
-1. Wire load (+) to **Terminal 1** (Channel 1 positive output)
-2. Wire load (−) to **Terminal 5** (Channel 1 negative output)
-
-*Repeat for additional channels as needed.*
-
-> ⚠️ The load impedance must be either 0–300 Ω or 300–600 Ω, and must be the same value across all connected channels. Exceeding 600 Ω may cause incorrect output levels.
-
-<!-- TODO: Add photo of the 750-553 module with a load resistor wired to Channel 1 -->
-
 ---
 
 ### 3.6 750-600 Final Assembly
@@ -133,6 +98,8 @@ For this minimal example, connect a load resistor or test device to at least one
 Slide the **750-600 EtherCAT Endmodule** onto the **right side of the 750-553 EtherCAT Terminal** until it locks.
 
 No further wiring is required.
+
+![553](https://github.com/user-attachments/assets/1b62cc7d-62a4-4eee-b5f2-70116196cab8)
 
 ---
 
@@ -170,11 +137,11 @@ Steps:
 - Enter a serial number other than 0
 - Keep the device role unchanged if it is set to **"Wago 750-354 Bus Coupler"**
 
-<!-- TODO: Add screenshot of 750-354 assignment in the EtherCAT setup page -->
+<img alt="553-1" src="https://github.com/user-attachments/assets/17099d5b-5b98-4582-b5a7-59f4f3122726" />
 
 - Repeat these steps for the 750-553 module using the **same** non-zero serial number
 
-<!-- TODO: Add screenshot of 750-553 assignment in the EtherCAT setup page -->
+<img alt="553-2" src="https://github.com/user-attachments/assets/71d99ba6-3960-4dcf-9492-874874ff06e6" />
 
 - Finally, restart the Backend process
 
@@ -182,7 +149,7 @@ Steps:
 
 In the left sidebar, **WAGO 750-553 4CH AO** should appear. Click it.
 
-<!-- TODO: Add screenshot of the sidebar showing the 750-553 machine entry -->
+<img alt="553-3" src="https://github.com/user-attachments/assets/f1fcf491-59e8-4d95-a48b-48e85568e7b6" />
 
 You will see two control cards:
 
@@ -198,7 +165,7 @@ A quick-set bar with two options:
 - **All 0%** — sets all 4 channels to 0 mA
 - **All 100%** — sets all 4 channels to 20 mA
 
-<!-- TODO: Add screenshot of the control page showing sliders and master control -->
+<img alt="553-4" src="https://github.com/user-attachments/assets/fa76ff93-2f30-4725-a490-1863ed5b89cc" />
 
 ### 5.3 Channel Specifications
 
@@ -232,14 +199,3 @@ If the red error LED is active:
 - [WAGO 750-553 Product Page](https://www.wago.com/750-553)
 - [WAGO 750-354 Documentation](https://www.wago.com/de/io-systeme/feldbuskoppler-ethercat/p/750-354)
 - [WAGO 750-600 Documentation](https://www.wago.com/de/io-systeme/endmodul/p/750-600)
-
-### QiTech Control
-- [Architecture Overview](Architecture-Overview)
-- [EtherCAT Basics](Ethercat-Basics)
-- [Device Documentation](Devices)
-- [Getting Started Guide](Getting-Started)
-
-### Related Examples
-- [Minimal Example — Wago 750-460](Minimal-Example-Wago-750-460) (4-channel analog input, Pt100 RTD)
-- [Minimal Example — Wago 750-455](Minimal-Example-Wago-750-455) (4-channel analog input, 4-20mA)
-- [Minimal Example — Wago 750-530](Minimal‐Example‐Wago750‐530) (8-channel digital output)
