@@ -43,8 +43,6 @@ This module provides 4 independent analog input channels that measure temperatur
 
 The WAGO 750-460 is a 4-channel analog input module designed for Pt100/RTD resistance temperature sensors. Each channel uses a 2-wire sensor connection with 8 CAGE CLAMP® terminals in total. The module features per-channel error LEDs (A–D, red) that indicate sensor faults such as short circuits, wire breaks, or measurement range overflow.
 
-<!-- TODO: Add photo of the 750-460 module front view -->
-
 ### 3.2 Wiring the Ethernet-Switch
 
 We supply power to the other devices by using the **750-602 EtherCAT Power Terminal**.
@@ -93,8 +91,6 @@ Slide the **750-460 EtherCAT Terminal** onto the **right side of the 750-602 Eth
 
 The terminal receives its system power (5 VDC) through the backplane data contacts — **no additional power wiring is required**.
 
-<!-- TODO: Add photo of the 750-460 module mounted on the DIN rail -->
-
 #### Wiring the Pt100 Sensors
 
 The 750-460 has 4 analog input channels using 2-wire Pt100 sensor connections. Each channel requires two terminals:
@@ -124,13 +120,13 @@ For this minimal example, connect at least one Pt100 sensor:
 
 > ⚠️ The measuring current is approximately 0.5 mA per channel. Use only Pt100 RTD sensors — do not apply external voltage to the input terminals.
 
-<!-- TODO: Add photo of the 750-460 module with Pt100 sensor wired to Channel 1 -->
-
 ---
 
 ### 3.6 750-600 Final Assembly
 
 Slide the **750-600 EtherCAT Endmodule** onto the **right side of the 750-460 EtherCAT Terminal** until it locks.
+
+![460](https://github.com/user-attachments/assets/11693348-b6f1-4026-9eb6-c8bcb3f9420f)
 
 No further wiring is required.
 
@@ -170,11 +166,11 @@ Steps:
 - Enter a serial number other than 0
 - Keep the device role unchanged if it is set to **"Wago 750-354 Bus Coupler"**
 
-<!-- TODO: Add screenshot of 750-354 assignment in the EtherCAT setup page -->
+<img alt="460-1" src="https://github.com/user-attachments/assets/59c78c18-b198-4fd3-9316-62db83496dd3" />
 
 - Repeat these steps for the 750-460 module using the **same** non-zero serial number
 
-<!-- TODO: Add screenshot of 750-460 assignment in the EtherCAT setup page -->
+<img alt="460-2" src="https://github.com/user-attachments/assets/8f468e5a-37c9-470c-90d3-1c30868bb8d1" />
 
 - Finally, restart the Backend process
 
@@ -182,14 +178,14 @@ Steps:
 
 In the left sidebar, **WAGO 750-460 4CH AI** should appear. Click it.
 
-<!-- TODO: Add screenshot of the sidebar showing the 750-460 machine entry -->
+<img alt="460-3" src="https://github.com/user-attachments/assets/0e485baa-9db7-40fd-b17f-c64c60101f9b" />
 
 You will see 4 input channels — **CH 1** to **CH 4** — each displaying the current temperature reading in °C.
 
 - When a Pt100 sensor is connected and working, the corresponding channel shows the measured temperature (e.g., **23.5 °C**) in large bold text.
 - When no sensor is connected or a wire break is detected, the channel shows a red **Wire Break** error badge.
 
-<!-- TODO: Add screenshot of the control page showing temperature readings and/or wire break errors -->
+<img alt="460-4" src="https://github.com/user-attachments/assets/535fb575-3974-4d82-a0fb-767df2d824a6" />
 
 ### 5.3 Channel Specifications
 
