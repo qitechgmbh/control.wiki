@@ -5,7 +5,7 @@ It allows us to specify the operating system
 and the configuration of installed services
 and dependencies within this repository.
 
-## Why NixOS
+# Why NixOS
 
 The key features NixOS provides to us include:
 
@@ -19,7 +19,7 @@ The key features NixOS provides to us include:
 
 <summary><b>The most important NixOS features in more detail.</b></summary>
 
-### Declarative and Reproducible Configuration
+## Declarative and Reproducible Configuration
 
 NixOS is build with the Nix package manager.
 The desired operating systems' state is defined inside a `configuration.nix` file in a purely declarative way.
@@ -31,7 +31,7 @@ Thus, system configuration, installed programs, program defaults and of course Q
 will always be the same for each version.
 Conflicting software versions or a system misconfigured are therefore, in a sense, impossible.
 
-### Atomic Updates and Rollbacks
+## Atomic Updates and Rollbacks
 
 Every commit in this repository can be understood as a separate Nix configuration that one can boot into.
 We use release tags to mark commits as stable versions.
@@ -48,6 +48,65 @@ If the user decides that they are not satisfied with the newest version, they ca
 By letting NixOS boot our feature branches, we can test each new feature in isolation on our hardware before merging it into the master branch.
 This creates development-test cycle where we can swiftly switch back and forth between different things we want to test.
 At no point do we have to manually revert our changes to get our production lines back into a ready-to-use state.
+
+</details>
+
+# Development Workflow
+
+To build Nix packages locally, you need to Nix package manager installed. Either
+
+- Install QiTech control's development branch on a computer or a virtual machine (recommended, see below)
+- Install NixOS on a computer or a virtual machine
+- Install the Nix package manager with your distro's package manager
+- Install the Nix package manager manually
+- Develop in a Nix docker container
+
+Much more information and relevant links can be found at the [NixOS installation guide](https://nixos.org/download/).
+Also make sure you have [Nix flakes](https://nixos.wiki/wiki/flakes) enabled.
+
+<details>
+
+<summary><b>Most relevant commands assuming your not already familiar with building Nix flakes</b></summary>
+
+Nix can be used to install relevant build dependencies and develop locally.
+To add the Rust Toolchain and Node package management to your current shell, run
+```bash
+nix develop
+```
+Run the QiTech control server with
+```bash
+cargo run
+```
+Run the electron front end in dev mode with
+```bash
+cd electron
+npm run dev
+```
+
+#### Building Packages
+
+Packages can be build without installation via
+```bash
+nix flake check
+```
+Or to build just the server
+```
+nix build .#server
+```
+Or to build just the front end
+```
+nix build .#electron
+```
+Each build stores the resulting binaries (wrapper scripts) in the `result` directory.
+They can be run as is via
+```
+./result/bin/qitech-control-server
+```
+or
+```
+./result/bin/qitech-control-electron
+```
+Thanks to Nix's declarative nature, it can be expected that the packages will behave likewise when run in QiTech Control.
 
 </details>
 
@@ -196,7 +255,11 @@ nix-build ./nixos -A electron
 
 </details>
 
-# How we do updates
+# Installing the QiTech Control Operating System
+
+TBD
+
+## How we do updates
 1. The user selects a version (commit/branch/tag) of the software they want to install
 2. The repo is cloned to the local machine
 3. Information like the commit hash, branch, tag, timestamp etc. is passed to the nix build process as environment variables `QITECH_OS...`
@@ -207,7 +270,6 @@ nix-build ./nixos -A electron
    3. The system is marked as "installed" with the new version
    4. The system is set to boot into the new version
 5. The computer automatically reboots into the new version of the OS + software.
-
 # More Docs
 - [Implementation Details](NixOS-Details)
 - [Fresh Installation Quick Start guide](NixOS-Quick-Start)

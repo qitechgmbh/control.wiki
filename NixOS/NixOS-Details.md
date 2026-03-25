@@ -2,10 +2,6 @@
 
 This document explains the Nix configuration for the QiTech Control, covering how packages are built, how to use the NixOS module, and local development workflows.
 
-### Project Structure
-
-The project uses Nix flakes for reproducible builds and includes configurations for both local development and NixOS system integration:
-
 
 ### Package Descriptions
 
@@ -18,46 +14,6 @@ nix build .#electron
 
 ## Build the default package (server)
 nix build
-```
-
-### Development Workflow
-
-#### Local Development
-
-For local development without installing system-wide:
-
-```bash
-## Enter development shell with all dependencies
-nix develop
-## OR for non-flake users
-nix-shell ./nixos
-
-## Run the server in dev mode
-cd server
-cargo run
-
-## Run the electron frontend in dev mode
-cd electron
-npm run dev
-```
-
-#### Building Packages
-
-```bash
-## Build all packages
-nix flake check
-
-## Test build just the server
-nix build .#server
-
-## Test build just the electron frontend
-nix build .#electron
-
-## Run the built server
-./result/bin/qitech-control-server
-
-## Run the built electron app
-./result/bin/qitech-control-electron
 ```
 
 ## NixOS System Configuration
