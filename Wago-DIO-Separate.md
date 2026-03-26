@@ -49,20 +49,20 @@ This guide demonstrates how to set up a WAGO EtherCAT I/O system using **separat
 
 **Figure — 24 V AC/DC Adapter**
 
-![Adapter](https://github.com/user-attachments/assets/37ad8a36-c750-4877-a3db-1f1907388c5b)
-<img src="assets/adapter.JPG" width="400">
+<img src="https://github.com/user-attachments/assets/37ad8a36-c750-4877-a3db-1f1907388c5b" width ="300" >
 
 **Figure — 750‑430 Digital Input Module (rear label)**
 
-![DigitalIn](https://github.com/user-attachments/assets/a34b624b-ba22-4d01-973d-1837d72e6729)
+<img src = "https://github.com/user-attachments/assets/a34b624b-ba22-4d01-973d-1837d72e6729" width="300">
 
 **Figure — 750‑530 Digital Output Module (rear label)**
 
-![DigitalOut](https://github.com/user-attachments/assets/1bf890c7-75e3-40e6-97d0-dae216793637)
+<img src = "https://github.com/user-attachments/assets/1bf890c7-75e3-40e6-97d0-dae216793637" width= "300" >
 
 **Figure — 750‑600 End Module (rear label)**
 
-![Endmodule](https://github.com/user-attachments/assets/ed310ae6-12f8-4fd5-8412-17c3257ed236)
+<img src = "https://github.com/user-attachments/assets/ed310ae6-12f8-4fd5-8412-17c3257ed236" width = "300">
+
 
 ### Software
 
@@ -114,7 +114,8 @@ m power positive |
 | Black (0 V) | **0 V** | System power ground |
 
 **Figure — 750‑354 Coupler with power wiring**
-![coupler](https://github.com/user-attachments/assets/b7ebb4c8-d92b-4edd-85f0-e06d1c04e57b)
+
+<img src = "https://github.com/user-attachments/assets/b7ebb4c8-d92b-4edd-85f0-e06d1c04e57b" width="300">
 
 ### 4.2 Integrating the Power Terminal (750‑602)
 
@@ -131,7 +132,8 @@ Wire the power terminal to distribute field‑side power:
 | Yellow (0 V) from coupler | **Terminal 7** | System power bridge ground |
 
 **Figure — 750‑354 Coupler + 750‑602 Power Terminal wiring**
-![2](https://github.com/user-attachments/assets/e417e1b1-2363-4cfe-93cf-d168f5f9957a)
+
+<img src = "https://github.com/user-attachments/assets/e417e1b1-2363-4cfe-93cf-d168f5f9957a" width= "300" >
 
 ### 4.3 Mounting the I/O Modules
 
@@ -162,7 +164,8 @@ To verify the setup, wire any digital output channel on the 750‑530 to any dig
 This lets you toggle an output in the dashboard and immediately see the corresponding input change state.
 
 **Figure — Fully assembled I/O node (top view)**
-![Machine](https://github.com/user-attachments/assets/ff362cf7-7a0a-4642-a0f2-b5f9e273187c)
+
+<img src = "https://github.com/user-attachments/assets/ff362cf7-7a0a-4642-a0f2-b5f9e273187c" width= "300">
 
 ### 4.5 Ethernet & Power‑On
 
@@ -175,7 +178,7 @@ This lets you toggle an output in the dashboard and immediately see the correspo
 
 **Figure — Complete setup with Ethernet connected**
 
-![wholething](https://github.com/user-attachments/assets/adda7790-a5e6-48b0-ade0-32820f92fdaa)
+<img src = " https://github.com/user-attachments/assets/adda7790-a5e6-48b0-ade0-32820f92fdaa " width = " 300 " >
 
 ---
 
@@ -491,7 +494,8 @@ Once the backend and frontend are running, open the QiTech Control dashboard. Yo
 - **WAGO 750‑530** (8‑CH Digital Output)
 
 **Figure — Discovery**
-![Subdevices](https://github.com/user-attachments/assets/1d71b87e-d42f-4dd5-ac1f-5b6d3eb515df)
+<img src = " https://github.com/user-attachments/assets/1d71b87e-d42f-4dd5-ac1f-5b6d3eb515df" width = "300">
+
 
 **Steps to assign:**
 
@@ -503,7 +507,7 @@ Once the backend and frontend are running, open the QiTech Control dashboard. Yo
 6. **Restart the backend process** to apply the assignment.
 
 **Figure — Assign**
-![Assign](https://github.com/user-attachments/assets/3f2a7b86-7411-43c6-96c1-d3a43eaa5289)
+<img src = " https://github.com/user-attachments/assets/3f2a7b86-7411-43c6-96c1-d3a43eaa5289 " width = "300">
 
 ### 7.2 Testing I/O
 
@@ -511,7 +515,7 @@ After restart, click the machine in the right side bar to open it:
 
 - **Digital Inputs (750‑430):** Displays the current state of all 8 input channels as ON/OFF badges.
 - **Digital Outputs (750‑530):** Provides toggle buttons for each of the 8 output channels, plus bulk "All ON" / "All OFF" controls.
-![WhatsApp Image 2026-03-26 at 15 52 56](https://github.com/user-attachments/assets/65a52eae-23b3-43ec-b43e-b64384427b2e)
+<img src = " https://github.com/user-attachments/assets/65a52eae-23b3-43ec-b43e-b64384427b2e " width = " 300 " >
 
 ---
 
