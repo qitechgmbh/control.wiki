@@ -50,6 +50,7 @@ This guide demonstrates how to set up a WAGO EtherCAT I/O system using **separat
 **Figure — 24 V AC/DC Adapter**
 
 ![Adapter](https://github.com/user-attachments/assets/37ad8a36-c750-4877-a3db-1f1907388c5b)
+<img src="assets/adapter.JPG" width="400">
 
 **Figure — 750‑430 Digital Input Module (rear label)**
 
