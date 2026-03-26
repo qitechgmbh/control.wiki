@@ -495,7 +495,7 @@ Once the backend and frontend are running, open the QiTech Control dashboard. Yo
 
 **Figure — Discovery**
 
-<img src = " https://github.com/user-attachments/assets/1d71b87e-d42f-4dd5-ac1f-5b6d3eb515df" width = "300">
+<img src = " https://github.com/user-attachments/assets/1d71b87e-d42f-4dd5-ac1f-5b6d3eb515df" width = "400">
 
 
 **Steps to assign:**
@@ -509,7 +509,7 @@ Once the backend and frontend are running, open the QiTech Control dashboard. Yo
 
 **Figure — Assign**
 
-<img src = " https://github.com/user-attachments/assets/3f2a7b86-7411-43c6-96c1-d3a43eaa5289 " width = "300">
+<img src = " https://github.com/user-attachments/assets/3f2a7b86-7411-43c6-96c1-d3a43eaa5289 " width = "400">
 
 ### 7.2 Testing I/O
 
@@ -518,7 +518,7 @@ After restart, click the machine in the right side bar to open it:
 - **Digital Inputs (750‑430):** Displays the current state of all 8 input channels as ON/OFF badges.
 - **Digital Outputs (750‑530):** Provides toggle buttons for each of the 8 output channels, plus bulk "All ON" / "All OFF" controls.
 
-<img src = " https://github.com/user-attachments/assets/65a52eae-23b3-43ec-b43e-b64384427b2e " width = " 300 " >
+<img src = " https://github.com/user-attachments/assets/65a52eae-23b3-43ec-b43e-b64384427b2e " width = " 400 " >
 
 ---
 
