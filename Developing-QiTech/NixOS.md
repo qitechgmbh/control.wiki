@@ -150,6 +150,59 @@ Updates can be installed in two different ways.
 Each stable version comes with a release tag.
 To make sure your installation of QiTech Control is up to date, always update to the latest release tag.
 
+To see the installed version, you can always take a look at the environment variables prefixed with `QITECH`.
+
+<details>
+
+<summary><b>The update process step by step</b></summary>
+
+1. The user selects a version (commit/branch/tag) of the software they want to install
+2. The repo is cloned to the local machine
+3. Information like the commit hash, branch, tag, timestamp etc. is passed to the nix build process as environment variables `QITECH_OS...`
+4. The `nixos-switch` command is run. After rebuilding & compiling the software the system reboots.
+   - The nixos-switch command does the following:
+   1. The system is built with the new configuration
+   2. The system is switched to the new configuration
+   3. The system is marked as "installed" with the new version
+   4. The system is set to boot into the new version
+5. The computer automatically reboots into the new version of the OS + software.
+
+</details>
+
+### Rollback
+
+If a version of QiTech Control breaks, you can always go back to the previous generation by running (as root)
+```bash
+nixos-rebuild switch --flake .#nixos --rollback
+```
+Or you can select a previous generation during boot.
+
+# Troubleshooting
+
+The QiTech Control Server is registered as a systemd unit and can be managed as such
+```bash
+# View service logs
+journalctl -u qitech-control-server
+
+# Real-time log viewing
+journalctl -u qitech-control-server -f
+
+# Check service status
+systemctl status qitech-control-server
+
+# Restart service
+sudo systemctl restart qitech-control-server
+```
+
+Run the front end from the terminal to see electron logs
+```bash
+# Manually start QiTech electron app
+qitech-control-electron
+
+# Kill running instances
+pkill -f qitech-control-electron
+```
+
 # The Nix-Files involved
 
 As highlighted by a previous section, we manage the operating system configuration within this repository.
@@ -295,17 +348,6 @@ nix-build ./nixos -A electron
 
 </details>
 
-## How we do updates
-1. The user selects a version (commit/branch/tag) of the software they want to install
-2. The repo is cloned to the local machine
-3. Information like the commit hash, branch, tag, timestamp etc. is passed to the nix build process as environment variables `QITECH_OS...`
-4. The `nixos-switch` command is run. After rebuilding & compiling the software the system reboots.
-   - The nixos-switch command does the following:
-   1. The system is built with the new configuration
-   2. The system is switched to the new configuration
-   3. The system is marked as "installed" with the new version
-   4. The system is set to boot into the new version
-5. The computer automatically reboots into the new version of the OS + software.
 # More Docs
+
 - [Implementation Details](NixOS-Details)
-- [Fresh Installation Quick Start guide](NixOS-Quick-Start)
