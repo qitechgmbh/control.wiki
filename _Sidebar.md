@@ -59,6 +59,7 @@
 - [Power Supply (2789‐9052)](The-Wago-2789‐9052-to-Control-Wago-Power-Supplies-via-Modbus-TCP) 
 - [Serial Interface (750-652)](Minimal-Example-WAGO-750‐652)
 - [4-channel Analog input module Pt100 RTD (750-460)](Minimal-Example-Wago-750-460)
+- [8 Digital In + 8 Digital Out (750-430 + 750-530)](Wago-DIO-Separate)
 
 **Elrest:**
 - [8 Digital In + 8 Digital Out (IP20-EC-DI8-DO8)](Minimal-Example-IP20-EC-DI8-DO8)
