@@ -17,7 +17,7 @@ This page provides an overview of all machines built with QiTech Control, includ
 | Mini Schredder V1 | mini plastic crusher        | -          | Legacy      | [Video](https://youtu.be/m8NplNqdu2Q?si=x6zjDktJtpbSMSmu)       | -                                     |
 | Pro Schredder V1  | large plastic crusher       | -          | Legacy      | [Video](https://youtu.be/pSaVMqp06pU?si=y61enutRpxKscBm4)       | -                                     |
 | Dryer V1          | polymer dryer               | 14         | Reserved    | [Video](https://youtu.be/6hdmUUAdZp0?si=eKOW1WlgkqTpnfdS)       | -                                     |
-| Pelletizier V1    | Filament chopper            | 15         | Reserved    | -                                                               | -                                     |
+| Pelletizier V1    | Filament chopper            | 15         | Reserved    | [Video](https://youtu.be/O8YuS5hTkvQ?si=jSsUonc55LB66rOE)                                                               | -                                     |
 | Extruder V3       | Single Screw Extruder       | 22         | Production  | [Video](https://youtu.be/ipHHuPzCvn4?si=iey24wbox8853kPh)       | [Manual](Extruder-Manual)    |
 
 ## Machine Status Definitions
