@@ -55,13 +55,13 @@ At no point do we have to manually revert our changes to get our production line
 
 To build Nix packages locally, you need to Nix package manager installed. Either
 
-- Install QiTech control's development branch on a computer or a virtual machine (recommended, see below)
+- Install QiTech Control's development branch on a computer or a virtual machine (recommended, see below)
 - Install NixOS on a computer or a virtual machine
 - Install the Nix package manager with your distro's package manager
 - Install the Nix package manager manually
 - Develop in a Nix docker container
 
-Much more information and relevant links can be found at the [NixOS installation guide](https://nixos.org/download/).
+Much more information and relevant links can be found at the [NixOS downloads page](https://nixos.org/download/) and the [installation guide](https://nixos.wiki/wiki/NixOS_Installation_Guide).
 Also make sure you have [Nix flakes](https://nixos.wiki/wiki/flakes) enabled.
 
 <details>
@@ -73,7 +73,7 @@ To add the Rust Toolchain and Node package management to your current shell, run
 ```bash
 nix develop
 ```
-Run the QiTech control server with
+Run the QiTech Control server with
 ```bash
 cargo run
 ```
@@ -110,9 +110,49 @@ Thanks to Nix's declarative nature, it can be expected that the packages will be
 
 </details>
 
+# Installing QiTech Control
+
+QiTech Control can be installed on top of NixOS as a standalone operating system.
+The following assumes you already have a working NixOS installation.
+If not, please refer to the [NixOS installation guide](https://nixos.wiki/wiki/NixOS_Installation_Guide).
+
+> **Warning:** while you can always go back to your own last generation, keep in mind that QiTech Control is not designed as a daily driver - so you most likely don't want to install it on your main laptop or PC.
+
+1) Install git
+```bash
+nixos-env -i git
+```
+
+2) Clone QiTech Contol
+```bash
+git clone https://github.com/qitechgmbh/control
+cd control
+```
+
+3) Run the Install Script (as root)
+```bash
+./nixos-install.sh
+```
+ Note: If you install Qitech Control to develop on QiTech itself, you might want to use the `dev-on-nixos` branch. It is more focused on running QiTech Control manually, maybe even after change the code.
+```bash
+git checkout dev-on-nixos
+```
+
+4) Wait for the install to finish. The script will automatically boot into the newly created Nix generation featuring QiTech Control.
+
+### Updating
+
+Updates can be installed in two different ways.
+
+- In the QiTech Control UI, go to Setup > Update and select the version you want to install.
+- By following the installation guide above - with the caveat of checking out a specific commit one wishes to install before running the installation script.
+
+Each stable version comes with a release tag.
+To make sure your installation of QiTech Control is up to date, always update to the latest release tag.
+
 # The Nix-Files involved
 
-As highlighted in the previous section, we manage the operating system configuration within this repository.
+As highlighted by a previous section, we manage the operating system configuration within this repository.
 The following provides an overview of the Nix-specific files contained in this repository.
 
 - `./flake.nix`- This file tells the Nix package manager that QiTech Control can be understood as a [Nix flake](https://nixos.wiki/wiki/flakes). It tells NixOS about the two packages contained (server and electron) and that a `configuration.nix` can be derived from this flake.
@@ -254,10 +294,6 @@ nix-build ./nixos -A electron
 ```
 
 </details>
-
-# Installing the QiTech Control Operating System
-
-TBD
 
 ## How we do updates
 1. The user selects a version (commit/branch/tag) of the software they want to install
