@@ -71,25 +71,12 @@ This guide demonstrates how to set up a WAGO EtherCAT I/O system using **separat
 ---
 
 ## 3. Architecture Overview
+ 
+**Final assembly order (left to right):**
+```
+[750-354 Coupler] → [750-602 Power Terminal] → [750-430 DI] → [750-530 DO] → [750-600 End]
+```
 
-```
-┌──────────────┐    Ethernet     ┌──────────────┐   EtherCAT bus
-│   Linux PC   │◄───────────────►│  750-354     │◄──────────────────┐
-│              │                 │  Coupler     │                   │
-│  Backend     │                 └──────┬───────┘                   │
-│  (Rust)      │                        │                           │
-│              │                 ┌──────┴───────┐           ┌───────┴───────┐
-│  Frontend    │                 │   750-602    │           │   750-600     │
-│  (React)     │                 │   Power      │           │   End Module  │
-└──────────────┘                 └──────┬───────┘           └───────────────┘
-                                        │
-                                ┌───────┴────────┐
-                                │                │
-                         ┌──────┴──────┐  ┌──────┴──────┐
-                         │  750-430    │  │  750-530    │
-                         │  8× DI      │  │  8× DO      │
-                         └─────────────┘  └─────────────┘
-```
 
 **Data flow:**
 1. The **backend** communicates with the 750‑354 coupler over EtherCAT.
@@ -155,15 +142,7 @@ Slide the **750‑430** onto the right side of the 750‑602 until it locks.
 
 Slide the **750‑600** onto the right side of the 750‑430 until it locks. No wiring is needed for the end module.
 
-### 4.4 Test Wiring (Output → Input Loopback)
 
-To verify the setup, wire any digital output channel on the 750‑530 to any digital input channel on the 750‑430. For example:
-
-```
-750-530 DO1 ──────► 750-430 DI1
-```
-
-This lets you toggle an output in the dashboard and immediately see the corresponding input change state.
 
 **Figure  Fully assembled I/O node (top view)**
 
@@ -854,6 +833,16 @@ After restart, click the machine in the right side bar to open it:
 - **Digital Outputs (750‑530):** Provides toggle buttons for each of the 8 output channels, plus bulk "All ON" / "All OFF" controls.
 
 <img src = " https://github.com/user-attachments/assets/65a52eae-23b3-43ec-b43e-b64384427b2e " width = " 800 " >
+
+### Test Wiring (Output → Input Loopback)
+
+To verify the setup, wire any digital output channel on the 750‑530 to any digital input channel on the 750‑430. For example:
+
+```
+750-530 DO1 ──────► 750-430 DI1
+```
+
+This lets you toggle an output in the dashboard and immediately see the corresponding input change state.
 
 ---
 
