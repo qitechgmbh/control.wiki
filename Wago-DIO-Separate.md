@@ -550,13 +550,13 @@ The frontend consists of four files organized under `wagodioseparate/`:
 | File | Role |
 |------|------|
 | `wagoDioSeparateNamespace.ts` | Zod schema, Zustand store, Socket.IO event handler |
-| `useWagoDioSeparate.ts` | React hook — serial parsing, optimistic state, mutations |
-| `WagoDioSeparateControlPage.tsx` | UI — input badges + output toggle buttons |
-| `WagoDioSeparatePage.tsx` | Page shell — topbar with navigation tabs |
+| `useWagoDioSeparate.ts` | React hook  serial parsing, optimistic state, mutations |
+| `WagoDioSeparateControlPage.tsx` | UI  input badges + output toggle buttons |
+| `WagoDioSeparatePage.tsx` | Page shell  topbar with navigation tabs |
  
 ---
  
-### 7.1 `wagoDioSeparateNamespace.ts` — Schema, Store & Event Handler
+### 7.1 `wagoDioSeparateNamespace.ts`  Schema, Store & Event Handler
  
 This file is the bridge between the backend's Socket.IO events and the React UI. It has three responsibilities: validating incoming data, storing it, and dispatching it.
  
@@ -570,7 +570,7 @@ export const stateEventDataSchema = z.object({
 export type StateEvent = z.infer<typeof stateEventDataSchema>;
 ```
  
-The schema uses **Zod** to define exactly what the backend is allowed to send. `z.array(z.boolean()).length(8)` means: an array of exactly 8 booleans — no more, no less. If the backend sends 7 values, or sends a string instead of a boolean, Zod will throw a validation error before the bad data ever reaches the store or the UI. The `StateEvent` type is then inferred directly from the schema, so the TypeScript types and the runtime validation are always in sync — there is no risk of them drifting apart.
+The schema uses **Zod** to define exactly what the backend is allowed to send. `z.array(z.boolean()).length(8)` means: an array of exactly 8 booleans no more, no less. If the backend sends 7 values, or sends a string instead of a boolean, Zod will throw a validation error before the bad data ever reaches the store or the UI. The `StateEvent` type is then inferred directly from the schema, so the TypeScript types and the runtime validation are always in sync  there is no risk of them drifting apart.
  
 #### Store
  
@@ -584,7 +584,7 @@ export const createWagoDioSeparateNamespaceStore =
         create<WagoDioSeparateNamespaceStore>(() => ({ state: null }));
 ```
  
-The store is a **Zustand** store with a single field: `state`. It starts as `null` because no event has been received yet. The UI handles this initial `null` with a safe fallback (see section 8.3). The store is created via a factory function `createWagoDioSeparateNamespaceStore` rather than being a module-level singleton — this is important because multiple instances of the same machine (different serial numbers) each need their own independent store.
+The store is a **Zustand** store with a single field: `state`. It starts as `null` because no event has been received yet. The UI handles this initial `null` with a safe fallback (see section 8.3). The store is created via a factory function `createWagoDioSeparateNamespaceStore` rather than being a module-level singleton this is important because multiple instances of the same machine (different serial numbers) each need their own independent store.
 
 #### Message Handler
  
@@ -613,9 +613,9 @@ export function wagoDioSeparateMessageHandler(
 }
 ```
  
-The message handler is a closure that receives every raw Socket.IO event and decides what to do with it. The routing is done by `event.name` — currently only `"StateEvent"` is handled. Any other event name calls `handleUnhandledEventError`, which logs a warning so you immediately know if the backend starts emitting events the frontend doesn't know about.
+The message handler is a closure that receives every raw Socket.IO event and decides what to do with it. The routing is done by `event.name` currently only `"StateEvent"` is handled. Any other event name calls `handleUnhandledEventError`, which logs a warning so you immediately know if the backend starts emitting events the frontend doesn't know about.
  
-Notice that updates don't go directly to the Zustand store — they go through `throttledUpdater.updateWith()`. The backend emits at 30 Hz, which means 30 React re-renders per second if every event triggers one. The `ThrottledStoreUpdater` batches these updates and only triggers a re-render when necessary, keeping the UI smooth.
+Notice that updates don't go directly to the Zustand store they go through `throttledUpdater.updateWith()`. The backend emits at 30 Hz, which means 30 React re-renders per second if every event triggers one. The `ThrottledStoreUpdater` batches these updates and only triggers a re-render when necessary, keeping the UI smooth.
  
 #### Namespace Hook
  
@@ -637,11 +637,11 @@ export function useWagoDioSeparateNamespace(
 }
 ```
  
-`createNamespaceHookImplementation` wires together the store factory and the message handler into a reusable React hook. The `namespaceId` tells the Socket.IO client which namespace to subscribe to — it uses both the machine type and the serial number, so two machines of the same type with different serials get completely separate subscriptions and stores.
+`createNamespaceHookImplementation` wires together the store factory and the message handler into a reusable React hook. The `namespaceId` tells the Socket.IO client which namespace to subscribe to it uses both the machine type and the serial number, so two machines of the same type with different serials get completely separate subscriptions and stores.
  
 ---
  
-### 7.2 `useWagoDioSeparate.ts` — Hook
+### 7.2 `useWagoDioSeparate.ts` Hook
  
 This is the main data layer consumed by the control page. It handles four things: parsing the serial number from the URL, subscribing to the namespace, managing optimistic state, and dispatching mutations to the backend.
  
@@ -666,7 +666,7 @@ const machineIdentification: MachineIdentificationUnique = useMemo(() => {
 }, [serialString]);
 ```
  
-The serial number comes from the URL as a string (e.g. `/wagodioseparate/42`). It is parsed to an integer with `parseInt`. If parsing fails — for example if someone navigates to `/wagodioseparate/abc` — a toast notification is shown and a zero-value identification is returned, which will simply result in no data being displayed rather than a crash. The `useMemo` ensures the identification object is only recomputed when the URL parameter actually changes, not on every render.
+The serial number comes from the URL as a string (e.g. `/wagodioseparate/42`). It is parsed to an integer with `parseInt`. If parsing failsfor example if someone navigates to `/wagodioseparate/abc` a toast notification is shown and a zero-value identification is returned, which will simply result in no data being displayed rather than a crash. The `useMemo` ensures the identification object is only recomputed when the URL parameter actually changes, not on every render.
  
 #### Optimistic State
  
@@ -682,8 +682,8 @@ useEffect(() => {
 `useWagoDioSeparateNamespace` subscribes to the Socket.IO namespace and returns the latest `StateEvent` from the Zustand store. Every time a new event arrives, the `useEffect` calls `stateOptimistic.setReal(state)` to sync the real server state into the optimistic state manager.
  
 `useStateOptimistic` keeps two parallel copies of the state:
-- **Real state** — the last confirmed state from the server
-- **Optimistic state** — a locally-modified version applied immediately when the user clicks a button
+- **Real state** the last confirmed state from the server
+- **Optimistic state**a locally-modified version applied immediately when the user clicks a button
  
 The UI always reads from the optimistic state, so it feels instant.
  
@@ -702,8 +702,8 @@ const updateStateOptimistically = (
 ```
  
 This helper is the core of the optimistic update pattern. It takes two arguments:
-- A **producer** function — an Immer mutation that describes how the state should change
-- A **serverRequest** — the actual HTTP call to send to the backend
+- A **producer** function an Immer mutation that describes how the state should change
+- A **serverRequest** the actual HTTP call to send to the backend
  
 It applies the producer to the current state immediately using Immer's `produce`, which creates a new immutable state object without mutating the original. Then it fires the server request. If the server succeeds, the next Socket.IO event will confirm the change. If it fails, the next real state from the server will overwrite the optimistic one, effectively rolling back the UI.
  
@@ -731,7 +731,7 @@ const setAllLeds = (on: boolean) => {
 };
 ```
  
-`setLed` updates a single index in `led_on` and sends `{ action: "SetLed", value: { index, on } }` to the backend. `setAllLeds` replaces the entire `led_on` array with `Array(8).fill(on)` and sends `{ action: "SetAllLeds", value: { on } }`. Both JSON shapes match exactly what the `Mutation` enum in `api.rs` expects — the `#[serde(tag = "action", content = "value")]` attribute on the Rust side.
+`setLed` updates a single index in `led_on` and sends `{ action: "SetLed", value: { index, on } }` to the backend. `setAllLeds` replaces the entire `led_on` array with `Array(8).fill(on)` and sends `{ action: "SetAllLeds", value: { on } }`. Both JSON shapes match exactly what the `Mutation` enum in `api.rs` expects the `#[serde(tag = "action", content = "value")]` attribute on the Rust side.
  
 The mutation schema is validated with Zod before sending:
  
@@ -746,7 +746,7 @@ const { request: sendMutation } = useMachineMutate(
  
 ---
  
-### 7.3 `WagoDioSeparateControlPage.tsx` — UI
+### 7.3 `WagoDioSeparateControlPage.tsx` UI
  
 The control page is a pure presentational component. It gets all its data and callbacks from `useWagoDioSeparate` and renders two cards.
  
@@ -779,7 +779,7 @@ const safeState = state ?? {
 </ControlCard>
 ```
  
-The 8 input channels are mapped into a 2-column grid. Each renders as a `Badge` component — `outline` variant when the input is ON (24V signal detected on the 750-430 terminal), `destructive` (red) when OFF. There is no `onClick` handler — inputs are purely reactive and cannot be changed from the UI.
+The 8 input channels are mapped into a 2-column grid. Each renders as a `Badge` component`outline` variant when the input is ON (24V signal detected on the 750-430 terminal), `destructive` (red) when OFF. There is no `onClick` handler inputs are purely reactive and cannot be changed from the UI.
  
 #### Digital Outputs Card (interactive)
  
@@ -804,13 +804,13 @@ The 8 input channels are mapped into a 2-column grid. Each renders as a `Badge` 
 </ControlCard>
 ```
  
-The 8 output channels are also mapped into a 2-column grid, but each renders as a `Button`. The button variant switches between `default` (filled, when ON) and `outline` (when OFF), giving instant visual feedback. Clicking calls `setLed(index, !on)` which toggles the current state — because of the optimistic update, the button switches appearance immediately without waiting for the server round-trip.
+The 8 output channels are also mapped into a 2-column grid, but each renders as a `Button`. The button variant switches between `default` (filled, when ON) and `outline` (when OFF), giving instant visual feedback. Clicking calls `setLed(index, !on)` which toggles the current state because of the optimistic update, the button switches appearance immediately without waiting for the server round-trip.
  
 The two bulk buttons at the bottom call `setAllLeds(true)` and `setAllLeds(false)`, which set all 8 outputs simultaneously in a single mutation.
  
 ---
  
-### 7.4 `WagoDioSeparatePage.tsx` — Page Shell
+### 7.4 `WagoDioSeparatePage.tsx` Page Shell
  
 ```tsx
 export function WagoDioSeparatePage() {
@@ -830,7 +830,7 @@ export function WagoDioSeparatePage() {
     );
 }
 ```
-This is the outermost page component. It does not render any machine UI itself — it only renders the `Topbar`, which provides the navigation tab bar at the top of the page. The serial number is extracted from the URL and embedded into the `pathname` so the topbar knows which machine instance it belongs to.
+This is the outermost page component. It does not render any machine UI itself it only renders the `Topbar`, which provides the navigation tab bar at the top of the page. The serial number is extracted from the URL and embedded into the `pathname` so the topbar knows which machine instance it belongs to.
  
 The `items` array defines the available tabs. Currently only `Control` is defined, which links to `WagoDioSeparateControlPage`. To add more tabs in the future (e.g. a diagnostics or settings tab), you would add more entries to this array and register the corresponding route and component.
  
@@ -888,7 +888,7 @@ After restart, click the machine in the right side bar to open it:
 
 ---
 
-## 8. References
+## 9. References
 
 | Resource | Link |
 |----------|------|
