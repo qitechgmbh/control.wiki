@@ -22,8 +22,50 @@ You will also need a USB drive with at least 4 GB of storage.
 
 To create the bootable USB drive, we recommend [Balena Etcher](https://etcher.balena.io/). It works on nearly all operating systems and is easier to use than the method shown in the video.
 
-The required NixOS 24.11 image can be downloaded here:  
-[nixos-gnome-24.11.719113.50ab793786d9-x86\_64-linux.iso](https://releases.nixos.org/nixos/24.11/nixos-24.11.719113.50ab793786d9/nixos-gnome-24.11.719113.50ab793786d9-x86_64-linux.iso)
+A NixOS image can be downloaded here: https://nightly.link/qitechgmbh/control/workflows/nix/master
+
+1. Download the file from any of the links on that link above.
+2. If the downloaded file ends in `.zip`, extract the ISO file from it.
+3. Open Balena Etcher and click **"Flash from file"**, then select the downloaded ISO file.
+4. Select the target USB drive.
+5. Click **"Flash"** and wait until the write and verification process is complete.
+
+### Booting the ISO
+
+1. Connect the mini PC as usual – a keyboard must be connected.
+2. Insert the flashed USB drive and press **F7** at startup to open the boot menu.
+3. In the boot menu, select the USB drive (General UDisk 5.0) instead of the default drive and confirm with **Enter**.
+
+<img width="1238" height="" alt="Image showing what to click" src="https://github.com/user-attachments/assets/fd765b66-3c81-4094-a231-3020c4443cd9" />
+
+### Installing the 
+
+1. Press the Windows/Super/Cmd key (depending on your keyboard) to reveal the GNOME overview.
+2. Use the quick settings on the top right corner to connect to WiFi.
+3. Select the right of the 2 QiTech icons.
+4. Connect to Wi-Fi to proceed with the next steps.
+5. A terminal window will open. Select and confirm the storage drive to start the installation process
+
+This may take some time – perfect opportunity for a coffee break. The hard part is now done!
+
+### Restart the MiniPC
+After an reboot the NixOS Control System can be opened and the backend service starts by itself.
+
+</details>
+
+---
+
+<details>
+<summary><strong>🖥️ Option B: Mini PC with Control NixOS via regular NixOS ISO</strong></summary>
+
+We use the following mini PCs: https://amzn.to/4gv6CCB *  
+You will also need a USB drive with at least 4 GB of storage.
+
+### Flashing NixOS onto the USB Drive
+
+To create the bootable USB drive, we recommend [Balena Etcher](https://etcher.balena.io/). It works on nearly all operating systems and is easier to use than the method shown in the video.
+
+The NixOS 25.11 image can be downloaded here: https://channels.nixos.org/nixos-25.11/latest-nixos-graphical-x86_64-linux.iso
 
 1. Open Balena Etcher and click **"Flash from file"**, then select the downloaded ISO file.
 2. Select the target USB drive.
@@ -101,7 +143,7 @@ After an reboot the NixOS Control System can be opened and the backend service s
 ---
 
 <details>
-<summary><strong>💻 Option B: Setup on Your Own PC (Linux, macOS, or Windows)</strong></summary>
+<summary><strong>💻 Option C: Setup on Your Own PC (Linux, macOS, or Windows)</strong></summary>
 
 For development or a quick test, the software can be run directly on an existing PC. Complete these prerequisites first:
 
@@ -153,7 +195,7 @@ This step downloads all required JavaScript dependencies and may take a moment d
 
 ## 2. Run Control (Frontend + Backend)
 
-> **If you use Control NixOS (Option A), this section is not needed.**  
+> **If you use Control NixOS (Option A or B), this section is not needed.**  
 > After reboot, the backend service starts automatically and you can open the frontend by clicking on the QiTech logo.
 
 Use this section when running control on your own Linux/macOS/Windows PC.
@@ -218,3 +260,4 @@ This applies to both Beckhoff and WAGO spring-clamp terminals:
 3. Remove the screwdriver — the spring clamp locks the wire.
 
 ![](assets/wiring.png)
+
