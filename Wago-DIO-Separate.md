@@ -188,110 +188,13 @@ This lets you toggle an output in the dashboard and immediately see the correspo
 ## 5. Software Setup
 
 > See [Device Example Basics](Device-Example-Basics) to install and run the QiTech Control software, then return here for the device‑specific code and demo.
-
-### Quick Start
-
-```bash
-# Clone the repo (if you haven't already)
-git clone https://github.com/qitechgmbh/control.git
-cd control
-
-# Build and run the backend
-cargo build --release
-sudo ./target/release/control
-
-# In a separate terminal, start the frontend
-cd frontend
-npm install
-npm run dev
-```
-
 ---
 
 ## 6. Backend Code Walkthrough
  
 The backend follows the standard 4-file machine structure used across the QiTech codebase: `mod.rs`, `new.rs`, `act.rs`, and `api.rs`.
- 
-### 6.1 `mod.rs`  Machine Struct & Core Methods
- 
-`mod.rs` is the root of the machine module. It defines the `WagoDioSeparate` struct, declares the submodules, and implements the core helper methods used by `act.rs` and `api.rs`.
- 
-**The struct:**
- 
-```rust
-#[derive(Debug)]
-pub struct WagoDioSeparate {
-    pub api_receiver: Receiver<MachineMessage>,
-    pub api_sender: Sender<MachineMessage>,
-    pub machine_identification_unique: MachineIdentificationUnique,
-    pub main_sender: Option<Sender<AsyncThreadMessage>>,
-    pub namespace: WagoDioSeparateNamespace,
-    pub last_state_emit: Instant,
-    pub inputs: [bool; 8],
-    pub led_on: [bool; 8],
-    pub digital_input: [DigitalInput; 8],
-    pub digital_output: [DigitalOutput; 8],
-}
-```
- 
-| Field | Purpose |
-|-------|---------|
-| `api_receiver` / `api_sender` | Channel for receiving mutations from the HTTP API |
-| `namespace` | Socket.IO namespace handle for pushing state to the frontend |
-| `last_state_emit` | Timestamp used to throttle state emission to 30 Hz |
-| `inputs` | Cached readings from the 750-430 DI module, updated on every emit |
-| `led_on` | Commanded output state for the 750-530 DO module |
-| `digital_input` | 8 hardware channel handles bound to the 750-430 ports |
-| `digital_output` | 8 hardware channel handles bound to the 750-530 ports |
- 
-**`emit_state`  read inputs and broadcast state**
- 
-Iterates all 8 DI channels, updates `self.inputs`, then emits the full `StateEvent` over Socket.IO. Errors on individual channels default to `false` rather than crashing.
- 
-```rust
-pub fn emit_state(&mut self) {
-    for (i, di) in self.digital_input.iter().enumerate() {
-        self.inputs[i] = match di.get_value() {
-            Ok(v) => v,
-            Err(_) => false,
-        };
-    }
-    let event = self.get_state().build();
-    self.namespace.emit(WagoDioSeparateEvents::State(event));
-}
-```
- 
-**`set_led`   toggle a single output**
- 
-Bounds-checks the index, updates `led_on`, writes directly to the hardware channel, then re-emits state so the frontend reflects the change immediately.
- 
-```rust
-pub fn set_led(&mut self, index: usize, on: bool) {
-    if index < self.led_on.len() {
-        self.led_on[index] = on;
-        self.digital_output[index].set(on);
-        self.emit_state();
-    }
-}
-```
- 
-**`set_all_leds`  set all 8 outputs at once**
- 
-Fills the entire `led_on` array, iterates all DO channels, and re-emits state once.
- 
-```rust
-pub fn set_all_leds(&mut self, on: bool) {
-    self.led_on = [on; 8];
-    for dout in self_.digital_output.iter() {
-        dout.set(on);
-    }
-    self.emit_state();
-}
-```
- 
----
- 
-### 6.2 `new.rs`  Hardware Initialization
+
+### 6.1 `new.rs`  Hardware Initialization
  
 `new.rs` implements `MachineNewTrait` and handles EtherCAT device discovery, module initialization, and channel binding. It runs once at startup.
  
@@ -372,6 +275,86 @@ Ok(machine)
 All channels are bundled into fixed-size arrays. `emit_state()` is called immediately so any connected frontend receives the initial state without waiting for the first 30 Hz tick.
  
 ---
+### 6.2 `mod.rs`  Machine Struct & Core Methods
+ 
+`mod.rs` is the root of the machine module. It defines the `WagoDioSeparate` struct, declares the submodules, and implements the core helper methods used by `act.rs` and `api.rs`.
+ 
+**The struct:**
+ 
+```rust
+#[derive(Debug)]
+pub struct WagoDioSeparate {
+    pub api_receiver: Receiver<MachineMessage>,
+    pub api_sender: Sender<MachineMessage>,
+    pub machine_identification_unique: MachineIdentificationUnique,
+    pub main_sender: Option<Sender<AsyncThreadMessage>>,
+    pub namespace: WagoDioSeparateNamespace,
+    pub last_state_emit: Instant,
+    pub inputs: [bool; 8],
+    pub led_on: [bool; 8],
+    pub digital_input: [DigitalInput; 8],
+    pub digital_output: [DigitalOutput; 8],
+}
+```
+ 
+| Field | Purpose |
+|-------|---------|
+| `api_receiver` / `api_sender` | Channel for receiving mutations from the HTTP API |
+| `namespace` | Socket.IO namespace handle for pushing state to the frontend |
+| `last_state_emit` | Timestamp used to throttle state emission to 30 Hz |
+| `inputs` | Cached readings from the 750-430 DI module, updated on every emit |
+| `led_on` | Commanded output state for the 750-530 DO module |
+| `digital_input` | 8 hardware channel handles bound to the 750-430 ports |
+| `digital_output` | 8 hardware channel handles bound to the 750-530 ports |
+ 
+**`emit_state`  read inputs and broadcast state**
+ 
+Iterates all 8 DI channels, updates `self.inputs`, then emits the full `StateEvent` over Socket.IO. Errors on individual channels default to `false` rather than crashing.
+ 
+```rust
+pub fn emit_state(&mut self) {
+    for (i, di) in self.digital_input.iter().enumerate() {
+        self.inputs[i] = match di.get_value() {
+            Ok(v) => v,
+            Err(_) => false,
+        };
+    }
+    let event = self.get_state().build();
+    self.namespace.emit(WagoDioSeparateEvents::State(event));
+}
+```
+ 
+**`set_led`   toggle a single output**
+ 
+Bounds-checks the index, updates `led_on`, writes directly to the hardware channel, then re-emits state so the frontend reflects the change immediately.
+ 
+```rust
+pub fn set_led(&mut self, index: usize, on: bool) {
+    if index < self.led_on.len() {
+        self.led_on[index] = on;
+        self.digital_output[index].set(on);
+        self.emit_state();
+    }
+}
+```
+ 
+**`set_all_leds`  set all 8 outputs at once**
+ 
+Fills the entire `led_on` array, iterates all DO channels, and re-emits state once.
+ 
+```rust
+pub fn set_all_leds(&mut self, on: bool) {
+    self.led_on = [on; 8];
+    for dout in self_.digital_output.iter() {
+        dout.set(on);
+    }
+    self.emit_state();
+}
+```
+ 
+---
+ 
+
  
 ### 6.3 `act.rs`  The Main Loop
  
