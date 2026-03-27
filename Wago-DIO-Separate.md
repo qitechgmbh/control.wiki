@@ -39,27 +39,27 @@ This guide demonstrates how to set up a WAGO EtherCAT I/O system using **separat
 
 | Component | Model | Purpose |
 |-----------|-------|---------|
-| EtherCAT Coupler | **WAGO 750‑354** | Fieldbus coupler — bridges Ethernet to the EtherCAT bus |
+| EtherCAT Coupler | **WAGO 750‑354** | Fieldbus coupler  bridges Ethernet to the EtherCAT bus |
 | Power Terminal | **WAGO 750‑602** | Supplies field‑side power to the I/O modules |
 | Digital Input | **WAGO 750‑430** | 8‑channel digital input, 24 V DC, 3.0 ms filter |
 | Digital Output | **WAGO 750‑530** | 8‑channel digital output, 24 V DC, 0.5 A per channel |
-| End Module | **WAGO 750‑600** | Bus terminator — required at the end of every WAGO I/O node |
+| End Module | **WAGO 750‑600** | Bus terminator  required at the end of every WAGO I/O node |
 | Power Supply | **24 V DC / 6 A**  ( AC/DC adapter ) | System power |
 | Cabling | Standard Ethernet (Cat 5e+), assorted 24 V wiring | Network + power |
 
-**Figure — 24 V AC/DC Adapter**
+**Figure  24 V AC/DC Adapter**
 
 <img src="https://github.com/user-attachments/assets/37ad8a36-c750-4877-a3db-1f1907388c5b" width ="400" >
 
-**Figure — 750‑430 Digital Input Module (rear label)**
+**Figure  750‑430 Digital Input Module (rear label)**
 
 <img src = "https://github.com/user-attachments/assets/a34b624b-ba22-4d01-973d-1837d72e6729" width="400">
 
-**Figure — 750‑530 Digital Output Module (rear label)**
+**Figure  750‑530 Digital Output Module (rear label)**
 
 <img src = "https://github.com/user-attachments/assets/1bf890c7-75e3-40e6-97d0-dae216793637" width= "400" >
 
-**Figure — 750‑600 End Module (rear label)**
+**Figure  750‑600 End Module (rear label)**
 
 <img src = "https://github.com/user-attachments/assets/ed310ae6-12f8-4fd5-8412-17c3257ed236" width = "400">
 
@@ -101,19 +101,20 @@ This guide demonstrates how to set up a WAGO EtherCAT I/O system using **separat
 
 ## 4. Hardware Setup
 
-> ⚠️ **Safety Warning** — Always disconnect power before wiring. Double‑check polarity before energizing. See [Device Example Basics — Safety](Device-Example-Basics#2-safety-warning) for the full safe‑wiring procedure.
+> ⚠️ **Safety Warning**  Always disconnect power before wiring. Double‑check polarity before energizing. See [Device Example Basics  Safety](Device-Example-Basics#2-safety-warning) for the full safe‑wiring procedure.
 
 ### 4.1 Wiring the Coupler (750‑354)
+
+<img src = " https://github.com/user-attachments/assets/0b43b49a-e4ad-4561-b53f-26b3639e0d93 " width = "900" >
 
 Connect the 24 V power supply to the coupler's power input terminals:
 
 | Wire | Terminal | Description |
 |------|----------|-------------|
-| Red (+24 V) | **+24 V** | Syste
-m power positive |
-| Black (0 V) | **0 V** | System power ground |
+| Red (+24V) | **+24V** | System power positive |
+| Black (0V) | **0V** | System power ground |
 
-**Figure — 750‑354 Coupler with power wiring**
+**Figure  750‑354 Coupler with power wiring**
 
 <img src = "https://github.com/user-attachments/assets/b7ebb4c8-d92b-4edd-85f0-e06d1c04e57b" width="400">
 
@@ -125,33 +126,34 @@ Wire the power terminal to distribute field‑side power:
 
 | Wire | Terminal | Description |
 |------|----------|-------------|
-| Green (Ground) | **Terminal 4** | Protective earth |
 | Red (+24 V) from PSU | **Terminal 2** | Field‑side power positive |
 | Black (0 V) from PSU | **Terminal 3** | Field‑side power ground |
 | Red (+24 V) from coupler | **Terminal 6** | System power bridge positive |
-| Yellow (0 V) from coupler | **Terminal 7** | System power bridge ground |
 
-**Figure — 750‑354 Coupler + 750‑602 Power Terminal wiring**
+
+**Figure  750‑354 Coupler + 750‑602 Power Terminal wiring**
 
 <img src = "https://github.com/user-attachments/assets/e417e1b1-2363-4cfe-93cf-d168f5f9957a" width= "400" >
 
 ### 4.3 Mounting the I/O Modules
 
-#### Step 1 — Attach the 750‑430 (Digital Input)
-
-Slide the **750‑430** onto the right side of the 750‑602 until it locks.
-
-> **Important:** The 750‑430 must be in **slot 0** (first module after the power terminal). The backend initialization code expects this order.
-
-#### Step 2 — Attach the 750‑530 (Digital Output)
+#### Step 1  Attach the 750‑530 (Digital Output)
 
 Slide the **750‑530** onto the right side of the 750‑430 until it locks.
 
-> **Important:** The 750‑530 must be in **slot 1** (second module). The backend validates this during startup.
+> **Important:** The 750‑530 must be in **slot 0** (second module). The backend validates this during startup.
 
-#### Step 3 — Attach the 750‑600 (End Module)
+#### Step 2  Attach the 750‑430 (Digital Input)
 
-Slide the **750‑600** onto the right side of the 750‑530 until it locks. No wiring is needed for the end module.
+Slide the **750‑430** onto the right side of the 750‑602 until it locks.
+
+> **Important:** The 750‑430 must be in **slot 1** (first module after the power terminal). The backend initialization code expects this order.
+
+
+
+#### Step 3  Attach the 750‑600 (End Module)
+
+Slide the **750‑600** onto the right side of the 750‑430 until it locks. No wiring is needed for the end module.
 
 ### 4.4 Test Wiring (Output → Input Loopback)
 
@@ -163,20 +165,21 @@ To verify the setup, wire any digital output channel on the 750‑530 to any dig
 
 This lets you toggle an output in the dashboard and immediately see the corresponding input change state.
 
-**Figure — Fully assembled I/O node (top view)**
+**Figure  Fully assembled I/O node (top view)**
 
-<img src = "https://github.com/user-attachments/assets/ff362cf7-7a0a-4642-a0f2-b5f9e273187c" width= "500">
+<img src = "https://github.com/user-attachments/assets/fec3d49b-923e-4fb5-92cc-8edbf9f191ee" width= "400">
 
 ### 4.5 Ethernet & Power‑On
+
 
 1. Connect the **24 V power supply** to mains.
 2. Run an Ethernet cable from your **Linux PC** to the **750‑354 coupler** (X1 IN port).
 3. Verify the coupler LEDs:
-   - **RUN** — solid green = running
-   - **I/O** — solid green = I/O data exchanging
-   - **ERR** — off = no errors
+   - **RUN** solid green = running
+   - **I/O** solid green = I/O data exchanging
+   - **ERR** off = no errors
 
-**Figure — Complete setup with Ethernet connected**
+**Figure  Complete setup with Ethernet connected**
 
 <img src = " https://github.com/user-attachments/assets/adda7790-a5e6-48b0-ade0-32820f92fdaa " width = " 400 " >
 
@@ -205,36 +208,17 @@ npm run dev
 
 ---
 
-## 6. Code Walkthrough
-
-This section explains every file in the `wago_dio_separate` machine module. The code is organized into four Rust files (backend) and four TypeScript/React files (frontend).
-
-### 6.1 Backend (Rust)
-
-#### `mod.rs` — Machine Struct & Core Logic
-
-This is the main module file. It defines the `WagoDioSeparate` struct and its helper methods.
-
+## 6. Backend Code Walkthrough
+ 
+The backend follows the standard 4-file machine structure used across the QiTech codebase: `mod.rs`, `new.rs`, `act.rs`, and `api.rs`.
+ 
+### 6.1 `mod.rs`  Machine Struct & Core Methods
+ 
+`mod.rs` is the root of the machine module. It defines the `WagoDioSeparate` struct, declares the submodules, and implements the core helper methods used by `act.rs` and `api.rs`.
+ 
+**The struct:**
+ 
 ```rust
-use std::time::Instant;
-use control_core::socketio::namespace::NamespaceCacheingLogic;
-use ethercat_hal::io::{
-    digital_input::DigitalInput,
-    digital_output::DigitalOutput,
-};
-use smol::channel::{Receiver, Sender};
-
-use self::api::{StateEvent, WagoDioSeparateEvents, WagoDioSeparateNamespace};
-use crate::{
-    AsyncThreadMessage, Machine, MachineMessage,
-    VENDOR_QITECH, MACHINE_WAGO_DIO_SEPARATE_V1,
-    machine_identification::{MachineIdentification, MachineIdentificationUnique},
-};
-
-pub mod act;
-pub mod api;
-pub mod new;
-
 #[derive(Debug)]
 pub struct WagoDioSeparate {
     pub api_receiver: Receiver<MachineMessage>,
@@ -243,249 +227,617 @@ pub struct WagoDioSeparate {
     pub main_sender: Option<Sender<AsyncThreadMessage>>,
     pub namespace: WagoDioSeparateNamespace,
     pub last_state_emit: Instant,
-
-    // I/O state
-    pub inputs: [bool; 8],        // current DI readings (750-430)
-    pub led_on: [bool; 8],        // current DO states    (750-530)
-
-    // Hardware handles
-    pub digital_input: [DigitalInput; 8],   // bound to 750-430 ports
-    pub digital_output: [DigitalOutput; 8], // bound to 750-530 ports
+    pub inputs: [bool; 8],
+    pub led_on: [bool; 8],
+    pub digital_input: [DigitalInput; 8],
+    pub digital_output: [DigitalOutput; 8],
 }
 ```
-
-**Key design decisions:**
-
-- `inputs` and `led_on` are fixed‑size `[bool; 8]` arrays — matching the 8 channels on each module.
-- `digital_input` / `digital_output` are hardware handles from `ethercat_hal` that abstract the raw EtherCAT PDO mapping.
-- State is emitted at **30 Hz** (see `act.rs`) to provide smooth UI updates without overloading the Socket.IO connection.
-
-**Helper methods:**
-
+ 
+| Field | Purpose |
+|-------|---------|
+| `api_receiver` / `api_sender` | Channel for receiving mutations from the HTTP API |
+| `namespace` | Socket.IO namespace handle for pushing state to the frontend |
+| `last_state_emit` | Timestamp used to throttle state emission to 30 Hz |
+| `inputs` | Cached readings from the 750-430 DI module, updated on every emit |
+| `led_on` | Commanded output state for the 750-530 DO module |
+| `digital_input` | 8 hardware channel handles bound to the 750-430 ports |
+| `digital_output` | 8 hardware channel handles bound to the 750-530 ports |
+ 
+**`emit_state`  read inputs and broadcast state**
+ 
+Iterates all 8 DI channels, updates `self.inputs`, then emits the full `StateEvent` over Socket.IO. Errors on individual channels default to `false` rather than crashing.
+ 
 ```rust
-impl WagoDioSeparate {
-    /// Read all 8 digital inputs and emit the full state to the frontend.
-    pub fn emit_state(&mut self) {
-        for (i, di) in self.digital_input.iter().enumerate() {
-            self.inputs[i] = match di.get_value() {
-                Ok(v) => v,
-                Err(_) => false,
-            };
-        }
-        let event = self.get_state().build();
-        self.namespace.emit(WagoDioSeparateEvents::State(event));
+pub fn emit_state(&mut self) {
+    for (i, di) in self.digital_input.iter().enumerate() {
+        self.inputs[i] = match di.get_value() {
+            Ok(v) => v,
+            Err(_) => false,
+        };
     }
-
-    /// Set a single digital output by index.
-    pub fn set_led(&mut self, index: usize, on: bool) {
-        if index < self.led_on.len() {
-            self.led_on[index] = on;
-            self.digital_output[index].set(on);
-            self.emit_state();
-        }
-    }
-
-    /// Set all 8 digital outputs at once.
-    pub fn set_all_leds(&mut self, on: bool) {
-        self.led_on = [on; 8];
-        for dout in self.digital_output.iter() {
-            dout.set(on);
-        }
+    let event = self.get_state().build();
+    self.namespace.emit(WagoDioSeparateEvents::State(event));
+}
+```
+ 
+**`set_led`   toggle a single output**
+ 
+Bounds-checks the index, updates `led_on`, writes directly to the hardware channel, then re-emits state so the frontend reflects the change immediately.
+ 
+```rust
+pub fn set_led(&mut self, index: usize, on: bool) {
+    if index < self.led_on.len() {
+        self.led_on[index] = on;
+        self.digital_output[index].set(on);
         self.emit_state();
     }
 }
 ```
-
----
-
-#### `new.rs` — Hardware Initialization
-
-This file handles EtherCAT device discovery and module initialization. It is the most critical file — if the hardware order is wrong, initialization will fail with a clear error message.
-
+ 
+**`set_all_leds`  set all 8 outputs at once**
+ 
+Fills the entire `led_on` array, iterates all DO channels, and re-emits state once.
+ 
 ```rust
-impl MachineNewTrait for WagoDioSeparate {
-    fn new<'maindevice>(params: &MachineNewParams) -> Result<Self, Error> {
-        // Validate device group
-        let device_identification = params.device_group.iter()
-            .map(|d| d.clone()).collect::<Vec<_>>();
-        validate_same_machine_identification_unique(&device_identification)?;
-        validate_no_role_duplicates(&device_identification)?;
-
-        let hardware = match &params.hardware {
-            MachineNewHardware::Ethercat(x) => x,
-            _ => return Err(anyhow::anyhow!(
-                "MachineNewHardware is not Ethercat"
-            )),
-        };
-
-        block_on(async {
-            // 1. Get the 750-354 coupler
-            let wago_750_354 = get_ethercat_device::<Wago750_354>(
-                hardware, params, 0,
-                [WAGO_750_354_IDENTITY_A].to_vec(),
-            ).await?;
-
-            // 2. Initialize all attached modules
-            let modules = Wago750_354::initialize_modules(
-                wago_750_354.1
-            ).await?;
-            let mut coupler = wago_750_354.0.write().await;
-            for module in modules {
-                coupler.set_module(module);
-            }
-            coupler.init_slot_modules(wago_750_354.1);
-
-            // 3. Get the 750-430 (slot 0 = first module)
-            let dev_input = coupler.slot_devices.get(0)
-                .ok_or_else(|| anyhow::anyhow!(
-                    "Expected 750-430 in slot 0"
-                ))?.clone()
-                .ok_or_else(|| anyhow::anyhow!(
-                    "Slot 0 is empty"
-                ))?;
-            let wago750_430: Arc<RwLock<Wago750_430>> =
-                downcast_device::<Wago750_430>(dev_input).await?;
-
-            // 4. Get the 750-530 (slot 1 = second module)
-            let dev_output = coupler.slot_devices.get(1)
-                .ok_or_else(|| anyhow::anyhow!(
-                    "Expected 750-530 in slot 1"
-                ))?.clone()
-                .ok_or_else(|| anyhow::anyhow!(
-                    "Slot 1 is empty"
-                ))?;
-            let wago750_530: Arc<RwLock<Wago750_530>> =
-                downcast_device::<Wago750_530>(dev_output).await?;
-
-            // 5. Create digital I/O handles for all 8 ports
-            let di1 = DigitalInput::new(wago750_430.clone(), Wago750_430Port::Port1);
-            let di2 = DigitalInput::new(wago750_430.clone(), Wago750_430Port::Port2);
-            // ... (di3 through di8)
-            let di8 = DigitalInput::new(wago750_430.clone(), Wago750_430Port::Port8);
-
-            let do1 = DigitalOutput::new(wago750_530.clone(), Wago750_530Port::Port1);
-            let do2 = DigitalOutput::new(wago750_530.clone(), Wago750_530Port::Port2);
-            // ... (do3 through do8)
-            let do8 = DigitalOutput::new(wago750_530.clone(), Wago750_530Port::Port8);
-
-            drop(coupler);
-
-            // 6. Construct the machine
-            let (sender, receiver) = smol::channel::unbounded();
-            let mut machine = Self {
-                api_receiver: receiver,
-                api_sender: sender,
-                machine_identification_unique: params
-                    .get_machine_identification_unique(),
-                namespace: WagoDioSeparateNamespace {
-                    namespace: params.namespace.clone(),
-                },
-                last_state_emit: Instant::now(),
-                inputs: [false; 8],
-                led_on: [false; 8],
-                main_sender: params.main_thread_channel.clone(),
-                digital_input:  [di1, di2, di3, di4, di5, di6, di7, di8],
-                digital_output: [do1, do2, do3, do4, do5, do6, do7, do8],
-            };
-            machine.emit_state();
-            Ok(machine)
-        })
+pub fn set_all_leds(&mut self, on: bool) {
+    self.led_on = [on; 8];
+    for dout in self_.digital_output.iter() {
+        dout.set(on);
+    }
+    self.emit_state();
+}
+```
+ 
+---
+ 
+### 6.2 `new.rs`  Hardware Initialization
+ 
+`new.rs` implements `MachineNewTrait` and handles EtherCAT device discovery, module initialization, and channel binding. It runs once at startup.
+ 
+**Step 1 Validate the device group**
+ 
+```rust
+validate_same_machine_identification_unique(&device_identification)?;
+validate_no_role_duplicates(&device_identification)?;
+```
+ 
+Ensures all devices assigned in the dashboard share the same serial number and have no duplicate roles. Fails early with a clear error if the assignment is invalid.
+ 
+**Step 2 Acquire the 750-354 coupler**
+ 
+```rust
+let _wago_750_354 = get_ethercat_device::<Wago750_354>(
+    hardware, params, 0, [WAGO_750_354_IDENTITY_A].to_vec(),
+).await?;
+```
+ 
+Fetches the coupler handle from the EtherCAT bus by identity. The `0` is the expected position on the bus.
+ 
+**Step 3  Discover and register slot modules**
+ 
+```rust
+let modules = Wago750_354::initialize_modules(_wago_750_354.1).await?;
+let mut coupler = _wago_750_354.0.write().await;
+for module in modules { coupler.set_module(module); }
+coupler.init_slot_modules(_wago_750_354.1);
+```
+ 
+The coupler scans its physical slots left-to-right and registers whatever modules it finds. After this, `coupler.slot_devices` is populated by slot index.
+ 
+**Step 4  Downcast slot devices to concrete types**
+ 
+```rust
+// Slot 0 → 750-530 (Digital Output)
+let dev = coupler.slot_devices.get(0).unwrap().clone().unwrap();
+let wago750_530: Arc<RwLock<Wago750_530>> =
+    downcast_device::<Wago750_530>(dev).await?;
+ 
+// Slot 1 → 750-430 (Digital Input)
+let dev = coupler.slot_devices.get(1).unwrap().clone().unwrap();
+let wago750_430: Arc<RwLock<Wago750_430>> =
+    downcast_device::<Wago750_430>(dev).await?;
+```
+ 
+`downcast_device` casts the generic `Arc<dyn EthercatDevice>` to the concrete module type. If the physical module in a slot doesn't match the expected type, this returns an error at runtime.
+ 
+> ⚠️ **Physical slot order matters:** slot 0 = **750-530 (DO)**, slot 1 = **750-430 (DI)**. Mount the modules in this exact order on the DIN rail.
+ 
+**Step 5 Create per-channel I/O handles**
+ 
+```rust
+let di1 = DigitalInput::new(wago750_430.clone(), Wago750_430Port::Port1);
+// ... di2 through di8
+ 
+let do1 = DigitalOutput::new(wago750_530.clone(), Wago750_530Port::Port1);
+// ... do2 through do8
+```
+ 
+Each `DigitalInput` / `DigitalOutput` holds a shared reference (`Arc<RwLock<T>>`) to its parent module and a port identifier. Multiple channel handles share the same module lock safely.
+ 
+**Step 6 Construct the machine and emit initial state**
+ 
+```rust
+let mut machine = Self {
+    digital_input:  [di1, di2, di3, di4, di5, di6, di7, di8],
+    digital_output: [do1, do2, do3, do4, do5, do6, do7, do8],
+    inputs: [false; 8],
+    led_on: [false; 8],
+    // ...
+};
+machine.emit_state();
+Ok(machine)
+```
+ 
+All channels are bundled into fixed-size arrays. `emit_state()` is called immediately so any connected frontend receives the initial state without waiting for the first 30 Hz tick.
+ 
+---
+ 
+### 6.3 `act.rs`  The Main Loop
+ 
+`act.rs` implements `MachineAct`, which is called on every iteration of the machine's async thread. It has two responsibilities: processing incoming messages and emitting state at a fixed rate.
+ 
+**`act` called every tick**
+ 
+```rust
+fn act(&mut self, now: Instant) {
+    if let Ok(msg) = self.api_receiver.try_recv() {
+        self.act_machine_message(msg);
+    }
+    if now.duration_since(self.last_state_emit) > Duration::from_secs_f64(1.0 / 30.0) {
+        self.emit_state();
+        self.last_state_emit = now;
     }
 }
 ```
-
-> **Slot order matters!** The 750‑430 (DI) must be physically mounted in slot 0 and the 750‑530 (DO) in slot 1. The coupler discovers modules left‑to‑right.
-
----
-
-#### `act.rs` — Real‑Time Loop
-
-The `act` method is called on every tick of the machine runtime loop. It processes incoming API messages and emits state at a throttled rate.
-
+ 
+`try_recv` is non-blocking if no message is queued the loop continues immediately. State is only emitted when 33ms have elapsed since the last emit, giving a steady **30 Hz** update rate.
+ 
+**`act_machine_message`   message dispatch**
+ 
+| Message | Action |
+|---|---|
+| `SubscribeNamespace` | Attaches the Socket.IO namespace and immediately pushes current state to the new subscriber |
+| `UnsubscribeNamespace` | Detaches the namespace no more events are sent |
+| `HttpApiJsonRequest` | Forwards the JSON body to `api_mutate` for deserialization and dispatch |
+| `RequestValues` | Serializes the current state and sends it over a one-shot blocking channel, then closes it |
+ 
 ```rust
-impl MachineAct for WagoDioSeparate {
-    fn act(&mut self, now: Instant) {
-        // Process any queued API messages (mutations from the frontend)
-        if let Ok(msg) = self.api_receiver.try_recv() {
-            self.act_machine_message(msg);
-        }
-
-        // Emit state at ~30 Hz
-        if now.duration_since(self.last_state_emit)
-            > Duration::from_secs_f64(1.0 / 30.0)
-        {
-            self.emit_state();
-            self.last_state_emit = now;
-        }
-    }
-
-    fn act_machine_message(&mut self, msg: MachineMessage) {
-        match msg {
-            MachineMessage::SubscribeNamespace(namespace) => {
-                self.namespace.namespace = Some(namespace);
-                self.emit_state();
-            }
-            MachineMessage::UnsubscribeNamespace => {
-                self.namespace.namespace = None;
-            }
-            MachineMessage::HttpApiJsonRequest(value) => {
-                use crate::MachineApi;
-                let _res = self.api_mutate(value);
-            }
-            MachineMessage::RequestValues(sender) => {
-                sender.send_blocking(MachineValues {
-                    state: serde_json::to_value(self.get_state())
-                        .expect("Failed to serialize state"),
-                    live_values: serde_json::Value::Null,
-                }).expect("Failed to send values");
-                sender.close();
-            }
-        }
-    }
+MachineMessage::RequestValues(sender) => {
+    sender.send_blocking(MachineValues {
+        state: serde_json::to_value(self.get_state())
+            .expect("Failed to serialize state"),
+        live_values: serde_json::Value::Null,
+    }).expect("Failed to send values");
+    sender.close();
 }
 ```
-
+ 
+`live_values` is `Null` here because this machine has no continuous analog readings  only discrete boolean states.
+ 
 ---
-
-#### `api.rs` — API & Events
-
-Defines the state event schema, mutation types, and Socket.IO namespace logic.
-
+ 
+### 6.4 `api.rs` Events, Mutations & Namespace
+ 
+`api.rs` defines the public API surface of the machine: what state it emits, what commands it accepts, and how the Socket.IO namespace caches events.
+ 
+**`StateEvent`  emitted to the frontend at 30 Hz**
+ 
 ```rust
-// === State Event (sent to frontend at ~30 Hz) ===
 #[derive(Serialize, Debug, Clone)]
 pub struct StateEvent {
-    pub inputs: [bool; 8],  // 750-430 readings
-    pub led_on: [bool; 8],  // 750-530 states
+    pub inputs: [bool; 8],  // live readings from 750-430
+    pub led_on: [bool; 8],  // commanded output state on 750-530
 }
-
-// === Mutations (received from frontend) ===
+```
+ 
+Built and sent via `StateEvent::build()` which wraps it in an `Event<StateEvent>` with the name `"StateEvent"`.
+ 
+**`Mutation` received from the frontend**
+ 
+```rust
 #[derive(Deserialize)]
 #[serde(tag = "action", content = "value")]
 pub enum Mutation {
     SetLed { index: usize, on: bool },
     SetAllLeds { on: bool },
 }
-
-// === API implementation ===
-impl MachineApi for WagoDioSeparate {
-    fn api_mutate(
-        &mut self,
-        request_body: Value,
-    ) -> Result<(), anyhow::Error> {
-        let mutation: Mutation = serde_json::from_value(request_body)?;
-        match mutation {
-            Mutation::SetLed { index, on } => self.set_led(index, on),
-            Mutation::SetAllLeds { on } => self.set_all_leds(on),
-        }
-        Ok(())
+```
+ 
+The `#[serde(tag = "action", content = "value")]` attribute means the JSON must use this exact shape:
+ 
+```json
+{ "action": "SetLed", "value": { "index": 3, "on": true } }
+{ "action": "SetAllLeds", "value": { "on": false } }
+```
+ 
+**`api_mutate`  mutation dispatch**
+ 
+```rust
+fn api_mutate(&mut self, request_body: Value) -> Result<(), anyhow::Error> {
+    let mutation: Mutation = serde_json::from_value(request_body)?;
+    match mutation {
+        Mutation::SetLed { index, on } => self.set_led(index, on),
+        Mutation::SetAllLeds { on }    => self.set_all_leds(on),
     }
+    Ok(())
 }
 ```
+ 
+Deserializes the raw JSON body into a `Mutation` and dispatches to the appropriate method in `mod.rs`. Returns an error if the JSON doesn't match any known variant.
+ 
+**Event caching  `cache_first_and_last_event`**
+ 
+```rust
+fn event_cache_fn(&self) -> CacheFn {
+    cache_first_and_last_event()
+}
+```
+ 
+When a new client subscribes, it receives both the **first** and the **most recent** cached state event. This ensures the frontend hydrates correctly even if it connects mid-session without waiting for the next 30 Hz tick.
+ 
+---
 
-## 7. Dashboard & Demo
+### 6.5 Registration & Identification
 
-### 7.1 Assigning Devices
+Before a machine can be instantiated, it must be registered in three places: the **constants file** (`lib.rs`), the **machine identification** (`machine_identification.rs`), and the **machine registry** (`registry.rs`).
+
+### 6.5.1 `lib.rs`  Machine ID Constant
+
+Every machine has a unique `u16` constant that identifies it on the bus. Add this alongside the other machine constants:
+
+```rust
+pub const MACHINE_WAGO_DIO_SEPARATE_V1: u16 = 0x0045;
+```
+
+This value is stored in the device's EEPROM and read back at runtime to match physical hardware to its machine implementation.
+
+### 6.5.2 `machine_identification.rs`  Slug Registration
+
+The `slug()` method maps a machine ID to a human-readable string used in logs and the dashboard. Add the new arm to the `match` block:
+
+```rust
+x if x == MACHINE_WAGO_DIO_SEPARATE_V1 => "wago_dio_separate".to_string(),
+```
+
+This slug appears in error messages and debug traces, making it easy to identify which machine is involved.
+
+### 6.5.3 `minimal_machines/mod.rs` Module Declaration
+
+The machine module must be declared so the compiler knows it exists:
+
+```rust
+// machines/src/minimal_machines/mod.rs
+pub mod wago_dio_separate;
+```
+
+### 6.5.4 `registry.rs`  Machine Registry
+
+The registry is a global `lazy_static` map that associates each `MachineIdentification` with a constructor closure. Two lines were added:
+
+**Import:**
+
+```rust
+// machines/src/registry.rs
+use crate::minimal_machines::wago_dio_separate::WagoDioSeparate;
+```
+
+**Registration:**
+
+```rust
+mc.register::<WagoDioSeparate>(WagoDioSeparate::MACHINE_IDENTIFICATION);
+```
+
+`register` inserts a `(MachineIdentification, MachineNewClosure)` pair into a `HashMap`. When the framework discovers a device group on the bus whose `MachineIdentification` matches, it calls the stored closure to construct the machine.
+
+The `MACHINE_IDENTIFICATION` constant is defined in `mod.rs`:
+
+```rust
+pub const MACHINE_IDENTIFICATION: MachineIdentification = MachineIdentification {
+    vendor: VENDOR_QITECH,
+    machine: MACHINE_WAGO_DIO_SEPARATE_V1,
+};
+```
+
+`vendor` and `machine` together form a unique key `0x0001` (QiTech) + `0x0045` (DIO Separate V1).
+
+---
+
+## 7. Frontend Code Walkthrough
+ 
+The frontend consists of four files organized under `wagodioseparate/`:
+ 
+| File | Role |
+|------|------|
+| `wagoDioSeparateNamespace.ts` | Zod schema, Zustand store, Socket.IO event handler |
+| `useWagoDioSeparate.ts` | React hook — serial parsing, optimistic state, mutations |
+| `WagoDioSeparateControlPage.tsx` | UI — input badges + output toggle buttons |
+| `WagoDioSeparatePage.tsx` | Page shell — topbar with navigation tabs |
+ 
+---
+ 
+### 7.1 `wagoDioSeparateNamespace.ts` — Schema, Store & Event Handler
+ 
+This file is the bridge between the backend's Socket.IO events and the React UI. It has three responsibilities: validating incoming data, storing it, and dispatching it.
+ 
+#### Schema
+ 
+```typescript
+export const stateEventDataSchema = z.object({
+    inputs: z.array(z.boolean()).length(8),  // live readings from 750-430
+    led_on: z.array(z.boolean()).length(8),  // output state from 750-530
+});
+export type StateEvent = z.infer<typeof stateEventDataSchema>;
+```
+ 
+The schema uses **Zod** to define exactly what the backend is allowed to send. `z.array(z.boolean()).length(8)` means: an array of exactly 8 booleans — no more, no less. If the backend sends 7 values, or sends a string instead of a boolean, Zod will throw a validation error before the bad data ever reaches the store or the UI. The `StateEvent` type is then inferred directly from the schema, so the TypeScript types and the runtime validation are always in sync — there is no risk of them drifting apart.
+ 
+#### Store
+ 
+```typescript
+export type WagoDioSeparateNamespaceStore = {
+    state: StateEvent | null;
+};
+ 
+export const createWagoDioSeparateNamespaceStore =
+    (): StoreApi<WagoDioSeparateNamespaceStore> =>
+        create<WagoDioSeparateNamespaceStore>(() => ({ state: null }));
+```
+ 
+The store is a **Zustand** store with a single field: `state`. It starts as `null` because no event has been received yet. The UI handles this initial `null` with a safe fallback (see section 8.3). The store is created via a factory function `createWagoDioSeparateNamespaceStore` rather than being a module-level singleton — this is important because multiple instances of the same machine (different serial numbers) each need their own independent store.
+
+#### Message Handler
+ 
+```typescript
+export function wagoDioSeparateMessageHandler(
+    store: StoreApi<WagoDioSeparateNamespaceStore>,
+    throttledUpdater: ThrottledStoreUpdater<WagoDioSeparateNamespaceStore>,
+): EventHandler {
+    return (event: Event<any>) => {
+        const updateStore = (
+            updater: (state: WagoDioSeparateNamespaceStore) => WagoDioSeparateNamespaceStore,
+        ) => throttledUpdater.updateWith(updater);
+ 
+        try {
+            if (event.name === "StateEvent") {
+                const parsed = stateEventSchema.parse(event);
+                updateStore(() => ({ state: parsed.data }));
+            } else {
+                handleUnhandledEventError(event.name);
+            }
+        } catch (error) {
+            console.error(`Error processing ${event.name}:`, error);
+            throw error;
+        }
+    };
+}
+```
+ 
+The message handler is a closure that receives every raw Socket.IO event and decides what to do with it. The routing is done by `event.name` — currently only `"StateEvent"` is handled. Any other event name calls `handleUnhandledEventError`, which logs a warning so you immediately know if the backend starts emitting events the frontend doesn't know about.
+ 
+Notice that updates don't go directly to the Zustand store — they go through `throttledUpdater.updateWith()`. The backend emits at 30 Hz, which means 30 React re-renders per second if every event triggers one. The `ThrottledStoreUpdater` batches these updates and only triggers a re-render when necessary, keeping the UI smooth.
+ 
+#### Namespace Hook
+ 
+```typescript
+const useWagoDioSeparateNamespaceImplementation =
+    createNamespaceHookImplementation<WagoDioSeparateNamespaceStore>({
+        createStore: createWagoDioSeparateNamespaceStore,
+        createEventHandler: wagoDioSeparateMessageHandler,
+    });
+ 
+export function useWagoDioSeparateNamespace(
+    machine_identification_unique: MachineIdentificationUnique,
+): WagoDioSeparateNamespaceStore {
+    const namespaceId: NamespaceId = {
+        type: "machine",
+        machine_identification_unique,
+    };
+    return useWagoDioSeparateNamespaceImplementation(namespaceId);
+}
+```
+ 
+`createNamespaceHookImplementation` wires together the store factory and the message handler into a reusable React hook. The `namespaceId` tells the Socket.IO client which namespace to subscribe to — it uses both the machine type and the serial number, so two machines of the same type with different serials get completely separate subscriptions and stores.
+ 
+---
+ 
+### 7.2 `useWagoDioSeparate.ts` — Hook
+ 
+This is the main data layer consumed by the control page. It handles four things: parsing the serial number from the URL, subscribing to the namespace, managing optimistic state, and dispatching mutations to the backend.
+ 
+#### Serial Parsing
+ 
+```typescript
+const { serial: serialString } = wagoDioSeparateSerialRoute.useParams();
+ 
+const machineIdentification: MachineIdentificationUnique = useMemo(() => {
+    const serial = parseInt(serialString);
+    if (isNaN(serial)) {
+        toastError(
+            "Invalid Serial Number",
+            `"${serialString}" is not a valid serial number.`,
+        );
+        return { machine_identification: { vendor: 0, machine: 0 }, serial: 0 };
+    }
+    return {
+        machine_identification: wagoDioSeparate.machine_identification,
+        serial,
+    };
+}, [serialString]);
+```
+ 
+The serial number comes from the URL as a string (e.g. `/wagodioseparate/42`). It is parsed to an integer with `parseInt`. If parsing fails — for example if someone navigates to `/wagodioseparate/abc` — a toast notification is shown and a zero-value identification is returned, which will simply result in no data being displayed rather than a crash. The `useMemo` ensures the identification object is only recomputed when the URL parameter actually changes, not on every render.
+ 
+#### Optimistic State
+ 
+```typescript
+const { state } = useWagoDioSeparateNamespace(machineIdentification);
+const stateOptimistic = useStateOptimistic<StateEvent>();
+ 
+useEffect(() => {
+    if (state) stateOptimistic.setReal(state);
+}, [state, stateOptimistic]);
+```
+ 
+`useWagoDioSeparateNamespace` subscribes to the Socket.IO namespace and returns the latest `StateEvent` from the Zustand store. Every time a new event arrives, the `useEffect` calls `stateOptimistic.setReal(state)` to sync the real server state into the optimistic state manager.
+ 
+`useStateOptimistic` keeps two parallel copies of the state:
+- **Real state** — the last confirmed state from the server
+- **Optimistic state** — a locally-modified version applied immediately when the user clicks a button
+ 
+The UI always reads from the optimistic state, so it feels instant.
+ 
+#### Mutation Helper
+ 
+```typescript
+const updateStateOptimistically = (
+    producer: (current: StateEvent) => void,
+    serverRequest?: () => void,
+) => {
+    const currentState = stateOptimistic.value;
+    if (currentState)
+        stateOptimistic.setOptimistic(produce(currentState, producer));
+    serverRequest?.();
+};
+```
+ 
+This helper is the core of the optimistic update pattern. It takes two arguments:
+- A **producer** function — an Immer mutation that describes how the state should change
+- A **serverRequest** — the actual HTTP call to send to the backend
+ 
+It applies the producer to the current state immediately using Immer's `produce`, which creates a new immutable state object without mutating the original. Then it fires the server request. If the server succeeds, the next Socket.IO event will confirm the change. If it fails, the next real state from the server will overwrite the optimistic one, effectively rolling back the UI.
+ 
+#### `setLed` and `setAllLeds`
+ 
+```typescript
+const setLed = (index: number, on: boolean) => {
+    updateStateOptimistically(
+        (current) => { current.led_on[index] = on; },
+        () => sendMutation({
+            machine_identification_unique: machineIdentification,
+            data: { action: "SetLed", value: { index, on } },
+        }),
+    );
+};
+ 
+const setAllLeds = (on: boolean) => {
+    updateStateOptimistically(
+        (current) => { current.led_on = Array(8).fill(on); },
+        () => sendMutation({
+            machine_identification_unique: machineIdentification,
+            data: { action: "SetAllLeds", value: { on } },
+        }),
+    );
+};
+```
+ 
+`setLed` updates a single index in `led_on` and sends `{ action: "SetLed", value: { index, on } }` to the backend. `setAllLeds` replaces the entire `led_on` array with `Array(8).fill(on)` and sends `{ action: "SetAllLeds", value: { on } }`. Both JSON shapes match exactly what the `Mutation` enum in `api.rs` expects — the `#[serde(tag = "action", content = "value")]` attribute on the Rust side.
+ 
+The mutation schema is validated with Zod before sending:
+ 
+```typescript
+const { request: sendMutation } = useMachineMutate(
+    z.object({
+        action: z.string(),
+        value: z.any(),
+    }),
+);
+```
+ 
+---
+ 
+### 7.3 `WagoDioSeparateControlPage.tsx` — UI
+ 
+The control page is a pure presentational component. It gets all its data and callbacks from `useWagoDioSeparate` and renders two cards.
+ 
+#### Safe State Fallback
+ 
+```typescript
+const { state, setLed, setAllLeds } = useWagoDioSeparate();
+ 
+const safeState = state ?? {
+    inputs: Array(8).fill(false),
+    led_on: Array(8).fill(false),
+};
+```
+ 
+`state` is `null` until the first Socket.IO event arrives. Rather than adding null checks throughout the JSX, a single fallback object is created with all channels set to `false`. This means the UI renders immediately on mount showing everything as OFF, then updates as soon as the first real state arrives.
+ 
+#### Digital Inputs Card (read-only)
+ 
+```tsx
+<ControlCard title="Digital Inputs (750-430)">
+    <div className="grid grid-cols-2 gap-4">
+        {safeState.inputs.map((input, index) => (
+            <Label key={index} label={`Input ${index + 1}`}>
+                <Badge variant={input ? "outline" : "destructive"}>
+                    {input ? "ON" : "OFF"}
+                </Badge>
+            </Label>
+        ))}
+    </div>
+</ControlCard>
+```
+ 
+The 8 input channels are mapped into a 2-column grid. Each renders as a `Badge` component — `outline` variant when the input is ON (24V signal detected on the 750-430 terminal), `destructive` (red) when OFF. There is no `onClick` handler — inputs are purely reactive and cannot be changed from the UI.
+ 
+#### Digital Outputs Card (interactive)
+ 
+```tsx
+<ControlCard title="Digital Outputs (750-530)">
+    <div className="grid grid-cols-2 gap-4">
+        {safeState.led_on.map((on, index) => (
+            <Label key={index} label={`Output ${index + 1}`}>
+                <Button
+                    variant={on ? "default" : "outline"}
+                    onClick={() => setLed(index, !on)}
+                >
+                    {on ? "ON" : "OFF"}
+                </Button>
+            </Label>
+        ))}
+    </div>
+    <div className="flex gap-2 mt-4">
+        <Button onClick={() => setAllLeds(true)}>All ON</Button>
+        <Button variant="outline" onClick={() => setAllLeds(false)}>All OFF</Button>
+    </div>
+</ControlCard>
+```
+ 
+The 8 output channels are also mapped into a 2-column grid, but each renders as a `Button`. The button variant switches between `default` (filled, when ON) and `outline` (when OFF), giving instant visual feedback. Clicking calls `setLed(index, !on)` which toggles the current state — because of the optimistic update, the button switches appearance immediately without waiting for the server round-trip.
+ 
+The two bulk buttons at the bottom call `setAllLeds(true)` and `setAllLeds(false)`, which set all 8 outputs simultaneously in a single mutation.
+ 
+---
+ 
+### 7.4 `WagoDioSeparatePage.tsx` — Page Shell
+ 
+```tsx
+export function WagoDioSeparatePage() {
+    const { serial } = wagoDioSeparateSerialRoute.useParams();
+    return (
+        <Topbar
+            pathname={`/_sidebar/machines/wagodioseparate/${serial}`}
+            items={[
+                {
+                    link: "control",
+                    activeLink: "control",
+                    title: "Control",
+                    icon: "lu:CirclePlay",
+                },
+            ]}
+        />
+    );
+}
+```
+This is the outermost page component. It does not render any machine UI itself — it only renders the `Topbar`, which provides the navigation tab bar at the top of the page. The serial number is extracted from the URL and embedded into the `pathname` so the topbar knows which machine instance it belongs to.
+ 
+The `items` array defines the available tabs. Currently only `Control` is defined, which links to `WagoDioSeparateControlPage`. To add more tabs in the future (e.g. a diagnostics or settings tab), you would add more entries to this array and register the corresponding route and component.
+ 
+
+## 8. Dashboard & Demo
+
+### 8.1 Assigning Devices
 
 Once the backend and frontend are running, open the QiTech Control dashboard. You should see the discovered EtherCAT devices:
 
@@ -493,7 +845,7 @@ Once the backend and frontend are running, open the QiTech Control dashboard. Yo
 - **WAGO 750‑430** (8‑CH Digital Input)
 - **WAGO 750‑530** (8‑CH Digital Output)
 
-**Figure — Discovery**
+**Figure Discovery**
 
 <img src = " https://github.com/user-attachments/assets/1d71b87e-d42f-4dd5-ac1f-5b6d3eb515df" width = "800">
 
@@ -507,11 +859,11 @@ Once the backend and frontend are running, open the QiTech Control dashboard. Yo
 5. Repeat for the 750‑430 and 750‑530 modules using the **same serial number**.
 6. **Restart the backend process** to apply the assignment.
 
-**Figure — Assign**
+**Figure Assign**
 
 <img src = " https://github.com/user-attachments/assets/3f2a7b86-7411-43c6-96c1-d3a43eaa5289 " width = "800">
 
-### 7.2 Testing I/O
+### 8.2 Testing I/O
 
 After restart, click the machine in the right side bar to open it:
 
@@ -536,7 +888,7 @@ After restart, click the machine in the right side bar to open it:
 
 ---
 
-## 9. References
+## 8. References
 
 | Resource | Link |
 |----------|------|
