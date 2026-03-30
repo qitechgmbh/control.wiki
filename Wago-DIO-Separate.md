@@ -243,13 +243,13 @@ impl MachineNewTrait for WagoDioSeparate {
 
             coupler.init_slot_modules(_wago_750_354.1);
 
-            // Get the WAGO 750-530 8CH DO module at slot 0
+            // Get the WAGO 750-430 8CH DO module at position 1
             let dev = coupler.slot_devices.get(0).unwrap().clone().unwrap();
-            let wago750_530: Arc<RwLock<Wago750_530>> = downcast_device::<Wago750_530>(dev).await?;
-
-            // Get the WAGO 750-430 8CH DI module at slot 1
-            let dev = coupler.slot_devices.get(1).unwrap().clone().unwrap();
             let wago750_430: Arc<RwLock<Wago750_430>> = downcast_device::<Wago750_430>(dev).await?;
+
+            // Get the WAGO 750-530 8CH DI module at position 2
+            let dev = coupler.slot_devices.get(1).unwrap().clone().unwrap();
+            let wago750_530: Arc<RwLock<Wago750_530>> = downcast_device::<Wago750_530>(dev).await?;
 
 
             let di1 = DigitalInput::new(wago750_430.clone(), Wago750_430Port::Port1);
@@ -374,6 +374,89 @@ All channels are bundled into fixed-size arrays. `emit_state()` is called immedi
 ### 6.2 `mod.rs`  Machine Struct & Core Methods
  
 `mod.rs` is the root of the machine module. It defines the `WagoDioSeparate` struct, declares the submodules, and implements the core helper methods used by `act.rs` and `api.rs`.
+
+```rust
+use std::time::Instant;
+
+use control_core::socketio::namespace::NamespaceCacheingLogic;
+use ethercat_hal::io::{digital_input::DigitalInput,digital_output::DigitalOutput,
+};
+use smol::channel::{Receiver, Sender};
+use self::api::{StateEvent, WagoDioSeparateEvents, WagoDioSeparateNamespace};
+use crate::{
+    AsyncThreadMessage, Machine, MachineMessage,
+    VENDOR_QITECH, MACHINE_WAGO_DIO_SEPARATE_V1,
+    machine_identification::{MachineIdentification, MachineIdentificationUnique},
+};
+
+pub mod act;
+pub mod api;
+pub mod new;
+
+#[derive(Debug)]
+pub struct WagoDioSeparate {
+    pub api_receiver: Receiver<MachineMessage>,
+    pub api_sender: Sender<MachineMessage>,
+    pub machine_identification_unique: MachineIdentificationUnique,
+    pub main_sender: Option<Sender<AsyncThreadMessage>>,
+    pub namespace: WagoDioSeparateNamespace,
+    pub last_state_emit: Instant,
+    pub inputs: [bool; 8],
+    pub led_on: [bool; 8],
+    pub digital_input: [DigitalInput; 8], 
+    pub digital_output: [DigitalOutput; 8], 
+}
+
+impl Machine for WagoDioSeparate {
+    fn get_machine_identification_unique(&self) -> MachineIdentificationUnique {
+        self.machine_identification_unique.clone()
+    }
+    fn get_main_sender(&self) -> Option<Sender<AsyncThreadMessage>> {
+        self.main_sender.clone()
+    }
+}
+
+impl WagoDioSeparate {
+    pub const MACHINE_IDENTIFICATION: MachineIdentification = MachineIdentification {
+        vendor: VENDOR_QITECH,
+        machine: MACHINE_WAGO_DIO_SEPARATE_V1,
+    };
+
+    pub fn get_state(&self) -> StateEvent {
+        StateEvent {
+            inputs: self.inputs,
+            led_on: self.led_on,
+        }
+    }
+
+    pub fn emit_state(&mut self) {
+        for (i, di) in self.digital_input.iter().enumerate() {
+            self.inputs[i] = match di.get_value() {
+                Ok(v) => v,
+                Err(_) => false,
+            };
+        }
+        let event = self.get_state().build();
+        self.namespace.emit(WagoDioSeparateEvents::State(event));
+    }
+
+    pub fn set_led(&mut self, index: usize, on: bool) {
+        if index < self.led_on.len() {
+            self.led_on[index] = on;
+            self.digital_output[index].set(on);
+            self.emit_state();
+        }
+    }
+
+    pub fn set_all_leds(&mut self, on: bool) {
+        self.led_on = [on; 8];
+        for dout in self.digital_output.iter() {
+            dout.set(on);
+        }
+        self.emit_state();
+    }
+}
+```
  
 **The struct:**
  
@@ -455,7 +538,50 @@ pub fn set_all_leds(&mut self, on: bool) {
 ### 6.3 `act.rs`  The Main Loop
  
 `act.rs` implements `MachineAct`, which is called on every iteration of the machine's async thread. It has two responsibilities: processing incoming messages and emitting state at a fixed rate.
- 
+ ```rust
+use super::WagoDioSeparate;
+use crate::{MachineAct, MachineMessage, MachineValues};
+use std::time::{Duration, Instant};
+
+impl MachineAct for WagoDioSeparate {
+    fn act(&mut self, now: Instant) {
+        if let Ok(msg) = self.api_receiver.try_recv() {
+            self.act_machine_message(msg);
+        }
+        if now.duration_since(self.last_state_emit) > Duration::from_secs_f64(1.0 / 30.0) {
+            self.emit_state();
+            self.last_state_emit = now;
+        }
+    }
+
+    fn act_machine_message(&mut self, msg: MachineMessage) {
+        match msg {
+            MachineMessage::SubscribeNamespace(namespace) => {
+                self.namespace.namespace = Some(namespace);
+                self.emit_state();
+            }
+            MachineMessage::UnsubscribeNamespace => {
+                self.namespace.namespace = None;
+            }
+            MachineMessage::HttpApiJsonRequest(value) => {
+                use crate::MachineApi;
+                let _res = self.api_mutate(value);
+            }
+            MachineMessage::RequestValues(sender) => {
+                sender
+                    .send_blocking(MachineValues {
+                        state: serde_json::to_value(self.get_state())
+                            .expect("Failed to serialize state"),
+                        live_values: serde_json::Value::Null,
+                    })
+                    .expect("Failed to send values");
+                sender.close();
+            }
+        }
+    }
+}
+
+```
 **`act` called every tick**
  
 ```rust
@@ -499,6 +625,87 @@ MachineMessage::RequestValues(sender) => {
 ### 6.4 `api.rs` Events, Mutations & Namespace
  
 `api.rs` defines the public API surface of the machine: what state it emits, what commands it accepts, and how the Socket.IO namespace caches events.
+
+```rust
+use super::WagoDioSeparate;
+use crate::{MachineApi, MachineMessage};
+use control_core::socketio::{
+    event::{Event, GenericEvent},
+    namespace::{
+        CacheFn, CacheableEvents, Namespace, NamespaceCacheingLogic,
+        cache_first_and_last_event,
+    },
+};
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use std::sync::Arc;
+
+#[derive(Serialize, Debug, Clone)]
+pub struct StateEvent {
+    pub inputs: [bool; 8],
+    pub led_on: [bool; 8],
+}
+
+impl StateEvent {
+    pub fn build(&self) -> Event<Self> {
+        Event::new("StateEvent", self.clone())
+    }
+}
+
+pub enum WagoDioSeparateEvents {
+    State(Event<StateEvent>),
+}
+
+#[derive(Deserialize)]
+#[serde(tag = "action", content = "value")]
+pub enum Mutation {
+    SetLed { index: usize, on: bool },
+    SetAllLeds { on: bool },
+}
+
+#[derive(Debug, Clone)]
+pub struct WagoDioSeparateNamespace {
+    pub namespace: Option<Namespace>,
+}
+
+impl NamespaceCacheingLogic<WagoDioSeparateEvents> for WagoDioSeparateNamespace {
+    fn emit(&mut self, events: WagoDioSeparateEvents) {
+        let event = Arc::new(events.event_value());
+        let buffer_fn = events.event_cache_fn();
+        if let Some(ns) = &mut self.namespace {
+            ns.emit(event, &buffer_fn);
+        }
+    }
+}
+
+impl CacheableEvents<WagoDioSeparateEvents> for WagoDioSeparateEvents {
+    fn event_value(&self) -> GenericEvent {
+        match self {
+            WagoDioSeparateEvents::State(event) => event.clone().into(),
+        }
+    }
+    fn event_cache_fn(&self) -> CacheFn {
+        cache_first_and_last_event()
+    }
+}
+
+impl MachineApi for WagoDioSeparate {
+    fn api_get_sender(&self) -> smol::channel::Sender<MachineMessage> {
+        self.api_sender.clone()
+    }
+    fn api_mutate(&mut self, request_body: Value) -> Result<(), anyhow::Error> {
+        let mutation: Mutation = serde_json::from_value(request_body)?;
+        match mutation {
+            Mutation::SetLed { index, on } => self.set_led(index, on),
+            Mutation::SetAllLeds { on } => self.set_all_leds(on),
+        }
+        Ok(())
+    }
+    fn api_event_namespace(&mut self) -> Option<Namespace> {
+        self.namespace.namespace.clone()
+    }
+}
+```
  
 **`StateEvent`  emitted to the frontend at 30 Hz**
  
