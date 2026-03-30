@@ -124,23 +124,23 @@ Wire the power terminal to distribute field‑side power:
 
 ### 4.3 Mounting the I/O Modules
 
-#### Step 1  Attach the 750‑530 (Digital Output)
-
-Slide the **750‑530** onto the right side of the 750‑430 until it locks.
-
-> **Important:** The 750‑530 must be in **slot 0** (second module). The backend validates this during startup.
-
 #### Step 2  Attach the 750‑430 (Digital Input)
 
 Slide the **750‑430** onto the right side of the 750‑602 until it locks.
 
-> **Important:** The 750‑430 must be in **slot 1** (first module after the power terminal). The backend initialization code expects this order.
+#### Step 1  Attach the 750‑530 (Digital Output)
+
+Slide the **750‑530** onto the right side of the 750‑430 until it locks.
+
+> **Important:** The 750‑530 must be in **position 2** (second module). The backend validates this during startup.
+
+> **Important:** The 750‑430 must be in **position 1** (first module after the power terminal). The backend initialization code expects this order.
 
 
 
 #### Step 3  Attach the 750‑600 (End Module)
 
-Slide the **750‑600** onto the right side of the 750‑430 until it locks. No wiring is needed for the end module.
+Slide the **750‑600** onto the right side of the 750‑530 until it locks. No wiring is needed for the end module.
 
 
 
@@ -223,7 +223,7 @@ let wago750_430: Arc<RwLock<Wago750_430>> =
  
 `downcast_device` casts the generic `Arc<dyn EthercatDevice>` to the concrete module type. If the physical module in a slot doesn't match the expected type, this returns an error at runtime.
  
-> ⚠️ **Physical slot order matters:** slot 0 = **750-530 (DO)**, slot 1 = **750-430 (DI)**. Mount the modules in this exact order on the DIN rail.
+> ⚠️ **Physical slot order matters:** position 1 = **750-430 (DO)**, position 2 = **750-430 (DI)**. Mount the modules in this exact order on the DIN rail.
  
 **Step 5 Create per-channel I/O handles**
  
@@ -853,8 +853,8 @@ This lets you toggle an output in the dashboard and immediately see the correspo
 | Coupler LEDs are off | No power to 750‑354 | Check 24 V wiring to coupler terminals |
 | ERR LED is red | EtherCAT communication error | Check Ethernet cable, verify EtherCAT master is running |
 | I/O LED is off | No process data exchange | Restart backend, check module assignment |
-| "Expected 750‑430 in slot 0" error | Modules in wrong physical order | Ensure DI module is mounted directly after the power terminal |
-| "Expected 750‑530 in slot 1" error | Modules in wrong physical order | Ensure DO module is mounted after the DI module |
+| "Expected 750‑430 in position 0" error | Modules in wrong physical order | Ensure DI module is mounted directly after the power terminal |
+| "Expected 750‑530 in position 1" error | Modules in wrong physical order | Ensure DO module is mounted after the DI module |
 | Inputs always show OFF | No signal on DI terminals | Check loopback wiring, verify DO is toggled ON |
 | Outputs don't respond | Backend not running or mutation error | Check backend logs, verify serial number matches |
 
