@@ -340,7 +340,7 @@ let wago750_430: Arc<RwLock<Wago750_430>> =
  
 `downcast_device` casts the generic `Arc<dyn EthercatDevice>` to the concrete module type. If the physical module in a slot doesn't match the expected type, this returns an error at runtime.
  
-> ⚠️ **Physical slot order matters:** position 1 = **750-430 (DO)**, position 2 = **750-430 (DI)**. Mount the modules in this exact order on the DIN rail.
+> ⚠️ **Physical slot order matters:** position 1 = **750-430 (Di)**, position 2 = **750-430 (DO)**. Mount the modules in this exact order on the DIN rail.
  
 **Step 5 Create per-channel I/O handles**
  
