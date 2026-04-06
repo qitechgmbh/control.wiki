@@ -150,7 +150,19 @@ Updates can be installed in two different ways.
 Each stable version comes with a release tag.
 To make sure your installation of QiTech Control is up to date, always update to the latest release tag.
 
-To see the installed version, you can always take a look at the environment variables prefixed with `QITECH`.
+To see the installed version, you can always take a look at the environment variables prefixed with `QITECH_OS`.
+
+<details>
+
+<summary><b>All QiTech related environment variables</b></summary>
+
+- **QITECH_OS**: Set to `true` to identify NixOS deployments
+- **QITECH_OS_GIT_TIMESTAMP**: Contains an ISO timestamp of the commit the system was built from
+- **QITECH_OS_GIT_COMMIT**: Contains the commit hash of the system build
+- **QITECH_OS_GIT_ABBREVIATION**: Contains the branch/tag/commit of the system build
+- **QITECH_OS_GIT_URL**: Contains the URL of the repository the system was built from
+
+</details>
 
 <details>
 
