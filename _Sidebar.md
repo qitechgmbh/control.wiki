@@ -1,7 +1,5 @@
 ## [Home](Home)
 
----
-
 ## Architecture
 - [Overview](Architecture-Overview)
 - [Control Loop](Control-Loop)
