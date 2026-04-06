@@ -359,7 +359,3 @@ nix-build ./nixos -A electron
 ```
 
 </details>
-
-# More Docs
-
-- [Implementation Details](NixOS-Details)

@@ -36,6 +36,7 @@
 - [Performance](Performance-Stability)
 - [Testing](Testing-Memtest)
 - [Adding Presets to Machines](Presets)
+- [NixOS](NixOS)
 
 ## Video Tutorial Examples
 - [EP0 - Pilote Episode](https://github.com/qitechgmbh/control/discussions/categories/pilot-episode)
@@ -75,5 +76,5 @@
 ---
 
 ## Resources
+
 - [Hardware Examples](Hardware-Examples)
-- [NixOS Docs](NixOS-Overview)
