@@ -58,7 +58,7 @@ Resources for developers working on or with QiTech Control.
 
 - [Getting Started](Getting-Started) - Development environment setup
 - [Adding a Machine](Adding-A-Machine) - Creating new machine configurations
-- [Adding a minimal machine e.G. for WAGO 750-531](Adding-A-minimal-Machine) - Step by step instructions on how to use the boilerplate templates for adding a minimal machine
+- [Adding a minimal machine e.G. for WAGO 750-531](Implementing-a-new-minimal-machine-on-the-example-of-a-4CH-digital-output) - Step by step instructions on how to use the boilerplate templates for adding a minimal machine
 - [Code Style Backend](Code-Style-Backend) - Rust coding conventions
 - [Performance & Stability](Performance-Stability) - Performance optimization guide
 - [Testing (Memtest)](Testing-Memtest) - Testing procedures
