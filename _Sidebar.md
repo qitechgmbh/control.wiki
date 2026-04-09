@@ -30,6 +30,7 @@
 ## Developing QiTech
 - [Getting Started](Getting-Started)
 - [Adding a Machine](Adding-A-Machine)
+- [Adding a minimal machine e.G. 4CH DO](Implementing-a-new-minimal-machine-on-the-example-of-a-4CH-digital-output)
 - [Code Style](Code-Style-Backend)
 - [Performance](Performance-Stability)
 - [Testing](Testing-Memtest)
