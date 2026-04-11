@@ -4,8 +4,7 @@ Welcome to the QiTech Control documentation. This wiki provides comprehensive in
 
 QiTech Control is a real-time industrial control software designed for EtherCAT-based automation systems. It features a Rust backend for deterministic control loops and a React/Electron frontend for machine operation and monitoring.
 
-
-![QiTech Architecture](https://github.com/user-attachments/assets/1d259482-7729-4114-a2a4-407f3226ae63)
+![QiTech Architecture](https://github.com/user-attachments/assets/ba692f96-8c50-4a23-a471-3024c95dbc60)
 
 ## Quick Start
 
