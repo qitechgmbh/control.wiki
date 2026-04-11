@@ -23,7 +23,7 @@ QiTech Control is a real-time industrial control software designed for EtherCAT-
 - Check [Troubleshooting](Troubleshooting) for common issues
 
 
-[![QiTech Control Video](https://img.youtube.com/vi/7b6CcfBpeEk/maxresdefault.jpg)](https://www.youtube.com/watch?v=7b6CcfBpeEk)
+[![QiTech Control Video](https://youtu.be/1EgyobfOCH4?si=uF6DSOU44avI5PZs)
 *Hier klicken, um das Video auf YouTube anzusehen.*
 
 
