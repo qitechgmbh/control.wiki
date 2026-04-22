@@ -134,7 +134,7 @@ A slave recognizes message data as one message when a **3.5 character long no-da
 
 # Inverter settings
 
-## Motor Constants
+## Motor Constants Extruder V2
 
 The following is a table that shows which Registers need to be set on the Inverter for the safe operation of the Motor.
 
@@ -149,7 +149,23 @@ The following is a table that shows which Registers need to be set on the Invert
 | `3`                   | Base frequency               | 5000 (50 Hz)  |
 | `19`                  | Base frequency voltage       | 400 (Volt)    |
 
-## All Settings needed for the Inverter Communication/Operation with Extruder
+
+## Motor Constants ExtruderV3
+
+The following is a table that shows which Registers need to be set on the Inverter for the safe operation of the Motor.
+
+| Parameter number (Pr) | Name                         | Value         |
+| --------------------- | ---------------------------- | ------------- |
+| `71`                  | Applied Motor                | 0             |
+| `80`                  | Motor Capacity               | 22 (2.2 kw)   |
+| `96`                  | Auto tuning setting/status   | 1             |
+| `1`                   | Max Frequency                | 5000          |
+| `2`                   | Min Frequency                | 0             |
+| `9`                   | Electronic Thermal O/L Relay | 4.40 (Ampere) |
+| `3`                   | Base frequency               | 5000 (50 Hz)  |
+| `19`                  | Base frequency voltage       | 380 (Volt)    |
+
+## All Settings needed for the Inverter Communication/Operation with ExtruderV2 (same as ExtruderV3)
 
 The Following settings are required to get the inverter Communication and Operation working properly
 | Parameter Number (Pr) | Value | Description |
