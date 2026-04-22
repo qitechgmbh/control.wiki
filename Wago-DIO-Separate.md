@@ -780,6 +780,10 @@ This value is stored in the device's EEPROM and read back at runtime to match ph
 
 ### 6.5.2 `machine_identification.rs`  Slug Registration
 
+**Import:**
+```rust
+use crate::MACHINE_WAGO_DIO_SEPARATE_V1;
+```
 The `slug()` method maps a machine ID to a human-readable string used in logs and the dashboard. Add the new arm to the `match` block:
 
 ```rust
@@ -811,7 +815,7 @@ use crate::minimal_machines::wago_dio_separate::WagoDioSeparate;
 **Registration:**
 
 ```rust
-mc.register::<WagoDioSeparate>(WagoDioSeparate::MACHINE_IDENTIFICATION);
+mc.register::<WagoDioSeparate>(vec![WagoDioSeparate::MACHINE_IDENTIFICATION]);
 ```
 
 `register` inserts a `(MachineIdentification, MachineNewClosure)` pair into a `HashMap`. When the framework discovers a device group on the bus whose `MachineIdentification` matches, it calls the stored closure to construct the machine.
