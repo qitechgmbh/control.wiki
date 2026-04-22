@@ -11,7 +11,7 @@
 3. [Architecture Overview](#3-architecture-overview)
 4. [Hardware Setup](#4-hardware-setup)
 5. [Software Setup](#5-software-setup)
-6. [Code Walkthrough](#6-code-walkthrough)
+6. [Code Walkthrough](#6-backend-code-walkthrough)
 7. [Dashboard & Demo](#7-dashboard--demo)
 8. [Troubleshooting](#8-troubleshooting)
 9. [References](#9-references)
