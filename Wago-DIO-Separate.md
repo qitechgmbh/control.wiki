@@ -6,15 +6,15 @@
 ## Table of Contents
 
 1. [Introduction](#1-introduction)
-
 2. [Requirements](#2-requirements)
 3. [Architecture Overview](#3-architecture-overview)
 4. [Hardware Setup](#4-hardware-setup)
 5. [Software Setup](#5-software-setup)
-6. [Code Walkthrough](#6-backend-code-walkthrough)
-7. [Dashboard & Demo](#7-dashboard--demo)
-8. [Troubleshooting](#8-troubleshooting)
-9. [References](#9-references)
+6. [Backend Code Walkthrough](#6-backend-code-walkthrough)
+7. [Frontend Code Walkthrough](#7-frontend-code-walkthrough)
+8. [Dashboard & Demo](#8-dashboard--demo)
+9. [Troubleshooting](#9-troubleshooting)
+10. [References](#10-references)
 
 ---
 
@@ -849,7 +849,86 @@ The frontend consists of four files organized under `wagodioseparate/`:
 ### 7.1 `wagoDioSeparateNamespace.ts`  Schema, Store & Event Handler
  
 This file is the bridge between the backend's Socket.IO events and the React UI. It has three responsibilities: validating incoming data, storing it, and dispatching it.
- 
+
+```typescript
+import { StoreApi } from "zustand";
+import { create } from "zustand";
+import { z } from "zod";
+import {
+    EventHandler,
+    eventSchema,
+    Event,
+    handleUnhandledEventError,
+    NamespaceId,
+    createNamespaceHookImplementation,
+    ThrottledStoreUpdater,
+} from "@/client/socketioStore";
+import { MachineIdentificationUnique } from "@/machines/types";
+
+// 1. Event Schema
+export const stateEventDataSchema = z.object({
+    inputs: z.array(z.boolean()).length(8),  // live readings from 750-430
+    led_on: z.array(z.boolean()).length(8),  // output state from 750-530
+});
+
+export const stateEventSchema = eventSchema(stateEventDataSchema);
+
+export type StateEvent = z.infer<typeof stateEventDataSchema>;
+
+// 2. Store
+export type WagoDioSeparateNamespaceStore = {
+    state: StateEvent | null;
+};
+
+export const createWagoDioSeparateNamespaceStore =
+    (): StoreApi<WagoDioSeparateNamespaceStore> =>
+        create<WagoDioSeparateNamespaceStore>(() => ({
+            state: null,
+        }));
+
+// 3. Message Handler
+export function wagoDioSeparateMessageHandler(
+    store: StoreApi<WagoDioSeparateNamespaceStore>,
+    throttledUpdater: ThrottledStoreUpdater<WagoDioSeparateNamespaceStore>,
+): EventHandler {
+    return (event: Event<any>) => {
+        const updateStore = (
+            updater: (state: WagoDioSeparateNamespaceStore) => WagoDioSeparateNamespaceStore,
+        ) => throttledUpdater.updateWith(updater);
+
+        try {
+            if (event.name === "StateEvent") {
+                const parsed = stateEventSchema.parse(event);
+                updateStore(() => ({ state: parsed.data }));
+            } else {
+                handleUnhandledEventError(event.name);
+            }
+        } catch (error) {
+            console.error(`Error processing ${event.name}:`, error);
+            throw error;
+        }
+    };
+}
+
+// 4. Namespace Hook
+const useWagoDioSeparateNamespaceImplementation =
+    createNamespaceHookImplementation<WagoDioSeparateNamespaceStore>({
+        createStore: createWagoDioSeparateNamespaceStore,
+        createEventHandler: wagoDioSeparateMessageHandler,
+    });
+
+export function useWagoDioSeparateNamespace(
+    machine_identification_unique: MachineIdentificationUnique,
+): WagoDioSeparateNamespaceStore {
+    const namespaceId: NamespaceId = {
+        type: "machine",
+        machine_identification_unique,
+    };
+
+    return useWagoDioSeparateNamespaceImplementation(namespaceId);
+}
+```
+
 #### Schema
  
 ```typescript
@@ -934,7 +1013,111 @@ export function useWagoDioSeparateNamespace(
 ### 7.2 `useWagoDioSeparate.ts` Hook
  
 This is the main data layer consumed by the control page. It handles four things: parsing the serial number from the URL, subscribing to the namespace, managing optimistic state, and dispatching mutations to the backend.
- 
+
+```typescript
+import { toastError } from "@/components/Toast";
+import { useStateOptimistic } from "@/lib/useStateOptimistic";
+import { wagoDioSeparateSerialRoute } from "@/routes/routes";
+import { MachineIdentificationUnique } from "@/machines/types";
+import {
+    useWagoDioSeparateNamespace,
+    StateEvent,
+} from "./wagoDioSeparateNamespace";
+import { useMachineMutate } from "@/client/useClient";
+import { produce } from "immer";
+import { useEffect, useMemo } from "react";
+import { wagoDioSeparate } from "@/machines/properties";
+import { z } from "zod";
+
+export function useWagoDioSeparate() {
+    // 1. Route params — serial comes from the URL (e.g. /machines/wagodioseparate/42)
+    const { serial: serialString } = wagoDioSeparateSerialRoute.useParams();
+
+    // 2. Build MachineIdentificationUnique
+    const machineIdentification: MachineIdentificationUnique = useMemo(() => {
+        const serial = parseInt(serialString);
+
+        if (isNaN(serial)) {
+            toastError(
+                "Invalid Serial Number",
+                `"${serialString}" is not a valid serial number.`,
+            );
+            return {
+                machine_identification: { vendor: 0, machine: 0 },
+                serial: 0,
+            };
+        }
+
+        return {
+            machine_identification: wagoDioSeparate.machine_identification,
+            serial,
+        };
+    }, [serialString]);
+
+    // 3. Subscribe to backend state via WebSocket namespace
+    const { state } = useWagoDioSeparateNamespace(machineIdentification);
+
+    // 4. Optimistic state — instant local updates, rolled back by next real event
+    const stateOptimistic = useStateOptimistic<StateEvent>();
+
+    useEffect(() => {
+        if (state) stateOptimistic.setReal(state);
+    }, [state, stateOptimistic]);
+
+    // 5. Mutation sender — sends JSON to the backend api_mutate handler
+    const { request: sendMutation } = useMachineMutate(
+        z.object({
+            action: z.string(),
+            value: z.any(),
+        }),
+    );
+
+    // Helper: apply an optimistic update locally and fire a server request
+    const updateStateOptimistically = (
+        producer: (current: StateEvent) => void,
+        serverRequest?: () => void,
+    ) => {
+        const currentState = stateOptimistic.value;
+        if (currentState)
+            stateOptimistic.setOptimistic(produce(currentState, producer));
+        serverRequest?.();
+    };
+
+    // 6. Mutation actions — one per Rust `Mutation` variant in api.rs
+    const setLed = (index: number, on: boolean) => {
+        updateStateOptimistically(
+            (current) => {
+                current.led_on[index] = on;
+            },
+            () =>
+                sendMutation({
+                    machine_identification_unique: machineIdentification,
+                    data: { action: "SetLed", value: { index, on } },
+                }),
+        );
+    };
+
+    const setAllLeds = (on: boolean) => {
+        updateStateOptimistically(
+            (current) => {
+                current.led_on = Array(8).fill(on);
+            },
+            () =>
+                sendMutation({
+                    machine_identification_unique: machineIdentification,
+                    data: { action: "SetAllLeds", value: { on } },
+                }),
+        );
+    };
+
+    return {
+        state: stateOptimistic.value,
+        setLed,
+        setAllLeds,
+    };
+}
+```
+
 #### Serial Parsing
  
 ```typescript
@@ -1039,7 +1222,69 @@ const { request: sendMutation } = useMachineMutate(
 ### 7.3 `WagoDioSeparateControlPage.tsx` UI
  
 The control page is a pure presentational component. It gets all its data and callbacks from `useWagoDioSeparate` and renders two cards.
- 
+
+```tsx
+import { Page } from "@/components/Page";
+import { ControlCard } from "@/control/ControlCard";
+import { ControlGrid } from "@/control/ControlGrid";
+import { Label } from "@/control/Label";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import React from "react";
+import { useWagoDioSeparate } from "./useWagoDioSeparate";
+
+export function WagoDioSeparateControlPage() {
+    const { state, setLed, setAllLeds } = useWagoDioSeparate();
+
+    // Safe default so the UI renders before the first server event arrives
+    const safeState = state ?? {
+        inputs: Array(8).fill(false),
+        led_on: Array(8).fill(false),
+    };
+
+    return (
+        <Page>
+            <ControlGrid columns={2}>
+                {/* Digital Inputs (read-only) */}
+                <ControlCard title="Digital Inputs (750-430)">
+                    <div className="grid grid-cols-2 gap-4">
+                        {safeState.inputs.map((input, index) => (
+                            <Label key={index} label={`Input ${index + 1}`}>
+                                <Badge variant={input ? "outline" : "destructive"}>
+                                    {input ? "ON" : "OFF"}
+                                </Badge>
+                            </Label>
+                        ))}
+                    </div>
+                </ControlCard>
+
+                {/* Digital Outputs (interactive) */}
+                <ControlCard title="Digital Outputs (750-530)">
+                    <div className="grid grid-cols-2 gap-4">
+                        {safeState.led_on.map((on, index) => (
+                            <Label key={index} label={`Output ${index + 1}`}>
+                                <Button
+                                    variant={on ? "default" : "outline"}
+                                    onClick={() => setLed(index, !on)}
+                                >
+                                    {on ? "ON" : "OFF"}
+                                </Button>
+                            </Label>
+                        ))}
+                    </div>
+                    <div className="flex gap-2 mt-4">
+                        <Button onClick={() => setAllLeds(true)}>All ON</Button>
+                        <Button variant="outline" onClick={() => setAllLeds(false)}>
+                            All OFF
+                        </Button>
+                    </div>
+                </ControlCard>
+            </ControlGrid>
+        </Page>
+    );
+}
+```
+
 #### Safe State Fallback
  
 ```typescript
@@ -1103,6 +1348,10 @@ The two bulk buttons at the bottom call `setAllLeds(true)` and `setAllLeds(false
 ### 7.4 `WagoDioSeparatePage.tsx` Page Shell
  
 ```tsx
+import { Topbar } from "@/components/Topbar";
+import { wagoDioSeparateSerialRoute } from "@/routes/routes";
+import React from "react";
+
 export function WagoDioSeparatePage() {
     const { serial } = wagoDioSeparateSerialRoute.useParams();
     return (
@@ -1123,7 +1372,116 @@ export function WagoDioSeparatePage() {
 This is the outermost page component. It does not render any machine UI itself it only renders the `Topbar`, which provides the navigation tab bar at the top of the page. The serial number is extracted from the URL and embedded into the `pathname` so the topbar knows which machine instance it belongs to.
  
 The `items` array defines the available tabs. Currently only `Control` is defined, which links to `WagoDioSeparateControlPage`. To add more tabs in the future (e.g. a diagnostics or settings tab), you would add more entries to this array and register the corresponding route and component.
- 
+
+---
+
+### 7.5 `properties.ts`  Machine Registration
+
+The four files under `wagodioseparate/` define the UI, but on their own the frontend has no idea the machine exists. `electron/src/machines/properties.ts` is the single source of truth that the dashboard uses to discover machines, render their assignment dialogs, and validate device-role matching against the devices reported by the backend. Add a new export for the DIO Separate machine:
+
+```typescript
+export const wagoDioSeparate: MachineProperties = {
+    name: "WAGO DIO Separate",
+    version: "V1",
+    slug: "wagodioseparate",
+    icon: "lu:ToggleRight",
+    machine_identification: {
+        vendor: VENDOR_QITECH,
+        machine: 0x0045, // must match MACHINE_WAGO_DIO_SEPARATE_V1 in lib.rs
+    },
+    device_roles: [
+        {
+            role: 0,
+            role_label: "WAGO 750-354 Bus Coupler",
+            allowed_devices: [
+                { vendor_id: 0x21, product_id: 0x07500354, revision: 0x2 },
+            ],
+        },
+        {
+            role: 1,
+            role_label: "WAGO 750-430 8CH Digital Input",
+            allowed_devices: [
+                { vendor_id: 0x21, product_id: 0x07504305, revision: 0x1 },
+            ],
+        },
+        {
+            role: 2,
+            role_label: "WAGO 750-530 8CH Digital Output",
+            allowed_devices: [
+                { vendor_id: 0x21, product_id: 0x07505305, revision: 0x1 },
+            ],
+        },
+    ],
+};
+```
+
+A few points worth calling out:
+
+- **`machine_identification.machine`** must be the *same* `u16` as the `MACHINE_WAGO_DIO_SEPARATE_V1` constant defined in the backend's `lib.rs` (section 6.5.1). If the two drift apart, the dashboard will not recognize the backend's machine and the assignment dialog will refuse the device group.
+- **`slug`** is the URL segment used by the router (section 7.6) and must match the `path` on the serial route.
+- **`device_roles`** mirrors the roles the backend expects in `new.rs` (section 6.1). Each `role` index here corresponds to the `role` field the backend reads when it validates the device group on the bus. `allowed_devices` is a whitelist of `(vendor_id, product_id, revision)` triples the dashboard uses to populate the dropdown in the assignment dialog  only matching devices will be selectable for that role.
+
+Finally, add `wagoDioSeparate` to the exported array at the bottom of the file so the dashboard actually picks it up:
+
+```typescript
+export const MACHINES: MachineProperties[] = [
+    // ... existing machines
+    wagoDioSeparate,
+];
+```
+
+---
+
+### 7.6 `routes.tsx`  Router Registration
+
+`electron/src/routes/routes.tsx` is where TanStack Router learns about each machine's page tree. Without an entry here, navigating to `/_sidebar/machines/wagodioseparate/$serial` would 404 even if `properties.ts` lists the machine. Four edits are needed, all following the pattern used by the other minimal machines.
+
+**a) Import the page components** (at the top of the file, alongside the other machine imports):
+
+```typescript
+import { WagoDioSeparatePage } from "@/machines/minimal_machines/wagodioseparate/WagoDioSeparatePage";
+import { WagoDioSeparateControlPage } from "@/machines/minimal_machines/wagodioseparate/WagoDioSeparateControlPage";
+```
+
+**b) Define the serial route**  the parent route that scopes everything by `$serial` so that multiple instances of the same machine can coexist at different URLs:
+
+```typescript
+export const wagoDioSeparateSerialRoute = createRoute({
+    getParentRoute: () => machinesRoute,
+    path: "wagodioseparate/$serial",
+    component: () => <WagoDioSeparatePage />,
+});
+```
+
+The `path` segment must be identical to the `slug` in `properties.ts` otherwise the link produced by the dashboard will not resolve. This export is also what `WagoDioSeparatePage.tsx` imports to call `useParams()` (section 7.4).
+
+**c) Define the control sub-route**  nested under the serial route, this is what actually renders when the user clicks the `Control` tab in the topbar:
+
+```typescript
+const wagoDioSeparateControlRoute = createRoute({
+    getParentRoute: () => wagoDioSeparateSerialRoute,
+    path: "control",
+    component: () => <WagoDioSeparateControlPage />,
+});
+```
+
+If you later add more tabs to `WagoDioSeparatePage.tsx`, each new tab needs a matching sub-route here.
+
+**d) Wire the sub-route into the route tree**  find the top-level `routeTree` definition (the big `.addChildren([...])` call on `rootRoute`/`machinesRoute`) and add the DIO Separate machine alongside the other minimal machines:
+
+```typescript
+wagoDioSeparateSerialRoute.addChildren([wagoDioSeparateControlRoute]),
+```
+
+**Verify the build** once all edits are in place:
+
+```
+npm run typecheck
+```
+
+A clean type-check is usually a good signal that the serial route export, the page components, and the `properties.ts` entry all line up.
+
+---
 
 ## 8. Dashboard & Demo
 
@@ -1174,7 +1532,7 @@ This lets you toggle an output in the dashboard and immediately see the correspo
 
 ---
 
-## 8. Troubleshooting
+## 9. Troubleshooting
 
 | Symptom | Likely Cause | Fix |
 |---------|-------------|-----|
@@ -1188,7 +1546,7 @@ This lets you toggle an output in the dashboard and immediately see the correspo
 
 ---
 
-## 9. References
+## 10. References
 
 | Resource | Link |
 |----------|------|
