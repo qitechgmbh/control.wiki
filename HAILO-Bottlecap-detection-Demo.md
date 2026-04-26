@@ -109,5 +109,6 @@ Alternatively if no firewall is in the way you can also use the Local ip address
 In the video feed you can see the confidence score assigned and its id, right now a bottlecap is counted if its confidence is above 85%.
 Due to all the training data happening on a white conveyer belt, backgrounds that are radically different may influence results.
 
-<img width="1165" height="891" alt="image" src="https://github.com/user-attachments/assets/f198020f-9261-4963-bc6b-888b95389873" />
+<img width="1375" height="895" alt="image" src="https://github.com/user-attachments/assets/fa02a569-a8eb-4779-8f21-80b07cf11789" />
+
 
