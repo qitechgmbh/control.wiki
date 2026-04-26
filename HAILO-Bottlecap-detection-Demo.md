@@ -119,7 +119,7 @@ hailortcli output when a model is running on it:
 To see the live video feed go to: http://127.0.0.1:5000/ in your browser, it will be slightly delayed though.
 
 Alternatively if no firewall is in the way you can also use the Local ip address of the PC with the Hailo chip like http://192.168.2.111:5000/ for example.
-<img width="1410" height="897" alt="image" src="https://github.com/user-attachments/assets/6d7d24a4-586e-4c25-bb14-bd3bf9ee9e23" />
+<img width="705" height="448" alt="image" src="https://github.com/user-attachments/assets/6d7d24a4-586e-4c25-bb14-bd3bf9ee9e23" />
 
 
 In the video feed you can see the confidence score assigned and its id, right now a bottlecap is counted if its confidence is above 85%.
