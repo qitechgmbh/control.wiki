@@ -99,8 +99,9 @@ Using a Video file:
 HAILO_MONITOR=1 python3 object_detection.py --hef /tmp/best.hef --labels /tmp/labels.txt -i /tmp/caps.mov --track
 ```
 
-To see the live video feed go to: http://127.0.0.1:5000/video_feed in your browser, it will be slightly delayed though
-Alternatively if no firewall is in the way you can also use
-the Local ip address of the PC with the Hailo chip like http://192.168.2.111:5000/video_feed for example
-In the video feed you can see the confidence score assigned and its id, right now a bottlecap is counted if its confidence is above 85%
-Due to all the training data happening on a white conveyer belt, backgrounds that are radically different may influence results
+To see the live video feed go to: http://127.0.0.1:5000/ in your browser, it will be slightly delayed though.
+
+Alternatively if no firewall is in the way you can also use the Local ip address of the PC with the Hailo chip like http://192.168.2.111:5000/ for example.
+
+In the video feed you can see the confidence score assigned and its id, right now a bottlecap is counted if its confidence is above 85%.
+Due to all the training data happening on a white conveyer belt, backgrounds that are radically different may influence results.
