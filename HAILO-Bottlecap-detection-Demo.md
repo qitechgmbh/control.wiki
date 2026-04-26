@@ -4,23 +4,24 @@ This page details the process for getting a .hef model to run on a HAILO8L TPU, 
 # Downloading Prerequisites
 
 You need a 3.10+ Version of Python installed on your system.
-For our Demo we used python3.13
-
 As well as git, git-lfs, python3-pip, python3-venv and virtualenv:
 ```
 sudo apt update
 sudo apt install git git-lfs python3-pip python3-venv virtualenv
 ```
+To get all dependencies from hailo we need to:
 
-1. Make an Account in the Hailo developer zone
-2. Go to Software Downloads and select sub package hailort, x86 (or arm), Hailo8/L, and Python3.13 for the filter
+1. Register an Account in the Hailo developer zone
+
+2. Go To https://hailo.ai/developer-zone/software-downloads/?product=ai_accelerators&device=hailo_8_8l and select sub package hailort, x86 (or arm), Hailo8/L, and Python3.13 for the filter
+<img width="1487" height="911" alt="image" src="https://github.com/user-attachments/assets/ddb65c5a-1ef8-46d6-8741-ea95a2009d07" />
+
 3. Then download:
 - HailoRT – PCIe driver Ubuntu package (deb),
 - HailoRT – Python package (whl) for Python 3.13, x86_64,
 - HailoRT – Ubuntu package (deb) for amd64
 
 Transfer these over to the device where the hailo chip is installed in.
-
 If you want to quantize	the existing model yourself, then you also need	to download the Hailo AI Software Suite and docker.
 The Process takes a long time and requires a powerful pc so be warned.
 
