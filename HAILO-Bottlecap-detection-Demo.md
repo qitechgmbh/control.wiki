@@ -14,7 +14,7 @@ To get all dependencies from hailo we need to:
 1. Register an Account in the Hailo developer zone
 
 2. Go To https://hailo.ai/developer-zone/software-downloads/?product=ai_accelerators&device=hailo_8_8l and select sub package hailort, x86 (or arm), Hailo8/L, and Python3.13 for the filter
-<img width="1487" height="911" alt="image" src="https://github.com/user-attachments/assets/ddb65c5a-1ef8-46d6-8741-ea95a2009d07" />
+<img width="700" height="456" alt="image" src="https://github.com/user-attachments/assets/ddb65c5a-1ef8-46d6-8741-ea95a2009d07" />
 
 3. Then download:
 - HailoRT – PCIe driver Ubuntu package (deb),
