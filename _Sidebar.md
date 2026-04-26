@@ -42,7 +42,7 @@
 
 ## Minimal Examples
 - [Basics](Device-Example-Basics)
-
+- [HAILO Bottle Cap Detection Demo](HAILO-Bottlecap-detection-Demo)
 **Beckhoff:**
 - [4 Digital Out (EL2004)](Minimal-Example-El2004)
 - [1 Analog In (EL3021)](Minimal-Example-El3021)
