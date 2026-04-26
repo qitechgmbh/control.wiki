@@ -88,7 +88,6 @@ cd hailo_apps/python/standalone_apps/object_detection
 pip install -r requirements.txt
 ```
 Now for our "bottlecap detection" we have multiple options, as the script accepts images,videos,camera feeds and more.
-HAILO_MONITOR=1 can be added to the environment to enable monitoring of the hailo chip usage for specific processes.
 Using a Camera:
 ```bash
 HAILO_MONITOR=1 python3 object_detection.py --hef /tmp/best.hef --labels /tmp/labels.txt -i /dev/video0 --track
@@ -98,6 +97,10 @@ Using a Video file:
 ```bash
 HAILO_MONITOR=1 python3 object_detection.py --hef /tmp/best.hef --labels /tmp/labels.txt -i /tmp/caps.mov --track
 ```
+
+HAILO_MONITOR=1 can be added to the environment to enable monitoring of the hailo chip usage for specific processes.
+<img width="982" height="472" alt="image_of_hailortcli_monitor_output" src="https://github.com/user-attachments/assets/a4d9b263-889d-48fb-ac8f-6f51d211dd01" />
+
 
 To see the live video feed go to: http://127.0.0.1:5000/ in your browser, it will be slightly delayed though.
 
