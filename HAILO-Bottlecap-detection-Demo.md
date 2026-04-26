@@ -87,6 +87,14 @@ cd hailo_apps/python/standalone_apps/object_detection
 pip install -r requirements.txt
 ```
 Now for our "bottlecap detection" we have multiple options, as the script accepts images,videos,camera feeds and more.
+here we pass: 
+- our model with the --hef option, 
+- the labels with --labels (which in our case is just bottlecaps)
+- the input datasource with -i
+
+Additionally adding --track ensures that each bottlecap is tracked with a unique ID
+
+
 Using a Camera:
 ```bash
 HAILO_MONITOR=1 python3 object_detection.py --hef /tmp/best.hef --labels /tmp/labels.txt -i /dev/video0 --track
