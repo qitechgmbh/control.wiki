@@ -66,7 +66,6 @@ cd ..
 
 # Verify the model is functional
 hailortcli benchmark /tmp/best.hef
-
 ```
 
 This snippet downloads a modified version of hailo-apps and sets up a virtual environment, in which we will install our dependencies.
@@ -99,6 +98,12 @@ HAILO_MONITOR=1 python3 object_detection.py --hef /tmp/best.hef --labels /tmp/la
 ```
 
 HAILO_MONITOR=1 can be added to the environment to enable monitoring of the hailo chip usage for specific processes.
+The hailo tpu can be monitored with: 
+```bash
+hailortcli monitor
+```
+
+hailortcli output when a model is running on it:
 <img width="982" height="472" alt="image_of_hailortcli_monitor_output" src="https://github.com/user-attachments/assets/a4d9b263-889d-48fb-ac8f-6f51d211dd01" />
 
 
@@ -108,7 +113,5 @@ Alternatively if no firewall is in the way you can also use the Local ip address
 
 In the video feed you can see the confidence score assigned and its id, right now a bottlecap is counted if its confidence is above 85%.
 Due to all the training data happening on a white conveyer belt, backgrounds that are radically different may influence results.
-
-<img width="1375" height="895" alt="image" src="https://github.com/user-attachments/assets/fa02a569-a8eb-4779-8f21-80b07cf11789" />
 
 
