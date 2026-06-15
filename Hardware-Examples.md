@@ -7,7 +7,7 @@ For complete tutorials including wiring diagrams and software configuration, see
 | Example            | Vendor   | Hardware      | Description                             | How-To Video | Documentation                                                          |
 | :----------------- | :------- | :------------ | :-------------------------------------- | :----------- | :--------------------------------------------------------------------- |
 | **Digital Input**  | WAGO     | 750-402       | 4-Channel Digital Input                 | [ ]          | [Minimal Example](Minimal-Example-Wago750-402) |
-| **Digital Output** | WAGO     | 750-753       | 8-Channel Digital Output                | [ ]          | Coming soon                                                            |
+| **Digital Output** | WAGO     | 750-530       | 8-Channel Digital Output                | [ ]          | Coming soon                                                            |
 | **Analog Input**   | WAGO     | 750-455       | 4-Channel Analog Input                  | [ ]          | [Minimal Example](Minimal-Example-Wago-750-455) |
 | **Analog Output**  | WAGO     | 750-553       | 4-Channel Analog Output                 | [ ]          | Coming soon                                                            |
 | **Serial Comms**   | WAGO     | 750-652       | RS-485 Modbus Module                    | [ ]          | Coming soon                                                            |

@@ -309,30 +309,54 @@ For each machine, link to:
 
 - **winder_v1**
 
-  - Mutations: <https://github.com/qitechgmbh/control/blob/1ec20074e9030a0ed1739ca9d9a77e298a2652a3/machines/src/winder2/api.rs#L87>
-  - State: <https://github.com/qitechgmbh/control/blob/1ec20074e9030a0ed1739ca9d9a77e298a2652a3/machines/src/winder2/api.rs#L163>
-  - Live Values: <https://github.com/qitechgmbh/control/blob/1ec20074e9030a0ed1739ca9d9a77e298a2652a3/machines/src/winder2/api.rs#L143>
+  - Mutations: <https://github.com/qitechgmbh/control/blob/master/machines/src/winder2/api.rs#L87>
+  - State: <https://github.com/qitechgmbh/control/blob/master/machines/src/winder2/api.rs#L163>
+  - Live Values: <https://github.com/qitechgmbh/control/blob/master/machines/src/winder2/api.rs#L143>
 
 - **extruder_v1**
 
-  - Mutations: <https://github.com/qitechgmbh/control/blob/1ec20074e9030a0ed1739ca9d9a77e298a2652a3/machines/src/extruder1/api.rs#L214>
-  - State: <https://github.com/qitechgmbh/control/blob/1ec20074e9030a0ed1739ca9d9a77e298a2652a3/machines/src/extruder1/api.rs#L89>
-  - Live Values: <https://github.com/qitechgmbh/control/blob/1ec20074e9030a0ed1739ca9d9a77e298a2652a3/machines/src/extruder1/api.rs#L55>
+  - Mutations: <https://github.com/qitechgmbh/control/blob/master/machines/src/extruder1/api.rs#L214>
+  - State: <https://github.com/qitechgmbh/control/blob/master/machines/src/extruder1/api.rs#L89>
+  - Live Values: <https://github.com/qitechgmbh/control/blob/master/machines/src/extruder1/api.rs#L55>
 
 - **laser_v1**
 
-  - Mutations: <https://github.com/qitechgmbh/control/blob/1ec20074e9030a0ed1739ca9d9a77e298a2652a3/machines/src/laser/api.rs#L88>
-  - State: <https://github.com/qitechgmbh/control/blob/1ec20074e9030a0ed1739ca9d9a77e298a2652a3/machines/src/laser/api.rs#L32>
-  - Live Values: <https://github.com/qitechgmbh/control/blob/1ec20074e9030a0ed1739ca9d9a77e298a2652a3/machines/src/laser/api.rs#L17>
+  - Mutations: <https://github.com/qitechgmbh/control/blob/master/machines/src/laser/api.rs#L88>
+  - State: <https://github.com/qitechgmbh/control/blob/master/machines/src/laser/api.rs#L32>
+  - Live Values: <https://github.com/qitechgmbh/control/blob/master/machines/src/laser/api.rs#L17>
 
 - **mock**
 
-  - Mutations: <https://github.com/qitechgmbh/control/blob/1ec20074e9030a0ed1739ca9d9a77e298a2652a3/machines/src/mock/api.rs#L84>
-  - State: <https://github.com/qitechgmbh/control/blob/1ec20074e9030a0ed1739ca9d9a77e298a2652a3/machines/src/mock/api.rs#L38>
-  - Live Values: <https://github.com/qitechgmbh/control/blob/1ec20074e9030a0ed1739ca9d9a77e298a2652a3/machines/src/mock/api.rs#L24>
+  - Mutations: <https://github.com/qitechgmbh/control/blob/master/machines/src/minimal_machines/mock/api.rs#L84>
+  - State: <https://github.com/qitechgmbh/control/blob/master/machines/src/minimal_machines/mock/api.rs#L38>
+  - Live Values: <https://github.com/qitechgmbh/control/blob/master/machines/src/minimal_machines/mock/api.rs#L24>
 
-- **extruder_v2**
+- **aquapath_v1**
 
-  - Mutations: <https://github.com/qitechgmbh/control/blob/1ec20074e9030a0ed1739ca9d9a77e298a2652a3/machines/src/extruder2/api.rs#L126>
-  - State: <https://github.com/qitechgmbh/control/blob/1ec20074e9030a0ed1739ca9d9a77e298a2652a3/machines/src/extruder2/api.rs#L93>
-  - Live Values: <https://github.com/qitechgmbh/control/blob/1ec20074e9030a0ed1739ca9d9a77e298a2652a3/machines/src/extruder2/api.rs#L59>
+  - Mutations: <https://github.com/qitechgmbh/control/blob/master/machines/src/aquapath1/api.rs>
+  - State: <https://github.com/qitechgmbh/control/blob/master/machines/src/aquapath1/api.rs>
+  - Live Values: <https://github.com/qitechgmbh/control/blob/master/machines/src/aquapath1/api.rs>
+
+- **wago_power_v1**
+
+  - Mutations: <https://github.com/qitechgmbh/control/blob/master/machines/src/wago_power/mod.rs>
+  - State: <https://github.com/qitechgmbh/control/blob/master/machines/src/wago_power/mod.rs>
+  - Live Values: <https://github.com/qitechgmbh/control/blob/master/machines/src/wago_power/mod.rs>
+
+- **test_machine**
+
+  - Mutations: <https://github.com/qitechgmbh/control/blob/master/machines/src/minimal_machines/test_machine/api.rs>
+  - State: <https://github.com/qitechgmbh/control/blob/master/machines/src/minimal_machines/test_machine/api.rs>
+  - Live Values: <https://github.com/qitechgmbh/control/blob/master/machines/src/minimal_machines/test_machine/api.rs>
+
+- **ip20_test_machine**
+
+  - Mutations: <https://github.com/qitechgmbh/control/blob/master/machines/src/minimal_machines/ip20_test_machine/api.rs>
+  - State: <https://github.com/qitechgmbh/control/blob/master/machines/src/minimal_machines/ip20_test_machine/api.rs>
+  - Live Values: <https://github.com/qitechgmbh/control/blob/master/machines/src/minimal_machines/ip20_test_machine/api.rs>
+
+- **analog_input_test_machine**
+
+  - Mutations: <https://github.com/qitechgmbh/control/blob/master/machines/src/minimal_machines/analog_input_test_machine/api.rs>
+  - State: <https://github.com/qitechgmbh/control/blob/master/machines/src/minimal_machines/analog_input_test_machine/api.rs>
+  - Live Values: <https://github.com/qitechgmbh/control/blob/master/machines/src/minimal_machines/analog_input_test_machine/api.rs>

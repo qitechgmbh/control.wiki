@@ -34,8 +34,6 @@
     - Coding/Decoding Device Process Data (PDO)
     - Configuring Ethercat Devices via CoE
     - Defining Device Ports and IO
-    - Basic Structs for Control Loop
-      - `MachineAct` trait for machine control logic
     - IO Device Traits
       - `DigitalOutputDevice`
       - `DigitalInputDevice`

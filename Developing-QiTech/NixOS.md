@@ -80,7 +80,7 @@ cargo run
 Run the electron front end in dev mode with
 ```bash
 cd electron
-npm run dev
+npm start
 ```
 
 #### Building Packages
