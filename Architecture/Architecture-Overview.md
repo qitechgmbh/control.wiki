@@ -35,13 +35,14 @@
     - Configuring Ethercat Devices via CoE
     - Defining Device Ports and IO
     - Basic Structs for Control Loop
-      - `Actor`
-      - Basic Actors like `DigitalOutputSetter`, `AnalogInputGetter`, `StepperDriverPulseTrain`.
-    - IO Primitives
-      - `DigitalInput`
-      - `DigitalOutput`
-      - `AnalogInput`
-      - `AnalogOutput`
+      - `MachineAct` trait for machine control logic
+    - IO Device Traits
+      - `DigitalOutputDevice`
+      - `DigitalInputDevice`
+      - `AnalogOutputDevice`
+      - `AnalogInputDevice`
+      - `PulseTrainOutputDevice`
+      - `EncoderInputDevice`
 
 ## Electron
 The electron app contains the UI pages for all machines. They all use simple UI components like `<EditValue>` to interface with the backend in a very standardized way.
@@ -59,6 +60,6 @@ Ethercat HAL implements a couple of abstraction layers for minimal code duplicat
 
 The devices store the timestamps and the most recent data. They implement different IO types. Every device can also be configured with CoE (CAN over Ethercat) to set the device parameters.
 
-The IO layer makes it simple to build generic functionality on top. It's not important for the logic of a machine if it has 1x 8-channel digital output or 4x 2-channel digital outputs. It's all `DigitalOutput`.
+The IO layer makes it simple to build generic functionality on top. It's not important for the logic of a machine if it has 1x 8-channel digital output or 4x 2-channel digital outputs. It's all a `DigitalOutputDevice`.
 
-Actors are the next layer. They have two main functions: Add more semantic value for the raw data of the IO layer and implement the actor trait. The `ethercat-hal` contains basic actors but they could also be defined in the server or anywhere else. The `Actor` trait exposes the function `act` which is executed once a cycle. In contrast the IO layer is just a stateless getter/setter.
+The `MachineAct` trait in `machines` is the next layer. It exposes the function `act` which is executed once per cycle, and `act_machine_message` for handling API messages. In contrast the IO layer is just a stateless getter/setter.

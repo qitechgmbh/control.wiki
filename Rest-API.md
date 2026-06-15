@@ -256,7 +256,7 @@ curl -X GET "https://IP_ADDRESS/api/v2/machine/mock/57922" -u machine:YOUR_PASSW
 
 ---
 
-## Change machine state `POST /api/v1/machine/<slug>/<serial>`
+## Change machine state `POST /api/v2/machine/<slug>/<serial>`
 
 State changes are submitted as **mutations**. The mutation payload is defined per machine type in Rust. Conceptually, each item in the mutation list represents a setter-style operation that is applied by the real-time control loop.
 
@@ -269,9 +269,9 @@ The API does **not** return the newly-applied state in the POST response. The pa
 
 ```bash
 curl -X POST \
-  -d  \
+  -d '[{"SetNumberOfActuators": {"num_actuators": 42}}]' \
   -H "Content-Type: application/json" \
-  "https://IP_ADDRESS/api/v1/machine/mock/57922" -u machine:YOUR_PASSWORD
+  "https://IP_ADDRESS/api/v2/machine/mock/57922" -u machine:YOUR_PASSWORD
 ```
 
 ### Example response
@@ -302,7 +302,7 @@ Both event payloads use the same machine-specific schema as the `/api/v2` REST r
 Below is a template you can fill with links to the relevant Rust types (mutations + state/live structs).
 For each machine, link to:
 
-- **Mutations:** the request payload type used by `POST /api/v1/machine/<slug>/<serial>`
+- **Mutations:** the request payload type used by `POST /api/v2/machine/<slug>/<serial>`
 - **State / Live Values:** the response payload types returned by `GET /api/v2/machine/<slug>/<serial>`
 
 ### Machines

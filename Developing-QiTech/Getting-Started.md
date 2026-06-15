@@ -17,9 +17,9 @@ cd control/electron
 npm start
 ```
 
-4) Connect hardware
+3) Connect hardware
 
-3) Run Back-end
+4) Run Back-end
 ```bash
 cd control
 # Grants permission for hardware (e.g. to use EtherCAT)

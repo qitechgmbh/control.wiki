@@ -228,7 +228,6 @@ The following provides an overview of the Nix-specific files contained in this r
 - `./nixos/os/configuration.nix`- This is the main configuration file. Here we specify what QiTech Control actually looks like as an operating system.
 - `./nixos/os/home.nix`- In addition to the previous file, this file contains user specific configuration. It mainly configures the desktop environment and how our front-end is integrated into it.
 - `./nixos/modules/qitech.nix`- This file defined additional options, that can be set to adjust QiTech Control during installation.
-- `./nixos/default.nix`- In this file, we list the defaults that should be used when developing QiTech Control on NixOS. It lists the packages described above and standard [development shell](https://nixos.wiki/wiki/Development_environment_with_nix-shell).
 
 <details>
 
@@ -342,20 +341,5 @@ NixOS module for system-wide integration:
 - Sets up real-time privileges for low-latency operation
 - Provides firewall configuration options
 - Installs desktop integration for the Electron app
-
-### `./nixos/default.nix`
-
-This file provides a non-flake way to use the packages and defines a development shell:
-
-```bash
-## Start development shell without using flakes
-nix-shell ./nixos
-
-## Build server without flakes
-nix-build ./nixos -A server
-
-## Build electron without flakes
-nix-build ./nixos -A electron
-```
 
 </details>
