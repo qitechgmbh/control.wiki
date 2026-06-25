@@ -45,7 +45,6 @@ Run cyclictest on isolated core 3 with maximum priority to verify system determi
 sudo cyclictest --priority=99 --interval=1000 --threads=1 -a 3 --loops=100000
 ```
 
-We are running cyclic test with the highest priority with one thread on core 3 with 100000 iterations.
 The output will show timings in microseconds where max is the maximum deviation from the expected interval.
 Expected Result:
 ```
