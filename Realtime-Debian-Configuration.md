@@ -3,6 +3,9 @@
 Tested on a fresh installation of **Debian 13.5.0** (Kernel `6.12.94`).
 With an intel i210 Ethernet card and an intel processor.
 
+For Ethercat we used these terminals:
+EK1100, EL1002,EL3204,EL1008,EL4008,EL2004
+
 ## Setup
 
 Install the PREEMPT_RT kernel patches, development tools, and Rust:
