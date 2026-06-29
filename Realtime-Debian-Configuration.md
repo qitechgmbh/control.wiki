@@ -106,6 +106,7 @@ chmod +x optimizations.sh
 ```
 
 Hardware Note: The ethtool configurations above are optimized for Intel i210 PCI cards utilizing the standard igb driver. Mileage may vary on other hardware architectures.
+Important: keep in mind to provide adequate cooling, as the optimizations.sh script sets the maximum possible frequency for the given CPU cores.
 
 You can execute it like this:
 ```bash
