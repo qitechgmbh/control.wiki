@@ -1,15 +1,17 @@
 ## [Home](Home)
 
-## Architecture
-- [Overview](Architecture-Overview)
-- [Control Loop](Control-Loop)
-- [Threading](Threading)
-- [Actors](Actors)
+**Basics**
+- [Communication&API](Communication and APIs)
+- [Extending](Extending)
+- [Frontend](Frontend)
+- [Getting_Started](Getting Started)
+- [Hardware&EtherCAT](Hardware and EtherCAT)
+- [Other_transports](Other Transports)
+- [Architecture](Architecture)
 
-## Hardware Protocols
+
 
 ### EtherCAT
-
 - [Basics](Ethercat-Basics)
 - [Devices](Devices)
 - [PDO](Pdo)
