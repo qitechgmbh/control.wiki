@@ -1,12 +1,12 @@
 ## [Home](Home)
 
 **Basics**
-- [Communication&API](Communication and APIs)
+- [Communication&API](Communication&API)
 - [Extending](Extending)
 - [Frontend](Frontend)
-- [Getting_Started](Getting Started)
-- [Hardware&EtherCAT](Hardware and EtherCAT)
-- [Other_transports](Other Transports)
+- [Getting_Started](Getting_Started)
+- [Hardware&EtherCAT](Hardware&EtherCAT)
+- [Other_transports](Other_transports)
 - [Architecture](Architecture)
 
 
