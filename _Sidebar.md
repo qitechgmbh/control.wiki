@@ -1,6 +1,6 @@
 ## [Home](Home)
 
-**Basics**
+### Basics
 - [Communication and API](Communication&API)
 - [Extending](Extending)
 - [Frontend](Frontend)
