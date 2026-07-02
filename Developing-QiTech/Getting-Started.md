@@ -1,117 +1,52 @@
-TL;DR (Debian based)
+# Getting Started
 
-1) Install
+This guide sets up a development environment, runs QiTech Control with and without hardware, and outlines deploying it to a device.
 
-```bash
-# Just press enter when prompted
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-apt install npm nodejs git
-git clone https://github.com/qitechgmbh/control.git
-cd control/electron
-npm install
-```
+## Prerequisites
 
-2) Run Front-end
-```bash
-cd control/electron
-npm start
-```
+The only prerequisite is [Nix](https://nixos.org/) with flakes enabled. Everything else — the right Rust and Node versions, Electron, and the required system libraries — is provided by the project's development shell, so you do not install them yourself.
 
-3) Connect hardware
+## Get the code
 
-4) Run Back-end
-```bash
-cd control
-# Grants permission for hardware (e.g. to use EtherCAT)
-./cargo_run_linux.sh
-```
-
-# Development Setup
-
-QiTech control requires both the Rust toolchain as well as a working Node.js installation.
-Due to their low-levelness in nature and strict timing requirements of protocols like EtherCAT,
-only Linux based operating systems are currently supported.
-
-## Dependencies
-
-### Rust Toolchain
-Either install `cargo` and `rustc` with your package manager,
-or to use rustup run
-```bash
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-```
-See the [rust installation guide](https://rust-lang.org/tools/install/) for details.
-
-### Node.js
-Either install `npm` and `node` with your package manager,
-or to use the Node Version Manager run
-```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
-export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
-```
-See [NVM's installation](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating) guide for details.
-See also <https://docs.npmjs.com/downloading-and-installing-node-js-and-npm>.
-
-### QiTech Control
-
-Either clone the QiTech Control with
 ```bash
 git clone https://github.com/qitechgmbh/control.git
 cd control
+nix develop
 ```
-or download the [latest release](https://github.com/qitechgmbh/control/releases/latest) source tree.
 
-Install NPM dependencies with
+`nix develop` drops you into a shell with the full toolchain (Rust, Node 22, Electron, and the system libraries the build needs). Run it once in each terminal you work in.
+
+## Run it
+
+The backend and the frontend are two separate processes, so start them in **two separate terminals** — each inside `nix develop`.
+
+**Backend — mock mode (no hardware).** The `mock` feature runs the backend with no machine connected, which is all you need to develop the interface and the machine logic:
+
+```bash
+cargo run -p qitech_control --features mock
+```
+
+**Frontend.** In the `electron/` directory:
+
 ```bash
 cd electron
 npm install
-```
-
-## Running the Control Server
-
-Make sure all hardware you wish to interface with is connected, then run
-```bash
-./cargo_run_linux.sh
-```
-This helper script sets up capabilities (e.g. for use of raw sockets) and runs the control server in development mode.
-The most minimal working hardware setup is to connect
-[Beckhoff's ek1100](https://www.beckhoff.com/en-en/products/i-o/ethercat-terminals/ek-ec1xxx-bk1xx0-ethercat-coupler/ek1100.html)
-terminal via Ethernet.
-
-### Mocking Hardware
-
-If you don't have any supported hardware at hand,
-or simply wish to work on the front-end without hardware,
-you can also let the control server run with mocked machines instead.
-```bash
-./cargo_run_linux.sh mock-machine
-```
-Machines will appear in the front-end, but requests won't interface with hardware.
-
-### Release Mode
-
-Run the control server without development mode with
-```bash
-./cargo_run_linux.sh release
-```
-
-**WARNING**: Release mode expects you to have configured your kernel accordingly. See details below.
-
-## Running the Front-end
-
-You can run the front-end without the control server running, however,
-you will not see any machines.
-The following command opens the front-end in electron.
-```bash
-cd electron
 npm start
 ```
-Changes to the frond-end applied via Vite.
 
-# Recommended Editor Setup
+`npm start` builds and launches the Electron application, which connects to the running backend.
 
-We recommend you to use an Editor with rust-analyzer support like VSCode to speed up development and detect errors before compiling.
+## Running against real hardware
+
+Talking to EtherCAT hardware requires elevated network capabilities on the host. On a deployed device these are granted automatically by the QiTech NixOS module (see below), so the system runs against real terminals out of the box.
+
+## Install on a device
+
+In production, QiTech Control runs as a NixOS system defined under `nixos/`. The QiTech NixOS module configures the real-time kernel, the runtime, and the network capabilities the EtherCAT stack needs. An installer image is built with `nixos-build-iso.sh`, and a device is provisioned with `nixos-install.sh` and `nixos-setup.sh`.
+
+For a step-by-step walkthrough of installing on a device, watch the video guide:
+
+[![Install walkthrough](https://img.youtube.com/vi/7b6CcfBpeEk/maxresdefault.jpg)](https://www.youtube.com/watch?v=7b6CcfBpeEk&t=644s)
 
 # Configure the Kernel (e.g. for Release Mode)
 
