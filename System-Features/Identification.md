@@ -1,49 +1,28 @@
-As explained in the [EtherCAT Basics](Ethercat-Basics), there are different ways to address and identify devices in EtherCAT.
-However, those are not suitable for use because we build the one software to rule them all.
+# Identification
 
-## Identification Values
+Every machine the backend controls is identified by three numbers: a **vendor**, a **machine** type, and a **serial**. Together they tell the backend *what* a piece of hardware is and *which* individual unit it is.
 
-Requirements:
-- Order Agnostic (We should be able to plug into the network at any point, or machines are in different order, devices are plugged in in different order)
-- Multiple same devices in one machine (like 2x EL2002)
-- Multiple machines (Like Winder + Extruder)
-- Multiple same machines (Like 2x Winder)
+## Type and instance
 
-We need a method of recognizing what device belongs to what machine:
-- Each device needs a **Machine ID**
+Identification is split into two parts:
 
-To avoid machine ID collisions:
-- Each machine needs a **Vendor ID**
+- **`MachineIdentification { vendor, machine }`** — the machine *type*: which vendor built it and which kind of machine it is. The QiTech vendor id is `0x0001`.
+- **Serial** — added on top of the type, it pins down one specific unit.
 
-We need to be able to tell multiple machines of the same type apart:
-- Each machine needs a **Serial Number**
+The full, unique identity is written as `vendor/machine/serial`. An identity counts as valid only when all three values are non-zero.
 
-We need to know what the purpose of each device in a machine is:
-- Each device needs a **Device Role**
+## The identity lives on the hardware
 
-## Persistence
+An identity is not assigned in software — it is read from the device itself. When devices are detected on the EtherCAT bus, the backend reads each device's stored identification (vendor, machine, serial) and a **role**.
 
-How and where do we save the identification values? A machine does not have a central storage medium. Saving the network configuration in the application is bad when changing the EtherCAT master device. Additionally, the serial number in the EEPROM is always `0`. Not all devices have the CoE key value store.
+The role is what lets several devices form a single machine: a machine's inputs and outputs can be spread across multiple terminals, and each terminal carries the same `vendor/machine/serial` but a different role, so the backend knows how they fit together.
 
-The solution: Persisting the values in empty spaces inside each device's EEPROM. As seen in the [ESC Access](https://infosys.beckhoff.com/english.php?content=../content/1033/tc3_io_intro/1358008331.html&id=) documentation, there are reserved spaces. With a hex dump of the EEPROM, we can confirm that these spaces are likely not used. The EEPROM is very small, so we can fit the values as four `u16` (Big Endian) values. In case we need to customize the position of the values, we customize the addresses for each device.
+## From an identity to a running machine
 
-The default word (not byte) addresses are:
-- Vendor: `0x0028`
-- Machine: `0x0029`
-- Serial: `0x002A`
-- Role: `0x002B`
+Machine types are collected in a **registry**. Each type registers itself against one or more identifications it is able to drive. When hardware is discovered, its identity is looked up in the registry, and the matching machine type is instantiated with that hardware.
 
-## Writing values
-1. For each new device, we need to identify free space in the EEPROM and add them to `get_identification_addresses` in `control-core/src/identification/mod.rs`.
-2. We can configure the values for connected devices in the frontend or the REST endpoint `/api/v1/write_machine_device_identification`.
-3. Then we need to power restart the network.
+If an identity is not registered — or is not valid — no machine is built for it.
 
-In the frontend, we have `machinePreset` which stores what EtherCAT devices can have what roles in what machines, simplifying the UI.
+## Slugs and the API
 
-## Identifying machines
-When setting up the network, we read the identification values for all devices. We then merge them into groups by the vendor ID, machine ID, and serial number. Devices without these values are *unidentified* devices and can't yet be included in a machine.
-
-We then give the identified device groups to the respective machine constructor. It parses the EtherCAT identity (vendor, product ID, revision) again and ensures all correct devices are present. It rejects duplicate roles and fails when a mandatory device is missing. If the machine validation process fails, it marks the machine with a readable error which can be seen in the frontend. If the machine is valid, it is included as an actor in the control loop.
-
-## Referencing devices internally
-The device identification we proposed is of a semantic nature. While identifying machines, we still need to refer to devices in the network. We simply use the `subdevice_index`, which is the index/order the device was initialized by the EtherCAT master. This is likely the same as the physical order.
+Each identity also maps to a short **slug**. The slug together with the serial is how a specific machine is addressed over the REST and Socket.IO APIs — see [Communication & API](Communication-API).
