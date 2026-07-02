@@ -3,7 +3,6 @@
 ### Basics
 - [Extending](Extending)
 - [Frontend](Frontend)
-- [Getting Started](Getting_Started)
 - [Hardware and EtherCAT](Hardware&EtherCAT)
 - [Other Transports](Other_transports)
 - [Architecture](Architecture)
