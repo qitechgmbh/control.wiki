@@ -26,8 +26,6 @@
 - [REST API](Rest-Api)
 - [Logging](Logging)
 - [Identification](Identification)
-- [Troubleshooting](Troubleshooting)
-- [HMI WiFi Login](HMI-Wifi)
 
 ## Developing QiTech
 - [Getting Started](Getting-Started)
