@@ -1,7 +1,6 @@
 ## [Home](Home)
 
 ### Basics
-- [Communication and API](Communication&API)
 - [Extending](Extending)
 - [Frontend](Frontend)
 - [Getting Started](Getting_Started)
@@ -23,7 +22,7 @@
 ### [Xtrem Protocol](Xtrem-Protocol)
 
 ## System Features
-- [REST API](Rest-Api)
+- [Communication and API](Communication&API)
 - [Logging](Logging)
 - [Identification](Identification)
 
