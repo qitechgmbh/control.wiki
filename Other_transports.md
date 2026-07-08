@@ -1,4 +1,4 @@
-# Other transports
+# Modbus/Serial Support
 
 EtherCAT is the system's real-time backbone and carries the cyclic process data see **Hardware & EtherCAT**. Additionally  QiTech Control supports both Modbus RTU & TCP via QiTech Lib.
 
