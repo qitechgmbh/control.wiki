@@ -18,7 +18,7 @@
 - [Mitsubishi Inverter](Mitsubishi-Inverter)
 - [Wiring Mitsubishi](Wiring-Mitsubishi)
 
-### Xtrem Protocl
+### Xtrem Protocol
 - [Xtrem Protocol](Xtrem-Protocol)
 
 ## System Features
