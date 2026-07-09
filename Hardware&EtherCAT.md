@@ -1,6 +1,6 @@
 # Hardware & EtherCAT
 
-EtherCAT is the real-time fieldbus that connects the controller to the IO terminals. This page covers how the `control` repository uses EtherCAT. The device drivers themselves — the typed IO layer and the per-device PDO/CoE handling — live in `qitech_lib` and are out of scope for this wiki.
+EtherCAT is the real-time fieldbus that connects the controller to the IO terminals. This page covers how the `control` repository uses EtherCAT. The device drivers themselves, the typed IO layer and the per-device PDO/CoE handling, live in `qitech_lib` and are out of scope for this wiki.
 
 ## The EtherCAT master
 
@@ -16,4 +16,14 @@ The controller selects the EtherCAT network interface automatically: it lists th
 
 ## The device layer
 
-The actual device support — the hardware-abstraction layer, the typed IO mapping for each terminal, and the PDO/CoE handling — lives in the separate `qitech_lib` library that this repository depends on. `control` orchestrates those devices every cycle (reading their inputs, driving their outputs) but does not define them. For the device drivers themselves, refer to `qitech_lib`.
+The actual device support, the hardware-abstraction layer, the typed IO mapping for each terminal, and the PDO/CoE handling, lives in the separate `qitech_lib` library that this repository depends on. `control` orchestrates those devices every cycle (reading their inputs, driving their outputs) but does not define them. For the device drivers themselves, refer to `qitech_lib`.
+
+## A real setup
+
+A typical setup pairs a mini PC running the controller and operator interface with the machine's EtherCAT terminals.
+
+<img width="859" height="1280" alt="WhatsApp Image 2026-07-09 at 17 23 10" src="https://github.com/user-attachments/assets/c10067cc-df93-4d2b-ae87-daacd78a8380" />
+
+*A mini PC runs the controller and HMI, wired to the machine's EtherCAT terminals.*
+
+
