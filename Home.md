@@ -7,7 +7,7 @@ QiTech Control is a real-time control system for industrial machines. A Rust bac
 
 The backend is split into two sides that never block each other. A real-time side steps every machine once per cycle and exchanges process data with the hardware. A non-real-time side serves the operator interface, the live-data feed, and device discovery. The two are connected only by message-passing channels, so the real-time cycle is never stalled by the interface or the network.
 
-The real-time work runs on two isolated CPU cores at real-time priority, one core runs the control loop and the machines, the other handles EtherCAT IO - which keeps the 1 ms cycle stable.
+The real-time work runs on two isolated CPU cores at real-time priority, one core runs the control loop and the machines, the other handles EtherCAT IO, which keeps the cycle stable.
 
 The hardware-abstraction layer (the EtherCAT device drivers and the typed IO layer) and the core machine traits are provided by a separate library, `qitech_lib`, which this repository depends on. This wiki documents the `control` repository.
 
