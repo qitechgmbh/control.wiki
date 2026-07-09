@@ -1,6 +1,6 @@
 # QiTech Control
 
-QiTech Control is a real-time control system for industrial machines. A Rust backend drives the hardware directly over EtherCAT on a fixed 1 ms cycle, while an Electron + React interface lets the operator run the machine. One codebase runs a range of machines, each built to a common pattern, so new machine types can be added without changing the core. 
+QiTech Control is a real-time control system for industrial machines. A Rust backend drives the hardware directly over EtherCAT, while an Electron + React interface lets the operator run the machine. One codebase runs a range of machines, each built to a common pattern, so new machine types can be added without changing the core.
 [![Video ansehen](https://img.youtube.com/vi/KwC9g2Vn_Lc/maxresdefault.jpg)](https://www.youtube.com/watch?v=KwC9g2Vn_Lc)
 
 ## Overview
