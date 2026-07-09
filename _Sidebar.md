@@ -4,7 +4,7 @@
 - [Extending](Extending)
 - [Frontend](Frontend)
 - [Hardware and EtherCAT](Hardware&EtherCAT)
-- [Other Transports](Other_transports)
+- [Modbus / Serial Support](Modbus / Serial Support)
 - [Architecture](Architecture)
 
 
