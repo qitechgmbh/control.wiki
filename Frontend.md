@@ -2,6 +2,8 @@
 
 The frontend is a desktop application, an Electron shell around a React UI (`electron/`). Operators use it to run machines: every connected machine gets its own screen with live values and controls. It is built with React, [Vite](https://vite.dev/), [Tailwind](https://tailwindcss.com/), and [Radix](https://www.radix-ui.com/), with routing handled by [TanStack Router](https://tanstack.com/router).
 
+<img width="500" alt="Bild Tablet mit Software" src="https://github.com/user-attachments/assets/77877d2b-6107-40df-871a-b27f69cd150a" />
+
 ## The client layer
 
 `src/client/` owns the connection to the backend. `socketioStore.ts` is a [Zustand](https://zustand-demo.pmnd.rs/) store built on a Socket.IO client (`socket.io-client`) that uses a MessagePack parser for compact live data. Incoming events are validated with [Zod](https://zod.dev/) before they reach the UI, and store updates are throttled to about 30&nbsp;FPS, a buffer collects events and flushes roughly every 33&nbsp;ms, so high-rate live data never floods React with re-renders.
