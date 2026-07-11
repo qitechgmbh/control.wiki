@@ -33,4 +33,4 @@ Through the REST API for commands and the Socket.IO interface for live data. See
 Start from the boilerplate template in `machine_implementations` and fill in the marked steps. See [**Extending**](Extending).
 
 **Where does the hardware layer live?**
-The EtherCAT device drivers, the typed IO layer, and the core machine traits are in `qitech_lib` — a separate library this repository depends on, not in `control`.
+The EtherCAT device drivers, the typed IO layer, and the core machine traits are in `qitech_lib` a separate library this repository depends on, not in `control`.
