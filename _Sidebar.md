@@ -45,6 +45,7 @@
 ## Supported Terminals 
 - [Supported Terminals](Supported-Terminals)
 
+<!--
 **Beckhoff:**
 - [4 Digital Out (EL2004)](Minimal-Example-El2004)
 - [1 Analog In (EL3021)](Minimal-Example-El3021)
@@ -65,6 +66,8 @@
 
 **Elrest:**
 - [8 Digital In + 8 Digital Out (IP20-EC-DI8-DO8)](Minimal-Example-IP20-EC-DI8-DO8)
+
+-->
 
 ## Terminal Drivers
 **WAGO:**
