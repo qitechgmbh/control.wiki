@@ -34,7 +34,7 @@
 - [Performance](Performance-Stability)
 - [Adding Presets to Machines](Presets)
 - [NixOS](NixOS)
-- [Realtime] https://github.com/qitechgmbh/control/wiki/Realtime-Debian-Configuration
+- [Realtime](https://github.com/qitechgmbh/control/wiki/Realtime-Debian-Configuration)
 
 ## Video Tutorial Examples
 - [EP0 - Pilote Episode](https://github.com/qitechgmbh/control/discussions/categories/pilot-episode)
