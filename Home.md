@@ -21,7 +21,7 @@ The hardware-abstraction layer (the EtherCAT device drivers and the typed IO lay
 A Linux system with a real-time kernel. It is deployed as a NixOS system that ships the kernel and the device setup. See [**Getting Started**](Getting-Started).
 
 **What hardware does it support?**
-Standard EtherCAT terminals (for example from Beckhoff and WAGO), reached over the EtherCAT bus. Serial and Modbus transports are also available, see [**Other transports**](Other-transports).
+Standard EtherCAT terminals (for example from Beckhoff and WAGO), reached over the EtherCAT bus. Serial and Modbus transports are also available.
 
 **Can I run it without hardware?**
 Yes. A mock mode runs the backend with no machine connected, so the interface and the machine logic can be developed on any computer. See [**Getting Started**](Getting-Started).
