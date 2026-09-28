@@ -712,6 +712,8 @@ The following persons may not work on the machine:
 
 ## Electrical Diagrams
 
+Download the original drawing: [QiTech Pro Winder electrical diagram (PDF)](https://raw.githubusercontent.com/wiki/qitechgmbh/control/Machines/electrical-diagrams/winder/QiTech_Pro_Winder_Electrical_Diagram.pdf)
+
 ![QiTech Pro Winder Electrical Diagram - Sheet 1](assets/winder/QiTech_Pro_Winder_Electrical_Diagram-001.png)
 
 ![QiTech Pro Winder Electrical Diagram - Sheet 2](assets/winder/QiTech_Pro_Winder_Electrical_Diagram_2-002.png)

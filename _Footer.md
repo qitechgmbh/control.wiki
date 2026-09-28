@@ -1,1 +1,1 @@
-**QiTech Control** | [GitHub](https://github.com/qitechgmbh/control) | [Video Demo](https://www.youtube.com/watch?v=KI3YeBwfV-s) | Open Source Framework for Industrial Control
+**QiTech Control** · [GitHub](https://github.com/qitechgmbh/control) · [Framework wiki](https://github.com/qitechgmbh/qitech_framework/wiki) · [Lib wiki](https://github.com/qitechgmbh/qitech_lib/wiki) · [Report a docs problem](https://github.com/qitechgmbh/control/issues/new/choose)

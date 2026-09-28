@@ -699,6 +699,8 @@ The following persons must not work on the machine:
 
 ## Electrical Diagrams
 
+Download the original drawing: [QiTech Pro Extruder electrical diagram (PDF)](https://raw.githubusercontent.com/wiki/qitechgmbh/control/Machines/electrical-diagrams/extruder/QiTech_Pro_Extruder_Electrical_Diagram_2025.pdf)
+
 ![QiTech Pro Extruder Electrical Diagram 2025 - Sheet 1](assets/extruder/QiTech_Pro_Extruder_Electrical_Diagram_2025-001.png)
 
 ![QiTech Pro Extruder Electrical Diagram 2025 - Sheet 2](assets/extruder/QiTech_Pro_Extruder_Electrical_Diagram_2025_2-002.png)
@@ -718,5 +720,7 @@ The following persons must not work on the machine:
 ![QiTech Pro Extruder Electrical Diagram 2025 - Sheet 9](assets/extruder/QiTech_Pro_Extruder_Electrical_Diagram_2025_9-009.png)
 
 ## Mechanical Diagrams
+
+Download the original drawing: [QiTech Pro Extruder nozzle (PDF)](https://raw.githubusercontent.com/wiki/qitechgmbh/control/Machines/electrical-diagrams/extruder/Nozzle.pdf)
 
 ![QiTech Pro Extruder Nozzle 2025](assets/extruder/Nozzle.png)
