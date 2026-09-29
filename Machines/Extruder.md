@@ -2,38 +2,27 @@ The QiTech single-screw extruders run four heating zones and a Mitsubishi-driven
 
 | | Extruder V2 | Extruder V3 |
 |---|---|---|
-| Software type | `ExtruderV1` | `ExtruderV2` |
-| Vendor / machine ID | 1 (QiTech) / 4 | 1 (QiTech) / 22 |
-| Schema | [`extruder_v1.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/extruder_v1.yaml) | [`extruder_v2.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/extruder_v2.yaml) |
-| Frontend slug | `extruder2` | `extruder3` |
-| Routes | `/_sidebar/machines/extruder2/$serial/` + `control`, `graphs`, `settings`, `presets`, `manual` | same under `extruder3` |
+| Machine ID | 4 | 22 |
+| Barrel heaters (front, middle, back) | 700 W each | 900 W each |
+| Nozzle heater | 200 W | 150 W |
+| Motor, gearbox (motor : screw) | 4-pole, 34 : 1 | 2-pole, 30 : 1 |
 | Default heating algorithm | `pid` | `observer_pi` |
-| Operating manual | [Extruder-Manual](Extruder-Manual) | [Extruder-Manual](Extruder-Manual) |
+| Schema | [`extruder_v1.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/extruder_v1.yaml) | [`extruder_v2.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/extruder_v2.yaml) |
 
-Both types are the same Rust code, `Extruder<VARIANT>` in [`machines/extruder1/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines/extruder1). The two schemas are identical apart from their identification; the variants differ only in the hardware layout in [`build.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/extruder1/build.rs).
+Both run the same code in [`extruder1/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines/extruder1); only the terminal roles differ. The screw motor is driven by a Mitsubishi FR-CS80, see [Mitsubishi-Inverter](Mitsubishi-Inverter). Operating instructions: [Extruder-Manual](Extruder-Manual).
 
 ## Hardware
 
-EtherCAT roles as the software looks them up (assign them in the setup, see [Identification](Identification#ethercat-terminals)):
-
-| Terminal | Purpose | Role on Extruder V2 | Role on Extruder V3 |
-|---|---|---|---|
-| EK1100 | EtherCAT bus coupler | 0 | 0 |
-| EL1002 | Digital input. Offered for assignment in the UI, not used by the software | 1 | — |
-| EL6021 | RS-485 link to the inverter (Modbus RTU) | 2 | 1 |
-| EL2004 | Heater relays; channels 1–4 = front, middle, back, nozzle | 3 | 2 |
-| EL3021 | Pressure sensor, 4–20 mA = 0–350 bar | 4 | 3 |
-| EL3204 | Temperature sensors; channels 1–4 = front, middle, back, nozzle | 5 | 4 |
-
-| | Extruder V2 | Extruder V3 |
+| Role (V2 / V3) | Terminal | Purpose |
 |---|---|---|
-| Barrel heaters (front, middle, back) | 700 W each | 900 W each |
-| Nozzle heater | 200 W | 150 W |
-| Motor | 4-pole | 2-pole |
-| Gearbox (motor : screw) | 34 : 1 | 30 : 1 |
-| Inverter | Mitsubishi FR-CS80, see [Mitsubishi-Inverter](Mitsubishi-Inverter) | same |
+| 0 / 0 | EK1100 | Bus coupler |
+| 1 / – | EL1002 | Digital input, not used by the software |
+| 2 / 1 | EL6021 | RS-485 link to the inverter |
+| 3 / 2 | EL2004 | Heater relays: front, middle, back, nozzle |
+| 4 / 3 | EL3021 | Pressure sensor, 4–20 mA = 0–350 bar |
+| 5 / 4 | EL3204 | Temperature sensors: front, middle, back, nozzle |
 
-Wiring and first-time setup: [Hardware-Setup](Hardware-Setup).
+Wiring is in [Hardware-Setup](Hardware-Setup); assigning roles in [Identification](Identification#ethercat-terminals).
 
 ## How it works
 

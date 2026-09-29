@@ -2,51 +2,23 @@ The Winder V2 winds filament onto a spool: a puller draws the filament at a set 
 
 | | Winder V2 | Winder V2 (EL7031-0030 spool) |
 |---|---|---|
-| `properties.ts` `name` / `version` | `Winder` / `V2` | `Winder` / `V2_SPOOL_7031` |
-| Software type | `WinderV1_Regular` | `WinderV1_7031_Spool` |
-| Schema | [`qitech_control/schemas/winder_v1.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/winder_v1.yaml) | [`qitech_control/schemas/winder_v1_7031_0030_spool.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/winder_v1_7031_0030_spool.yaml) |
-| Vendor / machine ID | 1 (QiTech) / 2 | 1 (QiTech) / 98 (`0x62`) |
-| Frontend slug | `winder2` | `winder2_7031` |
-| Route | `/_sidebar/machines/winder2/$serial/` + `control`, `manual`, `settings`, `graphs`, `presets` | `/_sidebar/machines/winder2_7031/$serial/` + the same five pages |
-| Operating manual | [Winder-Manual](Winder-Manual) | [Winder-Manual](Winder-Manual) |
+| Machine ID | 2 | 98 |
+| Spool stepper | EL7041-0052 | EL7031-0030 |
+| Schema | [`winder_v1.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/winder_v1.yaml) | [`winder_v1_7031_0030_spool.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/winder_v1_7031_0030_spool.yaml) |
 
-Both variants are one Rust type, `WinderV1<const VARIANT: usize>` in [`qitech_control/src/machines/winder_v2/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines/winder_v2). They differ only in the spool stepper terminal and in the schema name and machine ID; the two schemas are otherwise identical. Both are registered in [`qitech_control/src/main.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/main.rs) with `.machine::<WinderV1_Regular>()` and `.machine::<WinderV1_7031_Spool>()`.
-
-**XL Winder:** the XL Winder (*XL Winder V1* in [QiTech-Machines](QiTech-Machines)) runs the same software as the Winder V2: machine ID 2, `WinderV1_Regular`, slug `winder2`. The only XL-specific part is the **Traverse Size** switch on the Settings page (Standard 180 mm / XL 385 mm). It only changes the upper bound the UI offers for the outer traverse limit and is stored in the browser (`localStorage` key `winder2_xl_mode`). The backend always accepts an outer limit of up to 385 mm.
+Both variants run the same code in [`winder_v2/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines/winder_v2). The **XL Winder** is a Winder V2 with *Settings → Traverse Size → XL*, which raises the outer traverse limit in the UI from 180 mm to 385 mm. Operating instructions: [Winder-Manual](Winder-Manual).
 
 ## Hardware
 
-`build.rs` looks up each terminal by its device role (`find_ethercat_device_and_addr`). The role labels come from `device_roles` in [`electron/src/machines/properties.ts`](https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/src/machines/properties.ts).
+| Role | Terminal | Purpose |
+|---|---|---|
+| 0 | EK1100 | Bus coupler |
+| 1 | EL2002 | Laser pointer (output 1) |
+| 2 | EL7041-0052 or EL7031-0030 | Spool motor |
+| 3 | EL7031 | Traverse motor and end stop |
+| 4 | EL7031-0030 | Puller motor; its analog input reads the tension arm |
 
-| Role | Role label | Winder V2 | Winder V2 (EL7031-0030 spool) | Purpose |
-|---|---|---|---|---|
-| 0 | Bus Coupler | EK1100 | EK1100 | EtherCAT coupler |
-| 1 | 2x Digital Output | EL2002 | EL2002 | Output 1: laser pointer |
-| 2 | 1x Stepper Spool | EL7041-0052 | EL7031-0030 | Spool motor |
-| 3 | 1x Stepper Traverse | EL7031 | EL7031 | Traverse motor. Its first digital input is the traverse end stop, its step counter the traverse position |
-| 4 | 1x Stepper Puller | EL7031-0030 | EL7031-0030 | Puller motor. Its analog input reads the tension arm angle sensor |
-
-Stepper settings; all steppers run in *direct velocity* mode:
-
-| Terminal (role) | Max. current | Speed range | PDO assignment |
-|---|---|---|---|
-| EL7041-0052 (spool, Winder V2) | 2.8 A | 2000 full steps/s (driver default) | velocity control compact (driver default) |
-| EL7031-0030 (spool, EL7031-0030 variant) | 2.7 A | 2000 full steps/s | velocity control compact |
-| EL7031 (traverse) | 1.5 A | 1000 full steps/s | velocity control compact |
-| EL7031-0030 (puller and tension arm) | 2.7 A | 1000 full steps/s | velocity control compact |
-
-The mechanical constants are hard-coded:
-
-| Axis | Constant |
-|---|---|
-| Puller | 200 steps/rev, 8 cm wheel diameter |
-| Spool | 200 steps/rev |
-| Traverse | 200 steps/rev, 32 mm travel per rev; the position is read in 64 microsteps (12 800 counts per 32 mm) |
-| Tension arm | analog input in volts, 0–5 V = one revolution |
-
-`properties.ts` lists the accepted revisions: EK1100 `0x120000`, EL2002 `0x110000` and `0x120000`, EL7031 `0x190000` and `0x1a0000`, EL7031-0030 `0x10001e`, EL7041-0052 `0x100034`.
-
-Wiring and electrical diagrams are in the [Winder-Manual](Winder-Manual). To assign the terminals to their roles, see [Hardware-Setup](Hardware-Setup) and [Identification](Identification#ethercat-terminals).
+Wiring is in the [Winder-Manual](Winder-Manual); assigning roles in [Identification](Identification#ethercat-terminals).
 
 ## How it works
 

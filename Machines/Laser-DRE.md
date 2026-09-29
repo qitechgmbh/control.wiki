@@ -1,14 +1,10 @@
-The Laser DRE is QiTech's two-axis laser diameter gauge; QiTech Control runs it as the machine **Laser V1** over Modbus RTU on a USB serial port.
+The Laser DRE is QiTech's laser diameter gauge, available with one or two measuring axes. QiTech Control runs both variants as the same machine, **Laser V1**, over Modbus RTU on a USB serial port.
 
 | | |
 |---|---|
-| UI name | Laser V1 |
-| Backend type | `LaserV1` ([`qitech_control/src/machines/laser_v1.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/laser_v1.rs)) |
-| Schema | [`qitech_control/schemas/laser_v1.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/laser_v1.yaml) |
-| Vendor / machine ID | 1 (QiTech) / 6 |
-| Frontend slug | `laser1` ([`electron/src/machines/properties.ts`](https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/src/machines/properties.ts)) |
-| Route | `/_sidebar/machines/laser1/$serial` with the tabs Control, Graphs, Config, Manual and Presets |
-| Driver | `LaserDevice` in qitech_lib ([`modbus/src/devices/qitech_laser`](https://github.com/qitechgmbh/qitech_lib/blob/main/modbus/src/devices/qitech_laser/mod.rs)) |
+| Machine ID | 6 |
+| Schema | [`laser_v1.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/laser_v1.yaml) |
+| Code | [`laser_v1.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/laser_v1.rs), driver [`qitech_laser`](https://github.com/qitechgmbh/qitech_lib/blob/main/modbus/src/devices/qitech_laser/mod.rs) in qitech_lib |
 
 ## Specifications
 
@@ -18,7 +14,7 @@ The Laser DRE is QiTech's two-axis laser diameter gauge; QiTech Control runs it 
 | Protocol | Modbus RTU, the laser is the slave |
 | Serial settings | 38400 baud, 8 data bits, no parity, 1 stop bit (8N1) |
 | Slave address | 1 |
-| Axes | 2 (X and Y) |
+| Axes | 1, or 2 (X and Y) |
 | Measurement rate | 320 measurements per second (manufacturer specification) |
 
 ## Device settings
@@ -95,8 +91,8 @@ flowchart LR
 
 `LaserV1` ([`laser_v1.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/laser_v1.rs)) does this every cycle:
 
-1. **Polling.** It asks the laser for a new reading at most every 6 ms, and only once the previous request has been answered. Each request reads three input registers from address `0x0E`: diameter, X and Y, in µm. The values are converted to mm.
-2. **Roundness.** `roundness = min(X, Y) / max(X, Y)`, a ratio from 0 to 1 (the Control tab shows it in %). It's 0 when both axes read 0, and empty when only one of them is 0 or an axis is missing.
+1. **Polling.** It asks the laser for a new reading at most every 6 ms, and only once the previous request has been answered. Each request reads up to three input registers from address `0x0E`: diameter, X and Y, in µm. The values are converted to mm. A one-axis laser only returns the diameter, so X and Y stay empty.
+2. **Roundness** (two-axis only). `roundness = min(X, Y) / max(X, Y)`, a ratio from 0 to 1 (the Control tab shows it in %). It's 0 when both axes read 0, and empty when only one of them is 0 or an axis is missing. The Control tab shows the X, Y and roundness values only when the laser reports them.
 3. **In tolerance.** `in_tolerance` is true while `target − lower < diameter < target + upper`.
 4. **Out of tolerance.** When `in_tolerance` changes from true to false, the machine emits the `out_of_tolerance` event.
 
