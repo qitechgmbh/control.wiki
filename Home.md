@@ -12,7 +12,7 @@ Control is the top of a three-layer stack:
 - **[qitech_lib](https://github.com/qitechgmbh/qitech_lib)**: the hardware layer, with the EtherCAT master, terminal drivers, typed IO and Modbus.
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
+%%{init: {"flowchart": {"wrappingWidth": 700, "padding": 24, "nodeSpacing": 60, "rankSpacing": 70}, "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "15px"}}}%%
 flowchart TB
   OP["Operator"]:::person
 
@@ -34,13 +34,13 @@ flowchart TB
 
   HW["EtherCAT terminals<br/><small>+ Modbus RTU devices</small>"]:::hardware
 
-  OP <-->|"presses buttons<br/>sees live data"| UI
+  OP <-->|"<span style='display:inline-block;padding:6px 12px;background:#334155;color:#f1f5f9;border-radius:6px'>presses buttons<br/>sees live data</span>"| UI
   UI <--> API
   UI ~~~ MACH
-  API <-->|"requests<br/>reports"| FW
-  MACH <-->|"instructions<br/>status updates"| FW
-  FW <-->|"outputs<br/>inputs"| HAL
-  HAL <-->|"process data every 1 ms"| HW
+  API <-->|"<span style='display:inline-block;padding:6px 12px;background:#334155;color:#f1f5f9;border-radius:6px'>requests<br/>reports</span>"| FW
+  MACH <-->|"<span style='display:inline-block;padding:6px 12px;background:#334155;color:#f1f5f9;border-radius:6px'>instructions<br/>status updates</span>"| FW
+  FW <-->|"<span style='display:inline-block;padding:6px 12px;background:#334155;color:#f1f5f9;border-radius:6px'>outputs<br/>inputs</span>"| HAL
+  HAL <-->|"<span style='display:inline-block;padding:6px 12px;background:#334155;color:#f1f5f9;border-radius:6px'>process data every 1 ms</span>"| HW
 
   classDef person fill:#f1f5f9,stroke:#475569,stroke-width:2px,color:#0f172a
   classDef control fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d
