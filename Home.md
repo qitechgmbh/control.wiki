@@ -62,7 +62,7 @@ The runtime steps every machine once per cycle and exchanges process data with t
 |---|---|
 | Install or update a panel | [Installation and Updates](Installation-and-Updates) |
 | Set up a development environment | [Getting Started](Getting-Started) |
-| Connect hardware and assign it to a machine | [Hardware Setup](Hardware-Setup), [Identification](Identification) |
+| Connect hardware and assign it to a machine | [Identification](Identification) |
 | Control a machine from my own software | [API](API) |
 | Build a new machine | [Adding a Machine](Adding-A-Machine) |
 | Understand how a QiTech machine works | [All Machines](QiTech-Machines): [Winder](Winder), [Extruder](Extruder), [Aquapath](Aquapath), [Laser](Laser) |

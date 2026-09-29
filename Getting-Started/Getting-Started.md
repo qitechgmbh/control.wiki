@@ -105,7 +105,6 @@ Then run the backend as above. `sudo systemctl start qitech-control-server` (or 
 
 ## Where to go next
 
-- [Hardware setup](Hardware-Setup): what to connect and how control finds it.
 - [Identification](Identification): how terminals become machines.
 - [Adding a machine](Adding-A-Machine): write your own machine.
 - [Architecture](Architecture): how backend, framework and lib fit together.

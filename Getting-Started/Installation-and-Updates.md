@@ -25,8 +25,6 @@ flowchart LR
   classDef hardware fill:#f1f5f9,stroke:#475569,color:#0f172a
 ```
 
-[Hardware setup](Hardware-Setup) covers the hardware side.
-
 ## Install from the ISO
 
 You need the panel PC, a keyboard, a USB drive of at least 4 GB and Wi-Fi with internet access. The installer erases the target drive.
@@ -76,7 +74,7 @@ git checkout <tag>        # optional: the version to install
 | Panel behaviour | On-screen keyboard on; no screen lock, blanking or suspend. |
 | Remote access | Caddy serves the backend over HTTPS on port 443, see [Networking and remote access](Networking-and-Remote-Access). |
 
-Next steps: connect the machine ([Hardware setup](Hardware-Setup)) and assign its terminals ([Identification](Identification)).
+Next step: assign the machine's terminals ([Identification](Identification)).
 
 ## Update
 

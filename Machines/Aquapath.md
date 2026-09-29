@@ -17,7 +17,7 @@ In the tables below, `<side>` stands for `left` or `right`: every reservoir sett
 | 2 | EL4002 | Fan speed, 0–10 V (AO1 left, AO2 right) |
 | 3 | EL3024 | AS006 flow and temperature probes (AI1–2 left, AI3–4 right) |
 
-The AS006 maps 4–20 mA to 0–15 l/min and −25–125 °C. Wiring is in [Hardware-Setup](Hardware-Setup); assigning roles in [Identification](Identification#ethercat-terminals).
+The AS006 maps 4–20 mA to 0–15 l/min and −25–125 °C. Roles are assigned in [Identification](Identification#ethercat-terminals).
 
 ## How it works
 

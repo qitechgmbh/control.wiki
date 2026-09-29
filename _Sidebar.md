@@ -3,7 +3,6 @@
 **Getting Started**
 - [Getting Started](Getting-Started)
 - [Installation and Updates](Installation-and-Updates)
-- [Hardware Setup](Hardware-Setup)
 
 **Guides**
 - [Identification](Identification)

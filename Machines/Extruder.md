@@ -22,7 +22,7 @@ Both run the same code in [`extruder1/`](https://github.com/qitechgmbh/control/t
 | 4 / 3 | EL3021 | Pressure sensor, 4–20 mA = 0–350 bar |
 | 5 / 4 | EL3204 | Temperature sensors: front, middle, back, nozzle |
 
-Wiring is in [Hardware-Setup](Hardware-Setup); assigning roles in [Identification](Identification#ethercat-terminals).
+Roles are assigned in [Identification](Identification#ethercat-terminals).
 
 ## How it works
 
