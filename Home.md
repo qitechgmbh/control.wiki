@@ -32,7 +32,7 @@ flowchart TB
     end
   end
 
-  HW["<span style='display:inline-block;width:260px'>EtherCAT terminals<br/>+ Modbus RTU devices</span>"]:::hardware
+  HW["&nbsp;EtherCAT terminals&nbsp;<br/>&nbsp;+ Modbus RTU devices&nbsp;"]:::hardware
 
   OP <-->|"<span style='display:inline-block;padding:6px 12px;background:#334155;color:#f1f5f9;border-radius:6px'>presses buttons<br/>sees live data</span>"| UI
   UI <--> API
