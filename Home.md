@@ -12,48 +12,46 @@ Control is the top of a three-layer stack:
 - **[qitech_lib](https://github.com/qitechgmbh/qitech_lib)**: the hardware layer, with the EtherCAT master, terminal drivers, typed IO and Modbus.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 320}}}%%
 flowchart TB
-  UI["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/electron'>Operator UI</a><br/>Electron + React"]:::frontend
+  OP["Operator"]:::person
 
-  subgraph sg_control["control"]
-    API["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/api'>API</a><br/>REST + Socket.IO"]:::control
-    MACH["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines'>Machines</a> + <a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control_core'>controllers</a><br/>Winder, Extruder, Aquapath, Laser"]:::control
+  subgraph sg_pc["<span style='padding-right:260px'><span style='color:#94a3b8'>Panel PC with QiTech OS</span></span>"]
+    subgraph sg_control["<span style='padding-right:120px'><span style='color:#22c55e'>control</span></span>"]
+      UI["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/electron' style='color:#1d4ed8'><u>Operator UI</u></a><br/>Electron + React"]:::control
+      API["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/api' style='color:#1d4ed8'><u>API</u></a><br/>REST commands in<br/>Socket.IO live data out"]:::control
+      MACH["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines' style='color:#1d4ed8'><u>Machines</u></a> + <a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control_core' style='color:#1d4ed8'><u>controllers</u></a><br/>Winder, Extruder,<br/>Aquapath, Laser DRE"]:::control
+    end
+
+    subgraph sg_framework["qitech_framework"]
+      FW["<a href='https://github.com/qitechgmbh/qitech_framework/tree/main/qitech_framework/src/runtime' style='color:#1d4ed8'><u>Runtime</u></a> + <a href='https://github.com/qitechgmbh/qitech_framework/tree/main/qitech_framework_hub' style='color:#1d4ed8'><u>Hub</u></a><br/>tick loop, requests and reports"]:::framework
+    end
+
+    subgraph sg_lib["<span style='padding-right:150px'><span style='color:#ef4444'>qitech_lib</span></span>"]
+      HAL["<a href='https://github.com/qitechgmbh/qitech_lib/tree/main/ethercat_hal' style='color:#1d4ed8'><u>ethercat_hal</u></a><br/>EtherCAT master, terminal drivers, typed IO<br/><small>+ <a href='https://github.com/qitechgmbh/qitech_lib/tree/main/modbus' style='color:#1d4ed8'><u>modbus</u></a> for RTU devices</small>"]:::lib
+    end
   end
 
-  subgraph sg_framework["qitech_framework"]
-    HUB["<a href='https://github.com/qitechgmbh/qitech_framework/tree/main/qitech_framework_hub'>Hub</a><br/>requests and reports"]:::framework
-    RT["<a href='https://github.com/qitechgmbh/qitech_framework/tree/main/qitech_framework/src/runtime'>Runtime</a><br/>tick loop"]:::framework
-  end
+  HW["EtherCAT terminals<br/><small>+ Modbus RTU devices</small>"]:::hardware
 
-  subgraph sg_lib["qitech_lib"]
-    HAL["<a href='https://github.com/qitechgmbh/qitech_lib/tree/main/ethercat_hal'>ethercat_hal</a><br/>EtherCAT, drivers, IO"]:::lib
-    MB["<a href='https://github.com/qitechgmbh/qitech_lib/tree/main/modbus'>modbus</a><br/>Modbus RTU"]:::lib
-  end
-
-  subgraph sg_hw["hardware"]
-    ECAT["EtherCAT terminals"]:::hardware
-    RTU["Modbus RTU devices"]:::hardware
-  end
-
-  UI -->|"REST commands, Socket.IO live data"| API
+  OP <-->|"presses buttons<br/>sees live data"| UI
+  UI <--> API
   UI ~~~ MACH
-  API --> HUB
-  HUB --> RT
-  MACH -->|"stepped every cycle"| RT
-  RT --> HAL
-  RT --> MB
-  HAL -->|"process data every 1 ms"| ECAT
-  MB --> RTU
+  API <-->|"requests<br/>reports"| FW
+  MACH <-->|"stepped every cycle"| FW
+  FW <-->|"outputs<br/>inputs"| HAL
+  HAL <-->|"process data every 1 ms"| HW
 
-  classDef frontend fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
-  classDef control fill:#dcfce7,stroke:#15803d,color:#14532d
-  classDef framework fill:#fef3c7,stroke:#b45309,color:#78350f
-  classDef lib fill:#ede9fe,stroke:#6d28d9,color:#4c1d95
-  classDef hardware fill:#f1f5f9,stroke:#475569,color:#0f172a
-  style sg_control fill:none,stroke:#15803d,stroke-width:2px
-  style sg_framework fill:none,stroke:#b45309,stroke-width:2px
-  style sg_lib fill:none,stroke:#6d28d9,stroke-width:2px
-  style sg_hw fill:none,stroke:#475569,stroke-width:2px
+  classDef person fill:#f1f5f9,stroke:#475569,stroke-width:2px,color:#0f172a
+  classDef control fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d
+  classDef framework fill:#fef3c7,stroke:#b45309,stroke-width:2px,color:#713f12
+  classDef lib fill:#fee2e2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d
+  classDef hardware fill:#ede9fe,stroke:#6d28d9,stroke-width:2px,color:#4c1d95
+  style sg_pc fill:none,stroke:#94a3b8,stroke-width:2px,stroke-dasharray:6 4,color:#94a3b8
+  style sg_control fill:none,stroke:#22c55e,stroke-width:2px,color:#22c55e
+  style sg_framework fill:none,stroke:#eab308,stroke-width:2px,color:#eab308
+  style sg_lib fill:none,stroke:#ef4444,stroke-width:2px,color:#ef4444
+  linkStyle 0,1,3,4,5,6 stroke:#94a3b8,stroke-width:2px
 ```
 
 The runtime steps every machine once per cycle and exchanges process data with the hardware. The API, the live-data feed and the UI run on a separate async side, which talks to the runtime only through messages. A slow client or network therefore never stalls the machine cycle. See [Architecture](Architecture) for the details.
