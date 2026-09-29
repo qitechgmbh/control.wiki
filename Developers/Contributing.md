@@ -17,26 +17,6 @@ New to the code? Set up your machine with [Getting-Started](Getting-Started), re
    - no format errors (`cargo fmt`, `npm run format`) and no build errors (`cargo build`, `npm run build`).
 4. **Keep the issue alive.** Every Sunday, [`issue-status-check.yml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/.github/workflows/issue-status-check.yml) asks the assignees of open issues for a status update when an issue has no linked pull request and no activity for a week.
 
-## Git hooks
-
-Install the pre-commit hook once per clone:
-
-```bash
-./setup-git-hooks.sh            # sets core.hooksPath to .githooks
-./setup-git-hooks.sh status     # shows whether the hooks are active
-./setup-git-hooks.sh uninstall  # unsets core.hooksPath
-```
-
-[`.githooks/pre-commit`](https://github.com/qitechgmbh/control/blob/jse-control-v2/.githooks/pre-commit) checks formatting for the kinds of files you staged and blocks the commit if a check fails:
-
-| Staged files | Check | Fix |
-|---|---|---|
-| `*.rs` | `cargo fmt --check` | `cargo fmt` |
-| `electron/**` (`ts`, `tsx`, `js`, `jsx`, `mjs`, `cjs`, `css`, `json`, `md`, `html`) | `npm run format` and `npm run lint` | `npm run format:write`, `npm run lint:write` |
-| `*.nix` | `nix fmt -- --fail-on-change` | `nix fmt` |
-
-Skip it with `git commit --no-verify` only if you really have to; CI runs the same checks.
-
 ## Run the checks locally
 
 Rust, from the workspace root:

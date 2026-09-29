@@ -12,8 +12,6 @@ These are the formatting rules the tooling enforces in the control repository an
 | TypeScript compiler | `strict: true`; `@/` points to `electron/src/` | [`electron/tsconfig.json`](https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/tsconfig.json) |
 | Nix formatting | `nix fmt` | [`nix.yml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/.github/workflows/nix.yml) |
 
-The pre-commit hook runs the same checks on staged files; see [Contributing](Contributing).
-
 ## Rust
 
 ### Imports

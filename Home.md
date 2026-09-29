@@ -12,22 +12,22 @@ Control is the top of a three-layer stack:
 - **[qitech_lib](https://github.com/qitechgmbh/qitech_lib)**: the hardware layer, with the EtherCAT master, terminal drivers, typed IO and Modbus.
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 320}}}%%
+%%{init: {"flowchart": {"wrappingWidth": 700}}}%%
 flowchart TB
   OP["Operator"]:::person
 
-  subgraph sg_pc["<span style='padding-right:260px'><span style='color:#94a3b8'>Panel PC with QiTech OS</span></span>"]
-    subgraph sg_control["<span style='padding-right:120px'><span style='color:#22c55e'>control</span></span>"]
+  subgraph sg_pc["<span style='display:inline-block;width:660px;text-align:left;color:#94a3b8'>Panel PC with QiTech OS</span>"]
+    subgraph sg_control["<span style='display:inline-block;width:600px;text-align:left;color:#22c55e'>control</span>"]
       UI["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/electron' style='color:#1d4ed8'><u>Operator UI</u></a><br/>Electron + React"]:::control
       API["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/api' style='color:#1d4ed8'><u>API</u></a><br/>REST commands in<br/>Socket.IO live data out"]:::control
-      MACH["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines' style='color:#1d4ed8'><u>Machines</u></a> + <a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control_core' style='color:#1d4ed8'><u>controllers</u></a><br/>Winder, Extruder,<br/>Aquapath, Laser"]:::control
+      MACH["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines' style='color:#1d4ed8'><u>Machines</u></a><br/>business logic for Winder,<br/>Extruder, Aquapath, Laser"]:::control
     end
 
-    subgraph sg_framework["qitech_framework"]
+    subgraph sg_framework["<span style='display:inline-block;width:600px;text-align:left;color:#eab308'>qitech_framework</span>"]
       FW["<a href='https://github.com/qitechgmbh/qitech_framework/tree/main/qitech_framework/src/runtime' style='color:#1d4ed8'><u>Runtime</u></a> + <a href='https://github.com/qitechgmbh/qitech_framework/tree/main/qitech_framework_hub' style='color:#1d4ed8'><u>Hub</u></a><br/>tick loop, requests and reports"]:::framework
     end
 
-    subgraph sg_lib["<span style='padding-right:150px'><span style='color:#ef4444'>qitech_lib</span></span>"]
+    subgraph sg_lib["<span style='display:inline-block;width:600px;text-align:left;color:#ef4444'>qitech_lib</span>"]
       HAL["<a href='https://github.com/qitechgmbh/qitech_lib/tree/main/ethercat_hal' style='color:#1d4ed8'><u>ethercat_hal</u></a><br/>EtherCAT master, terminal drivers, typed IO<br/><small>+ <a href='https://github.com/qitechgmbh/qitech_lib/tree/main/modbus' style='color:#1d4ed8'><u>modbus</u></a> for RTU devices</small>"]:::lib
     end
   end
@@ -38,7 +38,7 @@ flowchart TB
   UI <--> API
   UI ~~~ MACH
   API <-->|"requests<br/>reports"| FW
-  MACH <-->|"stepped every cycle"| FW
+  MACH <-->|"instructions<br/>status updates"| FW
   FW <-->|"outputs<br/>inputs"| HAL
   HAL <-->|"process data every 1 ms"| HW
 
