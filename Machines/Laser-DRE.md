@@ -40,7 +40,7 @@ The laser isn't detected automatically. You bind its USB serial port to a Laser 
    - *Serial*: the serial number of this laser (a number up to 65534). It identifies the machine in the UI and in the API.
    - *Modbus Slave ID*: the laser's slave address (default 1, allowed 1–254).
 4. Click **Apply & restart**. This saves the assignment and restarts the backend. Alternatively, click **Save** and restart later with **Setup → Troubleshoot → Restart Backend Process**.
-5. After the restart, the laser appears as *Laser V1* in the machine list.
+5. After the restart, the laser appears as *Laser V1* in the machine list. The backend reads the assignments only at startup, so the laser has to be plugged in when the backend starts; otherwise no Laser V1 machine is created.
 
 To remove a binding, open the dialog again, click **Unassign**, and restart the backend.
 
@@ -61,31 +61,6 @@ The backend writes the assignments to `$STATE_DIRECTORY/modbus_assignments.json`
 - `port` is the port's name under `/dev/serial/by-path`. It depends on the physical USB socket, not on the adapter, so it survives replugging into the same socket. Plugged into another socket, the adapter gets a new name and has to be assigned again.
 - Assigning a port that already has an entry replaces it. The file is written to a temporary file first and then renamed, so a crash can't truncate it. A missing or unreadable file counts as "nothing assigned".
 - An assigned port that is currently unplugged stays in the table as *Not plugged in*, so you can still reassign or unassign it.
-
-### Why a restart is needed
-
-The backend reads the assignments only once, at startup ([`main.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/main.rs)). For every Laser V1 entry it registers a `LaserDevice` on that port with the stored slave ID and the default serial settings. The runtime then looks the port name up in `/dev/serial/by-path`: if the adapter isn't plugged in at that moment, no Laser V1 machine is created. Saving or removing an assignment therefore has no effect until the next backend start.
-
-```mermaid
-flowchart LR
-    UI["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/src/setup/ModbusPage.tsx'>Setup, Modbus page</a>"]:::frontend
-    API["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/api/legacy/v1/modbus.rs'>REST API</a>"]:::control
-    File["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/modbus/assignments.rs'>modbus_assignments.json</a>"]:::control
-    Main["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/main.rs'>Backend startup</a>"]:::control
-    RT["<a href='https://github.com/qitechgmbh/qitech_framework/tree/main/qitech_framework/src/runtime'>Runtime</a><br/>builds the LaserV1 machine"]:::framework
-    Laser["<a href='https://github.com/qitechgmbh/qitech_lib/blob/main/modbus/src/devices/qitech_laser/mod.rs'>LaserDevice</a>"]:::lib
-    UI -- "1. POST write_modbus_device_assignment" --> API
-    API -- "2. write port, machine, slave ID" --> File
-    API -. "new port list" .-> UI
-    File -- "3. read at the next backend start" --> Main
-    Main -- "4. register a Laser V1 device per port" --> RT
-    RT -- "5. resolve in /dev/serial/by-path,<br/>open 38400 8N1" --> Laser
-    classDef frontend fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
-    classDef control fill:#dcfce7,stroke:#15803d,color:#14532d
-    classDef framework fill:#fef3c7,stroke:#b45309,color:#78350f
-    classDef lib fill:#ede9fe,stroke:#6d28d9,color:#4c1d95
-    classDef hardware fill:#f1f5f9,stroke:#475569,color:#0f172a
-```
 
 ## What the software computes
 

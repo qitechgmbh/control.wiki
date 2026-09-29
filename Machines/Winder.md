@@ -23,37 +23,24 @@ Wiring is in the [Winder-Manual](Winder-Manual); assigning roles in [Identificat
 ## How it works
 
 ```mermaid
-flowchart LR
-  AI["Tension arm sensor<br/>EL7031-0030 analog input"]:::hardware
-  TA["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/tension_arm.rs'>Tension arm</a><br/>angle"]:::control
-  SSC["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/spool/speed_controller.rs'>Spool speed controller</a><br/>min/max or adaptive"]:::control
-  ASC["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control_core/src/converters/angular_step_converter.rs'>AngularStepConverter</a><br/>200 steps/rev"]:::control
-  SM["Spool stepper<br/>EL7041-0052 or EL7031-0030"]:::hardware
-  LA["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/laser_v1.rs'>Laser V1</a><br/>diameter, diameter.target"]:::control
-  RP["<a href='https://github.com/qitechgmbh/qitech_framework/blob/main/qitech_framework/src/machine/subscribe.rs'>RemoteProperty</a><br/>laser subscription"]:::framework
-  PSC["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/puller/speed_controller.rs'>Puller speed controller</a><br/>direct or adaptive"]:::control
-  JL["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control_core/src/controllers/second_degree_motion/linear_jerk_speed_controller_dt.rs'>LinearJerkSpeedControllerDT</a><br/>speed, acceleration, jerk limits"]:::control
-  LSP["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control_core/src/converters/linear_step_converter.rs'>LinearStepConverter</a><br/>8 cm wheel"]:::control
-  PM["Puller stepper<br/>EL7031-0030"]:::hardware
-  TR["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/traverse/mod.rs'>Traverse</a><br/>homing and traversing"]:::control
-  LST["LinearStepConverter<br/>32 mm per rev"]:::control
-  TM["Traverse stepper and end stop<br/>EL7031"]:::hardware
-
-  AI --> TA -->|"arm angle"| SSC
-  LA --> RP -->|"diameter"| PSC
-  PSC -->|"target speed"| JL
-  SSC -.->|"reads puller speed"| JL
-  JL --> LSP --> PM
-  SSC --> ASC --> SM
-  SSC -->|"spool rpm"| TR
-  TR --> LST --> TM
-  TM -->|"position, end stop"| TR
-
-  classDef frontend fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
-  classDef control fill:#dcfce7,stroke:#15803d,color:#14532d
-  classDef framework fill:#fef3c7,stroke:#b45309,color:#78350f
-  classDef lib fill:#ede9fe,stroke:#6d28d9,color:#4c1d95
-  classDef hardware fill:#f1f5f9,stroke:#475569,color:#0f172a
+flowchart TB
+    subgraph CTRL["Winder V2 control"]
+        direction LR
+        LA["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/laser_v1.rs'>Laser V1</a>, optional<br/>via <a href='https://github.com/qitechgmbh/qitech_framework/blob/main/qitech_framework/src/machine/subscribe.rs'>RemoteProperty</a>"]:::framework
+        PSC["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/puller/speed_controller.rs'>Puller speed controller</a><br/>direct or adaptive, jerk-limited"]:::control
+        TA["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/tension_arm.rs'>Tension arm</a><br/>angle"]:::control
+        SSC["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/spool/speed_controller.rs'>Spool speed controller</a><br/>min/max or adaptive"]:::control
+        TR["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/traverse/mod.rs'>Traverse</a><br/>homing and traversing"]:::control
+        LA -. "diameter" .-> PSC
+        PSC -- "puller speed" --> SSC
+        TA -- "arm angle" --> SSC
+        SSC -- "spool rpm" --> TR
+    end
+    classDef frontend fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
+    classDef control fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef framework fill:#fef3c7,stroke:#b45309,color:#78350f
+    classDef lib fill:#ede9fe,stroke:#6d28d9,color:#4c1d95
+    classDef hardware fill:#f1f5f9,stroke:#475569,color:#0f172a
 ```
 
 ## Controllers
