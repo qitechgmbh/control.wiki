@@ -3,10 +3,10 @@ The Laser DRE is QiTech's two-axis laser diameter gauge; QiTech Control runs it 
 | | |
 |---|---|
 | UI name | Laser V1 |
-| Backend type | `LaserV1` ([`qitech_control/src/machines/laser_v1.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/laser_v1.rs)) |
-| Schema | [`qitech_control/schemas/laser_v1.yaml`](https://github.com/qitechgmbh/control/blob/master/qitech_control/schemas/laser_v1.yaml) |
+| Backend type | `LaserV1` ([`qitech_control/src/machines/laser_v1.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/laser_v1.rs)) |
+| Schema | [`qitech_control/schemas/laser_v1.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/laser_v1.yaml) |
 | Vendor / machine ID | 1 (QiTech) / 6 |
-| Frontend slug | `laser1` ([`electron/src/machines/properties.ts`](https://github.com/qitechgmbh/control/blob/master/electron/src/machines/properties.ts)) |
+| Frontend slug | `laser1` ([`electron/src/machines/properties.ts`](https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/src/machines/properties.ts)) |
 | Route | `/_sidebar/machines/laser1/$serial` with the tabs Control, Graphs, Config, Manual and Presets |
 | Driver | `LaserDevice` in qitech_lib ([`modbus/src/devices/qitech_laser`](https://github.com/qitechgmbh/qitech_lib/blob/main/modbus/src/devices/qitech_laser/mod.rs)) |
 
@@ -50,7 +50,7 @@ To remove a binding, open the dialog again, click **Unassign**, and restart the 
 
 ### Where the assignment is stored
 
-The backend writes the assignments to `$STATE_DIRECTORY/modbus_assignments.json` ([`assignments.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/modbus/assignments.rs)). On the QiTech NixOS image that's `/var/lib/qitech/modbus_assignments.json`. Without `STATE_DIRECTORY` (development), the backend falls back to `$XDG_STATE_HOME`, then `$HOME`, then the working directory.
+The backend writes the assignments to `$STATE_DIRECTORY/modbus_assignments.json` ([`assignments.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/modbus/assignments.rs)). On the QiTech NixOS image that's `/var/lib/qitech/modbus_assignments.json`. Without `STATE_DIRECTORY` (development), the backend falls back to `$XDG_STATE_HOME`, then `$HOME`, then the working directory.
 
 ```json
 [
@@ -68,41 +68,32 @@ The backend writes the assignments to `$STATE_DIRECTORY/modbus_assignments.json`
 
 ### Why a restart is needed
 
-The backend reads the assignments only once, at startup ([`main.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/main.rs)). For every Laser V1 entry it registers a `LaserDevice` on that port with the stored slave ID and the default serial settings. The runtime then looks the port name up in `/dev/serial/by-path`: if the adapter isn't plugged in at that moment, no Laser V1 machine is created. Saving or removing an assignment therefore has no effect until the next backend start.
+The backend reads the assignments only once, at startup ([`main.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/main.rs)). For every Laser V1 entry it registers a `LaserDevice` on that port with the stored slave ID and the default serial settings. The runtime then looks the port name up in `/dev/serial/by-path`: if the adapter isn't plugged in at that moment, no Laser V1 machine is created. Saving or removing an assignment therefore has no effect until the next backend start.
 
 ```mermaid
-sequenceDiagram
-  participant UI as Setup, Modbus page
-  participant API as REST API
-  participant File as modbus_assignments.json
-  participant Main as Backend startup
-  participant RT as Runtime
-  participant Laser as LaserDevice
-  UI->>API: POST /api/v1/write_modbus_device_assignment
-  API->>File: write port, machine, slave ID
-  API-->>UI: new port list via the main namespace
-  Note over UI,Main: Apply and restart, or a manual backend restart
-  Main->>File: read assignments
-  Main->>RT: register a Laser V1 device per port
-  RT->>RT: resolve the port in /dev/serial/by-path
-  RT->>Laser: open the port, 38400 8N1
-  RT->>RT: build the LaserV1 machine
+flowchart LR
+    UI["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/src/setup/ModbusPage.tsx'>Setup, Modbus page</a>"]:::frontend
+    API["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/api/legacy/v1/modbus.rs'>REST API</a>"]:::control
+    File["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/modbus/assignments.rs'>modbus_assignments.json</a>"]:::control
+    Main["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/main.rs'>Backend startup</a>"]:::control
+    RT["<a href='https://github.com/qitechgmbh/qitech_framework/tree/main/qitech_framework/src/runtime'>Runtime</a><br/>builds the LaserV1 machine"]:::framework
+    Laser["<a href='https://github.com/qitechgmbh/qitech_lib/blob/main/modbus/src/devices/qitech_laser/mod.rs'>LaserDevice</a>"]:::lib
+    UI -- "1. POST write_modbus_device_assignment" --> API
+    API -- "2. write port, machine, slave ID" --> File
+    API -. "new port list" .-> UI
+    File -- "3. read at the next backend start" --> Main
+    Main -- "4. register a Laser V1 device per port" --> RT
+    RT -- "5. resolve in /dev/serial/by-path,<br/>open 38400 8N1" --> Laser
+    classDef frontend fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
+    classDef control fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef framework fill:#fef3c7,stroke:#b45309,color:#78350f
+    classDef lib fill:#ede9fe,stroke:#6d28d9,color:#4c1d95
+    classDef hardware fill:#f1f5f9,stroke:#475569,color:#0f172a
 ```
-
-**Source map**
-
-| Component | Code |
-|---|---|
-| Setup, Modbus page | [`electron/src/setup/ModbusPage.tsx`](https://github.com/qitechgmbh/control/blob/master/electron/src/setup/ModbusPage.tsx), [`ModbusAssignDialog.tsx`](https://github.com/qitechgmbh/control/blob/master/electron/src/setup/ModbusAssignDialog.tsx) |
-| REST API | [`qitech_control/src/api/legacy/v1/modbus.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/legacy/v1/modbus.rs) |
-| modbus_assignments.json | [`qitech_control/src/modbus/assignments.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/modbus/assignments.rs) |
-| Port discovery for the Setup page | [`qitech_control/src/modbus/discovery.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/modbus/discovery.rs) |
-| Backend startup | [`qitech_control/src/main.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/main.rs) |
-| LaserDevice | [`modbus/src/devices/qitech_laser/mod.rs`](https://github.com/qitechgmbh/qitech_lib/blob/main/modbus/src/devices/qitech_laser/mod.rs) |
 
 ## What the software computes
 
-`LaserV1` ([`laser_v1.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/laser_v1.rs)) does this every cycle:
+`LaserV1` ([`laser_v1.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/laser_v1.rs)) does this every cycle:
 
 1. **Polling.** It asks the laser for a new reading at most every 6 ms, and only once the previous request has been answered. Each request reads three input registers from address `0x0E`: diameter, X and Y, in µm. The values are converted to mm.
 2. **Roundness.** `roundness = min(X, Y) / max(X, Y)`, a ratio from 0 to 1 (the Control tab shows it in %). It's 0 when both axes read 0, and empty when only one of them is 0 or an axis is missing.
@@ -131,59 +122,6 @@ The backend doesn't evaluate `global_warning`; it only stores it. The frontend u
 
 Setting a target below the current lower tolerance also lowers the lower tolerance to the new target. Config values are held in memory, so they're back to their defaults after a backend restart.
 
-## API
-
-The laser is controlled through the generic mechanism described in [API](API). Schema resources:
-
-| Kind | Path | Type |
-|---|---|---|
-| Config | `diameter.target`, `diameter.tolerance.upper`, `diameter.tolerance.lower` | mm |
-| Config | `global_warning` | bool |
-| State | `in_tolerance` | bool |
-| Measurement | `diameter` | mm |
-| Measurement | `diameter_x`, `diameter_y` | mm, nullable |
-| Measurement | `roundness` | ratio 0–1, nullable |
-| Event | `out_of_tolerance` | no payload |
-
-The UI uses the laser legacy adapter ([`laser_v1.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/legacy/adapter/laser_v1.rs)):
-
-| Mutation (`POST /api/v1/machine/mutate`) | Becomes config |
-|---|---|
-| `SetTargetDiameter` | `diameter.target` |
-| `SetLowerTolerance` | `diameter.tolerance.lower` |
-| `SetHigherTolerance` | `diameter.tolerance.upper` |
-| `SetGlobalWarning` | `global_warning` |
-
-On the Socket.IO namespace `/machine/1/6/<serial>` (see [API](API#socketio)), the adapter emits:
-
-- **`StateEvent`**: `is_default_state` and `laser_state` with `target_diameter`, `lower_tolerance`, `higher_tolerance`, `in_tolerance` and `global_warning`.
-- **`LiveValuesEvent`**: `diameter`, `x_diameter`, `y_diameter` and `roundness`.
-
-The `out_of_tolerance` event isn't forwarded to the UI: the legacy Socket.IO namespace doesn't relay machine events. The out-of-tolerance toast is driven by `in_tolerance` in the `StateEvent`.
-
 ## Use with the winder
 
 A winder can use the laser to adapt its puller speed to the measured diameter. In the winder's *Adaptive Speed* settings, select the laser as *Reference Machine*; only Laser V1 machines are offered. The winder then subscribes to the laser's `diameter` measurement and `diameter.target` config. With the puller's *Adaptive* speed algorithm, it nudges the puller faster when the filament is too thick and slower when it's too thin. See [Winder](Winder) for the parameters.
-
-## Troubleshooting
-
-- **The laser doesn't appear under Machines.** Check on **Setup → Modbus** that its port is assigned to *Laser V1* and shows *Plugged in*, then restart the backend. The adapter has to be plugged in when the backend starts.
-- **The port isn't listed.** Click **Rescan ports**. The list comes from `/dev/serial/by-path`, so the adapter must be recognised as a USB serial device.
-- **The laser disappeared while running.** The backend lost the serial connection or got no valid answer three times in a row, and removed the machine. Check the cable and the laser's serial settings (38400 8N1, Modbus RTU, slave address = assigned slave ID), then restart the backend.
-- **Diameter values look wrong.** Check that the laser's unit is set to millimetres.
-- **The laser beeps but the UI shows in tolerance (or the other way round).** The laser's alarm uses its own tolerance, not the one set in QiTech Control.
-- **Moved the adapter to another USB socket.** The by-path port name changed; assign the new port and restart.
-
-## Source map
-
-| Component | Code |
-|---|---|
-| Machine | [`qitech_control/src/machines/laser_v1.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/laser_v1.rs) |
-| Schema | [`qitech_control/schemas/laser_v1.yaml`](https://github.com/qitechgmbh/control/blob/master/qitech_control/schemas/laser_v1.yaml) |
-| Legacy adapter | [`qitech_control/src/api/legacy/adapter/laser_v1.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/legacy/adapter/laser_v1.rs) |
-| Driver | [`modbus/src/devices/qitech_laser/mod.rs`](https://github.com/qitechgmbh/qitech_lib/blob/main/modbus/src/devices/qitech_laser/mod.rs) |
-| Modbus assignments | [`qitech_control/src/modbus/assignments.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/modbus/assignments.rs) |
-| Startup binding | [`qitech_control/src/main.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/main.rs) |
-| Setup UI | [`electron/src/setup/ModbusPage.tsx`](https://github.com/qitechgmbh/control/blob/master/electron/src/setup/ModbusPage.tsx), [`ModbusAssignDialog.tsx`](https://github.com/qitechgmbh/control/blob/master/electron/src/setup/ModbusAssignDialog.tsx) |
-| Frontend | [`electron/src/machines/laser/laser1/`](https://github.com/qitechgmbh/control/tree/master/electron/src/machines/laser/laser1) |
-| Winder subscription | [`qitech_control/src/machines/winder_v2/puller/speed_controller.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/puller/speed_controller.rs) |

@@ -4,7 +4,7 @@ The backend serves a small REST API for commands and a Socket.IO API for live da
 
 | Part | Details |
 |---|---|
-| Server | Axum HTTP server in [`qitech_control/src/api/server.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/server.rs), bound to `0.0.0.0:3001` |
+| Server | Axum HTTP server in [`qitech_control/src/api/server.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/api/server.rs), bound to `0.0.0.0:3001` |
 | CORS | Permissive: requests from any origin are allowed |
 | REST | `POST /api/v1/...` with JSON bodies, for commands and setup actions |
 | Socket.IO | Same port, namespaces `/main` and `/machine/{vendor}/{machine}/{serial}`, MessagePack parser |
@@ -13,38 +13,28 @@ The backend serves a small REST API for commands and a Socket.IO API for live da
 Commands go down through REST, state and live values come back through Socket.IO. A REST response only says whether the backend accepted the command; the resulting state arrives as a Socket.IO event.
 
 ```mermaid
-sequenceDiagram
-    participant C as Client
-    participant R as REST /api/v1
-    participant A as Machine adapter
-    participant RT as Framework runtime
-    participant S as Socket.IO
-    C->>S: connect /machine/1/6/1
-    RT->>S: report, every 1/32 s
-    S-->>C: StateEvent with the full state
-    S-->>C: LiveValuesEvent, every report
-    C->>R: POST /machine/mutate
-    R->>A: convert data
-    A-->>R: framework requests
-    R->>RT: send requests in order
-    RT-->>R: accepted or error
-    R-->>C: success and error
-    RT->>S: next report
-    S-->>C: StateEvent with the new state
+flowchart LR
+    C["Client"]:::frontend
+    R["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/api/legacy/v1'>REST /api/v1</a>"]:::control
+    A["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/api/legacy/adapter'>Machine adapter</a>"]:::control
+    RT["<a href='https://github.com/qitechgmbh/qitech_framework/tree/main/qitech_framework/src/runtime'>Framework runtime</a>"]:::framework
+    S["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/api/legacy/socketio'>Socket.IO</a>"]:::control
+    C -- "1. POST /machine/mutate" --> R
+    R -- "2. convert data" --> A
+    A -- "3. requests, in order" --> RT
+    R -. "4. success or error" .-> C
+    RT -- "5. report, every 1/32 s" --> S
+    S -- "6. StateEvent, LiveValuesEvent" --> C
+    classDef frontend fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
+    classDef control fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef framework fill:#fef3c7,stroke:#b45309,color:#78350f
+    classDef lib fill:#ede9fe,stroke:#6d28d9,color:#4c1d95
+    classDef hardware fill:#f1f5f9,stroke:#475569,color:#0f172a
 ```
-
-**Source map**
-
-| Component | Code |
-|---|---|
-| REST routes | [`qitech_control/src/api/legacy/v1`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/api/legacy/v1) |
-| Machine adapters | [`qitech_control/src/api/legacy/adapter`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/api/legacy/adapter) |
-| Socket.IO namespaces | [`qitech_control/src/api/legacy/socketio`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/api/legacy/socketio) |
-| Framework runtime | [`qitech_framework/src/runtime`](https://github.com/qitechgmbh/qitech_framework/tree/main/qitech_framework/src/runtime) |
 
 ## REST API
 
-All routes are `POST` and live under `/api/v1` ([`v1/mod.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/legacy/v1/mod.rs)). There is no route to list machines; use the `MachinesEvent` on the [`/main` namespace](#main-namespace).
+All routes are `POST` and live under `/api/v1` ([`v1/mod.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/api/legacy/v1/mod.rs)). There is no route to list machines; use the `MachinesEvent` on the [`/main` namespace](#main-namespace).
 
 | Route | Purpose |
 |---|---|
@@ -68,14 +58,14 @@ Vendor `1` is QiTech. Machine IDs and serials are explained in [Identification](
 
 ### POST /api/v1/machine/mutate
 
-Request body ([`machine_mutate.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/legacy/v1/machine_mutate.rs)):
+Request body ([`machine_mutate.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/api/legacy/v1/machine_mutate.rs)):
 
 | Field | Type | Meaning |
 |---|---|---|
 | `machine_identification_unique` | object | The target machine, see above |
 | `data` | JSON value | The machine-specific command |
 
-`data` depends on the machine type. A command with a value is a JSON object with one key, the command name, for example `{"SetTargetDiameter": 1.75}`. A command without a value is just its name as a string, for example `"GotoTraverseHome"` on a winder. The backend picks the adapter for the machine type ([`api/legacy/adapter`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/api/legacy/adapter)), which turns `data` into one or more framework requests, for example "set config property `diameter.target` to 1.75". The requests run in order and the first error stops the rest. The machine pages list the commands each machine accepts: [Winder](Winder), [Extruder](Extruder), [Aquapath](Aquapath), [Laser-DRE](Laser-DRE).
+`data` depends on the machine type. A command with a value is a JSON object with one key, the command name, for example `{"SetTargetDiameter": 1.75}`. A command without a value is just its name as a string, for example `"GotoTraverseHome"` on a winder. The backend picks the adapter for the machine type ([`api/legacy/adapter`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/api/legacy/adapter)), which turns `data` into one or more framework requests, for example "set config property `diameter.target` to 1.75". The requests run in order and the first error stops the rest. The machine pages list the commands each machine accepts: [Winder](Winder), [Extruder](Extruder), [Aquapath](Aquapath), [Laser-DRE](Laser-DRE).
 
 Example, run on the panel: set the target diameter of Laser V1 with serial 1:
 
@@ -107,7 +97,7 @@ Rescans the USB serial ports and sends the result as a `ModbusDevicesEvent` on `
 
 ### POST /api/v1/write_modbus_device_assignment
 
-Assigns a USB serial port to a machine ([`modbus.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/legacy/v1/modbus.rs)). This is what **Setup → Modbus** uses.
+Assigns a USB serial port to a machine ([`modbus.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/api/legacy/v1/modbus.rs)). This is what **Setup → Modbus** uses.
 
 ```json
 {
@@ -155,9 +145,9 @@ The response has the same `{success, error}` shape as a mutation.
 
 ## Socket.IO
 
-The Socket.IO server runs on port 3001 with the default path `/socket.io/` and uses the **MessagePack** parser ([`socketio/mod.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/legacy/socketio/mod.rs)), so clients need a MessagePack parser as well. The server only sends; it doesn't handle messages from clients.
+The Socket.IO server runs on port 3001 with the default path `/socket.io/` and uses the **MessagePack** parser ([`socketio/mod.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/api/legacy/socketio/mod.rs)), so clients need a MessagePack parser as well. The server only sends; it doesn't handle messages from clients.
 
-Every message uses the Socket.IO event name `"event"` with this payload ([`events.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/legacy/socketio/events.rs)):
+Every message uses the Socket.IO event name `"event"` with this payload ([`events.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/api/legacy/socketio/events.rs)):
 
 | Field | Type | Meaning |
 |---|---|---|
@@ -167,7 +157,7 @@ Every message uses the Socket.IO event name `"event"` with this payload ([`event
 
 ### Main namespace
 
-`/main` carries bus and setup information ([`main_namespace.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/legacy/socketio/main_namespace.rs)). A client that connects gets the last `EthercatStateEvent`, `EthercatDevicesEvent`, `ModbusDevicesEvent` and `MachinesEvent` right away.
+`/main` carries bus and setup information ([`main_namespace.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/api/legacy/socketio/main_namespace.rs)). A client that connects gets the last `EthercatStateEvent`, `EthercatDevicesEvent`, `ModbusDevicesEvent` and `MachinesEvent` right away.
 
 | `name` | `data` | Sent |
 |---|---|---|
@@ -198,7 +188,7 @@ Every message uses the Socket.IO event name `"event"` with this payload ([`event
 
 ### Machine namespaces
 
-Each running machine has the namespace `/machine/{vendor}/{machine}/{serial}` with decimal numbers, for example `/machine/1/6/1` for Laser V1 with serial 1 ([`machine_namespace.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/legacy/socketio/machine_namespace.rs)). The server disconnects clients that connect to a machine that doesn't exist.
+Each running machine has the namespace `/machine/{vendor}/{machine}/{serial}` with decimal numbers, for example `/machine/1/6/1` for Laser V1 with serial 1 ([`machine_namespace.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/api/legacy/socketio/machine_namespace.rs)). The server disconnects clients that connect to a machine that doesn't exist.
 
 | `name` | `data` | Sent |
 |---|---|---|
@@ -241,7 +231,7 @@ laser.on("event", (event: QiTechEvent) => {
 });
 ```
 
-The Electron app does the same in [`electron/src/client/socketioStore.ts`](https://github.com/qitechgmbh/control/blob/master/electron/src/client/socketioStore.ts); see [Frontend](Frontend).
+The Electron app does the same in [`electron/src/client/socketioStore.ts`](https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/src/client/socketioStore.ts); see [Frontend](Frontend).
 
 ## Data shapes
 
@@ -249,10 +239,10 @@ Two layers define what a machine exposes:
 
 | Layer | Where | What it defines |
 |---|---|---|
-| Machine schema | [`qitech_control/schemas`](https://github.com/qitechgmbh/control/tree/master/qitech_control/schemas), one YAML file per machine type | The typed contract between machine code and framework: identification (`vendor_id`, `machine_id`), `config` properties, `state` properties, `measurements` and `events`, each with its type or unit. `!?` marks a value that can be missing. |
-| API payloads | The adapters in [`api/legacy/adapter`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/api/legacy/adapter) | The `data` commands of `machine/mutate` and the fields of `StateEvent` and `LiveValuesEvent`, built from the schema's properties |
+| Machine schema | [`qitech_control/schemas`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/schemas), one YAML file per machine type | The typed contract between machine code and framework: identification (`vendor_id`, `machine_id`), `config` properties, `state` properties, `measurements` and `events`, each with its type or unit. `!?` marks a value that can be missing. |
+| API payloads | The adapters in [`api/legacy/adapter`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/api/legacy/adapter) | The `data` commands of `machine/mutate` and the fields of `StateEvent` and `LiveValuesEvent`, built from the schema's properties |
 
-Example, Laser V1: [`laser_v1.yaml`](https://github.com/qitechgmbh/control/blob/master/qitech_control/schemas/laser_v1.yaml) defines the config property `diameter.target`. The adapter maps the command `SetTargetDiameter` to it and reports it as `laser_state.target_diameter` in the `StateEvent`.
+Example, Laser V1: [`laser_v1.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/laser_v1.yaml) defines the config property `diameter.target`. The adapter maps the command `SetTargetDiameter` to it and reports it as `laser_state.target_diameter` in the `StateEvent`.
 
 | Schema | Machine |
 |---|---|
@@ -263,6 +253,6 @@ Example, Laser V1: [`laser_v1.yaml`](https://github.com/qitechgmbh/control/blob/
 | `aquapath_v1.yaml` | Aquapath V1 |
 | `laser_v1.yaml` | Laser V1 |
 
-The frontend validates events and commands with Zod schemas that are written by hand, for example [`laser1Namespace.ts`](https://github.com/qitechgmbh/control/blob/master/electron/src/machines/laser/laser1/laser1Namespace.ts). Nothing generates them, so a change in an adapter has to be made there too.
+The frontend validates events and commands with Zod schemas that are written by hand, for example [`laser1Namespace.ts`](https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/src/machines/laser/laser1/laser1Namespace.ts). Nothing generates them, so a change in an adapter has to be made there too.
 
 To reach the API from another computer, over HTTPS with Basic Auth, see [Networking-and-Remote-Access](Networking-and-Remote-Access).

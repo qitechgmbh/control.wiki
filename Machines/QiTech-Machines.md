@@ -20,7 +20,7 @@ The operator UI shows the product names below. The backend uses its own software
 | **Pelletizer V1**<br>Filament chopper | – | 1 / 15 | – | Not yet | – | [Video](https://youtu.be/O8YuS5hTkvQ?si=jSsUonc55LB66rOE) |
 | **Dryer V1**<br>Polymer dryer | – | 1 / 16 | – | Not yet | – | [Video](https://youtu.be/6hdmUUAdZp0?si=eKOW1WlgkqTpnfdS) |
 
-- **Supported**: *Yes* means the backend registers the machine type in [`qitech_control/src/main.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/main.rs) with its schema in [`qitech_control/schemas/`](https://github.com/qitechgmbh/control/tree/master/qitech_control/schemas). *Not yet* means there is no backend for it; a frontend slug means the UI still has its pages.
+- **Supported**: *Yes* means the backend registers the machine type in [`qitech_control/src/main.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/main.rs) with its schema in [`qitech_control/schemas/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/schemas). *Not yet* means there is no backend for it; a frontend slug means the UI still has its pages.
 - **XL Winder V1** is a Winder V2 with XL mode switched on in the winder settings, which raises the traverse limit to 385 mm.
 - **Laser V1** is a Modbus RTU device: assign its serial port once on Setup → Modbus.
 - The **Winder V2 (EL7031-0030 spool)** variant drives the spool motor through an EL7031-0030 stepper terminal instead of the EL7041-0052 of the regular Winder V2.
@@ -37,7 +37,7 @@ These machines are not controlled by QiTech Control.
 
 ## Machine IDs
 
-Every machine type has a vendor ID and a machine ID. The backend reads them from the schema's `identification` block, EtherCAT machines store them in the terminal EEPROM when they are assigned (see [Identification](Identification)), and the frontend registry [`electron/src/machines/properties.ts`](https://github.com/qitechgmbh/control/blob/master/electron/src/machines/properties.ts) uses them to pick the UI.
+Every machine type has a vendor ID and a machine ID. The backend reads them from the schema's `identification` block, EtherCAT machines store them in the terminal EEPROM when they are assigned (see [Identification](Identification)), and the frontend registry [`electron/src/machines/properties.ts`](https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/src/machines/properties.ts) uses them to pick the UI.
 
 ## Reserved machine IDs
 

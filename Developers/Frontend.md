@@ -1,4 +1,4 @@
-The operator UI is an Electron app with a React renderer in [`electron/`](https://github.com/qitechgmbh/control/tree/master/electron): every connected machine gets its own pages with live values, graphs, settings and presets.
+The operator UI is an Electron app with a React renderer in [`electron/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/electron): every connected machine gets its own pages with live values, graphs, settings and presets.
 
 <img width="500" alt="Tablet showing the Winder V2 control page" src="assets/frontend-winder-tablet.png" />
 
@@ -17,7 +17,7 @@ The operator UI is an Electron app with a React renderer in [`electron/`](https:
 
 ## Source layout
 
-All paths are relative to [`electron/src/`](https://github.com/qitechgmbh/control/tree/master/electron/src).
+All paths are relative to [`electron/src/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/electron/src).
 
 | Path | Contents |
 |---|---|
@@ -125,8 +125,8 @@ Each feature in `helpers/ipc/<feature>/` has three files: `<feature>-channels.ts
 
 ## GPU and memory
 
-- On the panel, the launcher `qitech-control-electron` from [`nixos/packages/electron.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/packages/electron.nix) starts Electron with `--enable-gpu --ignore-gpu-blocklist --enable-gpu-rasterization`, so Chromium renders on the GPU instead of falling back to software rendering, which makes graphs stutter. It also runs Electron with `nice -n -20`, `--no-sandbox` and `--single-instance`.
-- `hardware.graphics.enable = true` in [`nixos/os/configuration.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/os/configuration.nix) provides the GPU drivers.
+- On the panel, the launcher `qitech-control-electron` from [`nixos/packages/electron.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/packages/electron.nix) starts Electron with `--enable-gpu --ignore-gpu-blocklist --enable-gpu-rasterization`, so Chromium renders on the GPU instead of falling back to software rendering, which makes graphs stutter. It also runs Electron with `nice -n -20`, `--no-sandbox` and `--single-instance`.
+- `hardware.graphics.enable = true` in [`nixos/os/configuration.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/os/configuration.nix) provides the GPU drivers.
 - `main.ts` raises the renderer's V8 heap limit to 4 GB (`--max-old-space-size=4096`); `npm start` gives Node the same limit.
 - The GPU flags live in the Nix wrapper, not in `main.ts`: `npm start` on a development machine runs with Electron's defaults.
 - The NixOS image sets `QITECH_OS=true`, which opens the window in full screen.
@@ -151,4 +151,4 @@ CI runs `tsc`, build, tests, format, lint and SBOM on every pull request; see [C
 
 ## Adding a machine UI
 
-Copy [`machines/minimal_machines/BOILERPLATE_TEMPLATE/`](https://github.com/qitechgmbh/control/tree/master/electron/src/machines/minimal_machines/BOILERPLATE_TEMPLATE), mirror the backend's events as Zod schemas in the namespace file, register the machine in `machines/properties.ts` and add its routes to `routes/routes.tsx`. The step-by-step guide is [Adding-A-Machine](Adding-A-Machine).
+Copy [`machines/minimal_machines/BOILERPLATE_TEMPLATE/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/electron/src/machines/minimal_machines/BOILERPLATE_TEMPLATE), mirror the backend's events as Zod schemas in the namespace file, register the machine in `machines/properties.ts` and add its routes to `routes/routes.tsx`. The step-by-step guide is [Adding-A-Machine](Adding-A-Machine).

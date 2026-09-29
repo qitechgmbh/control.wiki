@@ -7,8 +7,8 @@ QiTech OS is a NixOS system built from the `nixos/` folder of the control reposi
 ```mermaid
 flowchart LR
   subgraph PANEL["Panel PC with QiTech OS"]
-    UI["<a href='https://github.com/qitechgmbh/control/blob/master/nixos/os/home.nix'>QiTech Control app</a><br/>Electron kiosk"]:::frontend
-    SRV["<a href='https://github.com/qitechgmbh/control/blob/master/nixos/modules/qitech.nix'>qitech-control-server</a><br/>systemd service"]:::control
+    UI["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/os/home.nix'>QiTech Control app</a><br/>Electron kiosk"]:::frontend
+    SRV["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/modules/qitech.nix'>qitech-control-server</a><br/>systemd service"]:::control
     NIC["EtherCAT port<br/>dedicated NIC"]:::hardware
     USB["USB port"]:::hardware
   end
@@ -25,20 +25,13 @@ flowchart LR
   classDef hardware fill:#f1f5f9,stroke:#475569,color:#0f172a
 ```
 
-**Source map**
-
-| Component | Code |
-|---|---|
-| QiTech Control app (autostart) | [`nixos/os/home.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/os/home.nix) |
-| `qitech-control-server` service | [`nixos/modules/qitech.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/modules/qitech.nix) |
-
 [Hardware setup](Hardware-Setup) covers the hardware side.
 
 ## Install from the ISO
 
 You need the panel PC, a keyboard, a USB drive of at least 4 GB and Wi-Fi with internet access. The installer erases the target drive.
 
-**1. Get the ISO.** The GitHub Actions workflow **Nix ISO** ([`.github/workflows/iso.yml`](https://github.com/qitechgmbh/control/blob/master/.github/workflows/iso.yml)) builds it on every push to `master`, every Monday and on demand. Download the `.iso` from the artifacts of the latest successful run (GitHub login required), or build it yourself on an x86_64 Linux machine with Nix:
+**1. Get the ISO.** The GitHub Actions workflow **Nix ISO** ([`.github/workflows/iso.yml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/.github/workflows/iso.yml)) builds it on every push to `master`, every Monday and on demand. Download the `.iso` from the artifacts of the latest successful run (GitHub login required), or build it yourself on an x86_64 Linux machine with Nix:
 
 ```bash
 ./nixos/nixos-build-iso.sh   # result/iso/*.iso
@@ -50,7 +43,7 @@ You need the panel PC, a keyboard, a USB drive of at least 4 GB and Wi-Fi with i
 
 **4. Connect to the internet.** The live system boots into the same desktop as an installed panel. Open the quick settings in the top-right corner and connect to Wi-Fi. Wired ports are left to EtherCAT (NetworkManager ignores all Ethernet devices), so Wi-Fi is the way in.
 
-**5. Run the installer.** The dock shows two QiTech icons: the app and, on the right, **Install QiTech Control**. Click the right one. A terminal opens and runs [`nixos/nixos-setup.sh`](https://github.com/qitechgmbh/control/blob/master/nixos/nixos-setup.sh):
+**5. Run the installer.** The dock shows two QiTech icons: the app and, on the right, **Install QiTech Control**. Click the right one. A terminal opens and runs [`nixos/nixos-setup.sh`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/nixos-setup.sh):
 
 1. It lists the drives. Type the number of the target drive and confirm with `y`.
 2. It partitions the drive (512 MiB EFI partition, the rest ext4) and generates the hardware configuration.
@@ -71,7 +64,7 @@ git checkout <tag>        # optional: the version to install
 ./nixos-install.sh
 ```
 
-[`nixos-install.sh`](https://github.com/qitechgmbh/control/blob/master/nixos-install.sh) records the git version, runs `sudo nixos-rebuild boot --flake .#nixos --impure` and reboots into the new system.
+[`nixos-install.sh`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos-install.sh) records the git version, runs `sudo nixos-rebuild boot --flake .#nixos --impure` and reboots into the new system.
 
 ## First boot
 
@@ -94,7 +87,7 @@ Updates run from the UI and need internet access.
 3. Under **Choose a Version**, pick one of the latest tags, **Show … more versions**, a branch (searchable) or a `master` commit. Versions older than the installed one are marked.
 4. Read the changelog and start the update.
 
-What happens then ([`update-listeners.ts`](https://github.com/qitechgmbh/control/blob/master/electron/src/helpers/ipc/update/update-listeners.ts)):
+What happens then ([`update-listeners.ts`](https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/src/helpers/ipc/update/update-listeners.ts)):
 
 1. The app clones the chosen version into `~/control` (`/home/qitech/control`), or fetches it into the existing clone.
 2. It runs `./nixos-install.sh` there, which builds the complete system (backend, app and OS) with `nixos-rebuild boot`. The panel compiles everything itself, so this takes a while.

@@ -4,13 +4,13 @@ These are the formatting rules the tooling enforces in the control repository an
 
 | Area | Rule | Source |
 |---|---|---|
-| Rust edition | 2024, `rust-version = "1.90"` for the whole workspace | [`Cargo.toml`](https://github.com/qitechgmbh/control/blob/master/Cargo.toml) |
-| Rust toolchain | `1.90.0` with `rustfmt`, `clippy`, `rust-analyzer` | [`rust-toolchain.toml`](https://github.com/qitechgmbh/control/blob/master/rust-toolchain.toml) |
-| Rust formatting | `cargo fmt`; CI runs `cargo fmt --check` | [`rustfmt.toml`](https://github.com/qitechgmbh/control/blob/master/rustfmt.toml), [`rust.yml`](https://github.com/qitechgmbh/control/blob/master/.github/workflows/rust.yml) |
-| TypeScript formatting | Prettier: double quotes, trailing commas, 2 spaces, semicolons, LF line endings; `prettier-plugin-tailwindcss` sorts Tailwind classes | [`electron/.prettierrc`](https://github.com/qitechgmbh/control/blob/master/electron/.prettierrc) |
-| TypeScript lint | ESLint with the JS, typescript-eslint and React recommended sets; `react-compiler/react-compiler` is an error, `no-unused-vars` a warning, `no-explicit-any` off; `src/components/ui/` is skipped | [`electron/eslint.config.mjs`](https://github.com/qitechgmbh/control/blob/master/electron/eslint.config.mjs) |
-| TypeScript compiler | `strict: true`; `@/` points to `electron/src/` | [`electron/tsconfig.json`](https://github.com/qitechgmbh/control/blob/master/electron/tsconfig.json) |
-| Nix formatting | `nix fmt` | [`nix.yml`](https://github.com/qitechgmbh/control/blob/master/.github/workflows/nix.yml) |
+| Rust edition | 2024, `rust-version = "1.90"` for the whole workspace | [`Cargo.toml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/Cargo.toml) |
+| Rust toolchain | `1.90.0` with `rustfmt`, `clippy`, `rust-analyzer` | [`rust-toolchain.toml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/rust-toolchain.toml) |
+| Rust formatting | `cargo fmt`; CI runs `cargo fmt --check` | [`rustfmt.toml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/rustfmt.toml), [`rust.yml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/.github/workflows/rust.yml) |
+| TypeScript formatting | Prettier: double quotes, trailing commas, 2 spaces, semicolons, LF line endings; `prettier-plugin-tailwindcss` sorts Tailwind classes | [`electron/.prettierrc`](https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/.prettierrc) |
+| TypeScript lint | ESLint with the JS, typescript-eslint and React recommended sets; `react-compiler/react-compiler` is an error, `no-unused-vars` a warning, `no-explicit-any` off; `src/components/ui/` is skipped | [`electron/eslint.config.mjs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/eslint.config.mjs) |
+| TypeScript compiler | `strict: true`; `@/` points to `electron/src/` | [`electron/tsconfig.json`](https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/tsconfig.json) |
+| Nix formatting | `nix fmt` | [`nix.yml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/.github/workflows/nix.yml) |
 
 The pre-commit hook runs the same checks on staged files; see [Contributing](Contributing).
 
@@ -83,7 +83,7 @@ The schema declares the unit a value is exposed in, for example `diameter: !mill
 - No blocking: no sleeps, file or network I/O, `.await` or locks that can wait. Talk to slow devices through non-blocking calls, as `LaserV1` does with `handle_response()` and `send_next_request()`.
 - No allocation-heavy work: prepare buffers, lookups and strings in `build`, not every cycle.
 - Use `dt` for timing, for example `self.request_timer.saturating_sub(dt)` in `LaserV1`.
-- Put control logic into controllers that `act` calls, so it stays testable. The extruder's `act` calls `ScrewSpeedController::update()`; reusable controllers live in [`qitech_control_core/src/controllers`](https://github.com/qitechgmbh/control/tree/master/qitech_control_core/src/controllers).
+- Put control logic into controllers that `act` calls, so it stays testable. The extruder's `act` calls `ScrewSpeedController::update()`; reusable controllers live in [`qitech_control_core/src/controllers`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control_core/src/controllers).
 
 ### Errors in `act`
 
@@ -105,7 +105,7 @@ Helpers return `Result<_, ActErrorKind>` and `act` decides the impact, as the wi
 
 ### Doc comments
 
-Put `///` comments on public items: a one-line summary, the details, then `# Parameters`, `# Returns`, `# Errors`, `# Panics` and `# Example` (marked ` ```ignore `) where they apply. Use `//!` for module overviews. [`qitech_control_core/src/controllers`](https://github.com/qitechgmbh/control/tree/master/qitech_control_core/src/controllers) is the model, for example `second_degree_motion/jerk_speed_controller.rs` and `pid_autotuner.rs`. In machine code, explain why a value is what it is:
+Put `///` comments on public items: a one-line summary, the details, then `# Parameters`, `# Returns`, `# Errors`, `# Panics` and `# Example` (marked ` ```ignore `) where they apply. Use `//!` for module overviews. [`qitech_control_core/src/controllers`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control_core/src/controllers) is the model, for example `second_degree_motion/jerk_speed_controller.rs` and `pid_autotuner.rs`. In machine code, explain why a value is what it is:
 
 ```rust
 /// ~3 round trips at the device actor's 2s request timeout, so roughly 6s of silence.

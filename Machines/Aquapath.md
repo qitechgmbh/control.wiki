@@ -22,7 +22,7 @@ One EtherCAT stack, identified as described in [Identification](Identification#e
 | 2 | EL4002 (2 × 0–10 V analog out) | AO1 left fan, AO2 right fan | Fan speed setpoint |
 | 3 | EL3024 (4 × 4–20 mA analog in) | AI1 left flow, AI2 left temperature, AI3 right flow, AI4 right temperature | AS006 flow/temperature probes |
 
-The Setup UI accepts these revisions for the roles: EK1100 `0x120000`, EL2008 `0x110000` or `0x120000`, EL4002 `0x140000`, EL3024 `0x130000`. The machine enables distributed-clock SYNC0 on the EL2008 and the EL3024; if that fails, the build fails with `Failed to set sync0 for el2008` (or `el3024`).
+The Setup UI accepts these revisions for the roles: EK1100 `0x120000`, EL2008 `0x110000` or `0x120000`, EL4002 `0x140000`, EL3024 `0x130000`.
 
 The AS006 converts 4–20 mA like this ([`as006.rs`](https://github.com/qitechgmbh/qitech_lib/blob/main/ethercat_hal/src/io/as006.rs)):
 
@@ -41,34 +41,26 @@ Each reservoir runs the same controller. The rule it exists to enforce: **never 
 
 ```mermaid
 flowchart LR
-  TS["AS006 temperature<br/>EL3024"]:::hardware
-  D["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/mod.rs'>Demand</a><br/>error =<br/>target - actual"]:::control
-  PID["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control_core/src/controllers/pid.rs'>PID controller</a>"]:::control
-  H["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/heater.rs'>Heater</a><br/>duty in a<br/>12 s PWM window"]:::control
-  C["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/cooling.rs'>Cooling</a><br/>fan ramp<br/>Low, Ramp, Max"]:::control
-  FS["AS006 flow<br/>EL3024"]:::hardware
-  P["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/pump.rs'>Pump controller</a><br/>priming, low-flow trip,<br/>after-run"]:::control
-  PR["Pump relay<br/>EL2008"]:::hardware
-  F1["Flow present<br/>at least 0.2 l/min,<br/>pump on"]:::control
-  F2["Flow proven<br/>present for the<br/>settle duration"]:::control
-  DR["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/io.rs'>Dwell relays</a><br/>5 s minimum<br/>on and off"]:::control
-  HR["Heating relay<br/>EL2008"]:::hardware
-  CR["Cooling relay EL2008<br/>fan speed EL4002"]:::hardware
-
-  TS --> D
-  D -- "Heat" --> H
-  D -- "Cool" --> C
-  PID --> H
-  FS --> P
-  P --> PR
-  P --> F1
-  P --> F2
-  F2 -- "allows heating" --> H
-  F1 -- "allows cooling" --> C
-  H --> DR
-  C --> DR
-  DR --> HR
-  DR --> CR
+  subgraph TEMP["Temperature"]
+    TS["AS006 temperature<br/>EL3024"]:::hardware
+    D["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/mod.rs'>Demand</a><br/>target vs. actual"]:::control
+    H["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/heater.rs'>Heater</a><br/><a href='https://github.com/qitechgmbh/control/blob/master/qitech_control_core/src/controllers/pid.rs'>PID</a> duty, 12 s PWM<br/>only with proven flow"]:::control
+    C["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/cooling.rs'>Cooling</a><br/>fan ramp: Low, Ramp, Max<br/>only with flow"]:::control
+    HR["Heating relay EL2008"]:::hardware
+    CR["Cooling relay EL2008<br/>fan speed EL4002"]:::hardware
+    TS --> D
+    D -- "too cold" --> H
+    D -- "too warm" --> C
+    H --> HR
+    C --> CR
+  end
+  subgraph FLOW["Flow"]
+    FS["AS006 flow<br/>EL3024"]:::hardware
+    P["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/pump.rs'>Pump controller</a><br/>priming, low-flow trip,<br/>after-run"]:::control
+    PR["Pump relay EL2008"]:::hardware
+    FS --> P --> PR
+  end
+  FLOW -- "flow state" --> TEMP
 
   classDef frontend fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
   classDef control fill:#dcfce7,stroke:#15803d,color:#14532d
@@ -77,35 +69,9 @@ flowchart LR
   classDef hardware fill:#f1f5f9,stroke:#475569,color:#0f172a
 ```
 
-**Source map**
-
-| Component | Code |
-|---|---|
-| Pump controller | [`controller/pump.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/pump.rs) |
-| Demand, interlocks, hard limits | [`controller/mod.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/mod.rs) |
-| PID controller | [`qitech_control_core/src/controllers/pid.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control_core/src/controllers/pid.rs) |
-| Heater | [`controller/heater.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/heater.rs) |
-| Cooling | [`controller/cooling.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/cooling.rs) |
-| Dwell relays, fan output, AS006 inputs | [`controller/io.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/io.rs) |
-| AS006 conversion | [`ethercat_hal/src/io/as006.rs`](https://github.com/qitechgmbh/qitech_lib/blob/main/ethercat_hal/src/io/as006.rs) |
-
-### The act loop
-
-The runtime calls `AquapathV1::act` every cycle ([`act.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/act.rs); see [Architecture](Architecture#threads-and-real-time)). One call does this:
-
-1. For the left, then the right reservoir, `Controller::update`:
-   1. Checks whether the heater is on or was on within the settle duration ("recently active"). The pump needs this before it acts on a stop request.
-   2. Updates the pump: reads the flow, checks the low-flow trip, starts or clears the after-run, switches the pump relay, and starts or clears the "flow proven" timer.
-   3. Reads the temperature and enforces the hard limits: below 10 °C the cooling is cut, above 80 °C the heater is cut.
-   4. Advances the PID and the PWM window. This runs every cycle, whatever the demand.
-   5. Applies the flow interlock: if heating isn't allowed or the flow isn't proven, the heater is cut immediately, ignoring the relay dwell.
-   6. Acts on the demand: **Heat** requests cooling off and drives the heater; **Cool** requests the heater off and drives the fan (only with flow present); **Hold** requests both off and resets the PID.
-2. Sends every pending notice (control reset, low-flow pump stop) as a `notice_event`.
-3. Publishes the measurements and state of both reservoirs, then `mode_state.mode`.
-
 ## Controllers
 
-Defaults marked *fixed* are constants in [`controller/config.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/config.rs) and can't be changed at runtime. The other parameters are config properties (see [API](#api)). Config writes outside the listed range are rejected; the controller additionally clamps some values, as noted.
+Defaults marked *fixed* are constants in [`controller/config.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/config.rs) and can't be changed at runtime. The other parameters are config properties. Config writes outside the listed range are rejected; the controller additionally clamps some values, as noted.
 
 ### Reservoir controller
 
@@ -216,158 +182,3 @@ When cooling stops, the fan is set to 0 and the mode becomes empty (`null`).
 | `flow_valid_since` | Pump | Flow present with the pump on | Flow proven after the settle duration |
 | `cooldown` | Pump | Request withdrawn while the heater is recently active | After-run for the settle duration |
 | `last_active` | Heater | Every cycle the heater is on | "Recently active" check for the after-run |
-
-## States and modes
-
-The machine has two modes (`AquapathV1Mode`), switched by commands. It starts in Standby after every backend start.
-
-| Mode | Effect on both reservoirs |
-|---|---|
-| Standby | Cooling is cut and disallowed, heating is disallowed, the pump request is cleared (an after-run may follow). Thermal safety settings can be changed. |
-| Auto | Heating, cooling and the pump are allowed. The pump still has to be switched on per side. |
-
-Within Auto, each reservoir moves between the demand states. The heating and cooling actuators only follow when the flow conditions are met.
-
-```mermaid
-stateDiagram-v2
-  [*] --> Standby
-  Standby --> Auto: state.set_auto
-  Auto --> Standby: state.set_standby
-  state Auto {
-    [*] --> Hold
-    Hold --> Heat: below target minus heating tolerance
-    Hold --> Cool: above target plus cooling tolerance
-    Heat --> Hold: within both tolerances
-    Cool --> Hold: within both tolerances
-    Heat --> Cool: above target plus cooling tolerance
-    Cool --> Heat: below target minus heating tolerance
-  }
-```
-
-The pump and flow states of one reservoir:
-
-```mermaid
-stateDiagram-v2
-  state "No flow" as NoFlow
-  state "Flow settling" as Settling
-  state "Flow proven" as Proven
-  state "After-run" as AfterRun
-  [*] --> Off
-  Off --> Running: pump On and pump allowed
-  state Running {
-    [*] --> NoFlow
-    NoFlow --> Settling: flow at least 0.2 l/min
-    Settling --> Proven: flow held for the settle duration
-    Settling --> NoFlow: flow lost
-    Proven --> NoFlow: flow lost
-  }
-  Running --> AfterRun: request withdrawn, heater recently active
-  Running --> Off: request withdrawn, heater not recently active
-  AfterRun --> Off: settle duration elapsed
-  AfterRun --> Running: pump On again
-```
-
-The request is withdrawn by *Pump Off*, by Standby, or by the low-flow trip (no flow for 5 s once the first 15 s after start have passed). Heating is only possible in *Flow proven*; cooling in *Flow settling* and *Flow proven*.
-
-The cooling mode (`<side>_cooling_mode`) is `Low`, `Ramp`, `Max`, or `null` while the fan is off.
-
-## API
-
-The machine is controlled through the generic mechanism described in [API](API). The resources come from the schema; the frontend talks to them through the aquapath legacy adapter ([`aquapath_v1.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/legacy/adapter/aquapath_v1.rs)).
-
-### Schema resources
-
-| Kind | Path | Type | Notes |
-|---|---|---|---|
-| Config | `<side>_target_temperature` | float, °C | Default 25, 0–80 |
-| Config | `ambient_temperature_calibration` | float, °C | Default 22 |
-| Config | `<side>_fan_max_revolutions` | float, % | Default 100, 0–100 |
-| Config | `<side>_tolerance_config.heating` / `.cooling` | float, °C | Defaults 0.4 / 0.8 |
-| Config | `<side>_pid_config.kp` / `.ki` / `.kd` | float | Defaults 0.16 / 0.02 / 0.0 |
-| Config | `<side>_thermal_flow_settle_duration` | float, s | Default 0 (see [Pump](#pump)), 0–30 |
-| Config | `<side>_pump_cooldown_min_temperature` | float, °C | Default 32, 10–80 |
-| State | `mode_state.mode` | enum | `Standby` or `Auto` |
-| State | `<side>_should_flow` | bool | Pump requested |
-| State | `<side>_heating` | bool | Heating relay closed |
-| State | `<side>_cooling_mode` | nullable enum | `Low`, `Ramp`, `Max` or `null` |
-| State | `<side>_heating_startup_wait_active` | bool | Waiting for proven flow before heating |
-| State | `<side>_pump_cooldown_active` | bool | Pump after-run running |
-| State | `<side>_thermal_safety_state.thermal_delay` | float, s | Settle duration in effect |
-| State | `<side>_thermal_safety_state.cooldown_min_temperature` | float, °C | Pump cooldown min temperature in effect |
-| Measurement | `<side>_flow` | float, l/min | |
-| Measurement | `<side>_temperature` | float, °C | |
-| Measurement | `<side>_revolutions` | float, % | Current fan value |
-| Measurement | `<side>_power` | float, W | 700 or 0 |
-| Measurement | `<side>_total_energy` | float, Wh | Since backend start |
-| Measurement | `<side>_pump_cooldown_remaining` | float, s | 0 when idle |
-| Measurement | `<side>_heating_startup_wait_remaining` | float, s | Full settle duration when idle |
-| Command | `state.set_standby`, `state.set_auto` | – | Switch the mode |
-| Command | `pump.start_<side>_pump`, `pump.stop_<side>_pump` | – | Request or withdraw flow |
-| Event | `notice_event` | `title`, `message` | Control resets and low-flow pump stops |
-
-The notice titles are `<Left/Right> Reservoir: Thermal Control Reset` (with the reason: target temperature, heating tolerance, cooling tolerance, PID settings or pump command changed) and `<Left/Right> Reservoir: Pump Turned Off`.
-
-### Legacy adapter
-
-The UI sends mutations to `POST /api/v1/machine/mutate` (see [API](API#rest-api)). The adapter maps them like this:
-
-| Mutation | Becomes |
-|---|---|
-| `SetAquaPathMode` (`"Standby"` / `"Auto"`) | Command `state.set_standby` / `state.set_auto` |
-| `SetLeftTemperature`, `SetRightTemperature` | Config `<side>_target_temperature` |
-| `SetLeftFlow`, `SetRightFlow` (`true` / `false`) | Command `pump.start_<side>_pump` / `pump.stop_<side>_pump` |
-| `SetLeftRevolutions`, `SetRightRevolutions` | Config `<side>_fan_max_revolutions` |
-| `SetLeftHeatingTolerance`, `SetRightHeatingTolerance` | Config `<side>_tolerance_config.heating` |
-| `SetLeftCoolingTolerance`, `SetRightCoolingTolerance` | Config `<side>_tolerance_config.cooling` |
-| `SetLeftPidKp` … `SetRightPidKd` | Config `<side>_pid_config.kp` / `.ki` / `.kd` |
-| `SetLeftThermalFlowSettleDuration`, `SetRightThermalFlowSettleDuration` | Config `<side>_thermal_flow_settle_duration` |
-| `SetLeftPumpCooldownMinTemperature`, `SetRightPumpCooldownMinTemperature` | Config `<side>_pump_cooldown_min_temperature` |
-| `SetAmbientTemperatureCalibration` | Config `ambient_temperature_calibration` |
-
-Example body:
-
-```json
-{
-  "machine_identification_unique": {
-    "machine_identification": { "vendor": 1, "machine": 9 },
-    "serial": 1
-  },
-  "data": { "SetLeftTemperature": 30.0 }
-}
-```
-
-On the machine's Socket.IO namespace `/machine/1/9/<serial>` (see [API](API#socketio)) the adapter emits:
-
-- **`StateEvent`**: `is_default_state`, `mode_state.mode`, `ambient_temperature_calibration`, and per side (`left`, `right`) `flow_states` (`flow`, `should_flow`), `temperature_states` (`temperature`, `target_temperature`), `fan_states` (`revolutions`, `max_revolutions`), `cooling_mode_states` (`mode`), `tolerance_states` (`heating`, `cooling`), `pid_states` (`kp`, `ki`, `kd`) and `thermal_safety_states` (`thermal_delay`, `cooldown_min_temperature`). `target_temperature` and `max_revolutions` are the config values.
-- **`LiveValuesEvent`**: the measurements above, plus `<side>_heating`, `<side>_heating_startup_wait_active`, `<side>_pump_cooldown_active` and `<side>_cooling_mode`.
-
-Neither event is emitted until every property it contains is registered, so a partial payload never goes out.
-
-## Limitations and troubleshooting
-
-- **Heater doesn't come on.** Heating needs Auto, the pump switched on, at least 0.2 l/min of flow, and that flow held for the thermal safety delay (10 s by default). While the Control tab shows *Thermal Delay*, the loop is waiting for proven flow.
-- **Pump switches itself off.** The flow stayed below 0.2 l/min for 5 s after the 15 s priming time. Check the water level, the pump and the flow probe. A flow of exactly 0 l/min can also mean an AS006 wiring fault.
-- **Temperature reads 0 °C.** The EL3024 reports a wiring error or the reading can't be converted; errors read as 0. With working flow, a reading of 0 °C looks like a large heating demand, so check the temperature probe first.
-- **Pump keeps running after Off or Standby.** That's the after-run: the heater was on within the settle duration, so the pump circulates for that long (shown as *Thermal Delay*).
-- **Pump switch shows On but the pump doesn't run.** The pump is only allowed after the machine has been in Auto once since the backend started. After that, the pump can also be run in Standby (heating and cooling stay off).
-- **Target can't be set lower.** The minimum target is the ambient calibration (at least 10 °C). Lower the ambient calibration on the Config tab if the room is really cooler.
-- **Thermal safety settings are greyed out.** They can only be changed in Standby. Writes made in Auto (for example through the API) are stored but not applied.
-- **No notices appear.** The frontend shows `NoticeEvent` messages as toasts, but the legacy Socket.IO namespace doesn't forward machine events, so the *Thermal Control Reset* and *Pump Turned Off* notices don't reach the UI. A low-flow trip is still visible because the pump switch falls back to Off.
-- **Settings are back to default after a restart.** Config values are held in memory; the backend doesn't save them.
-- **Cooling doesn't start.** Cooling needs Auto and flow present (pump on, at least 0.2 l/min). It also waits for the 5 s relay dwell after the last switch.
-
-## Source map
-
-| Component | Code |
-|---|---|
-| Machine, mode, notices | [`aquapath/mod.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/mod.rs) |
-| Hardware build, port map, commands | [`aquapath/new.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/new.rs) |
-| Act loop | [`aquapath/act.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/act.rs) |
-| Config and command handlers | [`aquapath/api.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/api.rs) |
-| Reservoir: config, state, measurements per side | [`aquapath/reservoir.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/reservoir.rs) |
-| Controller | [`aquapath/controller/`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/machines/aquapath/controller) |
-| PID | [`qitech_control_core/src/controllers/pid.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control_core/src/controllers/pid.rs) |
-| AS006 conversion | [`ethercat_hal/src/io/as006.rs`](https://github.com/qitechgmbh/qitech_lib/blob/main/ethercat_hal/src/io/as006.rs) |
-| Schema | [`schemas/aquapath_v1.yaml`](https://github.com/qitechgmbh/control/blob/master/qitech_control/schemas/aquapath_v1.yaml) |
-| Legacy adapter | [`api/legacy/adapter/aquapath_v1.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/legacy/adapter/aquapath_v1.rs) |
-| Frontend | [`electron/src/machines/aquapath/aquapath1/`](https://github.com/qitechgmbh/control/tree/master/electron/src/machines/aquapath/aquapath1) |

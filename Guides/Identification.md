@@ -13,7 +13,7 @@ The types live in [`qitech_framework_core/src/ident.rs`](https://github.com/qite
 
 ## Machine IDs
 
-The assignment dialogs list machine types from [`electron/src/machines/properties.ts`](https://github.com/qitechgmbh/control/blob/master/electron/src/machines/properties.ts). These are the types the 4.0 backend builds:
+The assignment dialogs list machine types from [`electron/src/machines/properties.ts`](https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/src/machines/properties.ts). These are the types the 4.0 backend builds:
 
 | Machine | Dropdown entry | Machine ID | Backend type | Connected via |
 |---|---|---|---|---|
@@ -59,7 +59,7 @@ flowchart TB
         direction LR
         Group["<a href='https://github.com/qitechgmbh/qitech_framework/blob/main/qitech_framework/src/runtime/ethercat.rs'>Group by vendor,<br/>machine, serial</a>"]:::framework
         Reg["<a href='https://github.com/qitechgmbh/qitech_framework/blob/main/qitech_framework/src/runtime/init.rs'>Look up the<br/>machine type</a>"]:::framework
-        Roles["<a href='https://github.com/qitechgmbh/control/tree/master/qitech_control/src/machines'>Pick terminals<br/>by role</a>"]:::control
+        Roles["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines'>Pick terminals<br/>by role</a>"]:::control
         Op["Bus to Op,<br/>machine runs"]:::framework
         Group --> Reg --> Roles --> Op
     end
@@ -72,17 +72,6 @@ flowchart TB
     classDef hardware fill:#f1f5f9,stroke:#475569,color:#0f172a
 ```
 
-**Source map**
-
-| Component | Code |
-|---|---|
-| Interface discovery, PreOp, grouping | [`qitech_framework/src/runtime/ethercat.rs`](https://github.com/qitechgmbh/qitech_framework/blob/main/qitech_framework/src/runtime/ethercat.rs) |
-| Terminal drivers | [`ethercat_hal/src/devices`](https://github.com/qitechgmbh/qitech_lib/tree/main/ethercat_hal/src/devices) |
-| EEPROM read and write | [`ethercat_hal/src/machine_ident_read.rs`](https://github.com/qitechgmbh/qitech_lib/blob/main/ethercat_hal/src/machine_ident_read.rs) |
-| Machine type lookup and build | [`qitech_framework/src/runtime/init.rs`](https://github.com/qitechgmbh/qitech_framework/blob/main/qitech_framework/src/runtime/init.rs) |
-| Machine implementations | [`qitech_control/src/machines`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/machines) |
-| Terminal lookup by role, used by the machine code | [`qitech_framework/src/machine/build/hardware.rs`](https://github.com/qitechgmbh/qitech_framework/blob/main/qitech_framework/src/machine/build/hardware.rs) |
-
 1. The framework uses the first Ethernet interface with a link that answers an EtherCAT test frame (it retries every 2 s) and switches the bus to PreOp.
 2. Terminals without a driver are logged (`no EtherCAT device implementation`) and ignored.
 3. It reads the four identity words from every terminal and groups terminals with the same vendor, machine and serial into one candidate machine.
@@ -94,7 +83,7 @@ Identities are read only at start-up, so every change needs a backend restart.
 
 ### Roles
 
-The roles of a machine type and the terminals allowed for each role are defined in `device_roles` in [`properties.ts`](https://github.com/qitechgmbh/control/blob/master/electron/src/machines/properties.ts), and the machine code in [`qitech_control/src/machines`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/machines) looks its terminals up by the same numbers. Example, Winder V2:
+The roles of a machine type and the terminals allowed for each role are defined in `device_roles` in [`properties.ts`](https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/src/machines/properties.ts), and the machine code in [`qitech_control/src/machines`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines) looks its terminals up by the same numbers. Example, Winder V2:
 
 | Role | Label |
 |---|---|
@@ -135,7 +124,7 @@ The new assignment replaces the entry with the same `device_address` (the termin
 
 ## Modbus devices
 
-Modbus RTU devices, currently only the laser ([Laser-DRE](Laser-DRE)), have no identity EEPROM. The panel stores which USB serial port belongs to which machine instead ([`qitech_control/src/modbus/assignments.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/modbus/assignments.rs)).
+Modbus RTU devices, currently only the laser ([Laser-DRE](Laser-DRE)), have no identity EEPROM. The panel stores which USB serial port belongs to which machine instead ([`qitech_control/src/modbus/assignments.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/modbus/assignments.rs)).
 
 1. Connect the USB serial adapter to the panel.
 2. Open **Setup → Modbus**. The **USB Serial Ports** table lists every port. Press **Rescan ports** if the adapter isn't shown yet.

@@ -13,11 +13,11 @@ Control is the top of a three-layer stack:
 
 ```mermaid
 flowchart TB
-  UI["<a href='https://github.com/qitechgmbh/control/tree/master/electron'>Operator UI</a><br/>Electron + React"]:::frontend
+  UI["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/electron'>Operator UI</a><br/>Electron + React"]:::frontend
 
   subgraph sg_control["control"]
-    API["<a href='https://github.com/qitechgmbh/control/tree/master/qitech_control/src/api'>API</a><br/>REST + Socket.IO"]:::control
-    MACH["<a href='https://github.com/qitechgmbh/control/tree/master/qitech_control/src/machines'>Machines</a> + <a href='https://github.com/qitechgmbh/control/tree/master/qitech_control_core'>controllers</a><br/>Winder, Extruder, Aquapath, Laser"]:::control
+    API["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/api'>API</a><br/>REST + Socket.IO"]:::control
+    MACH["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines'>Machines</a> + <a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control_core'>controllers</a><br/>Winder, Extruder, Aquapath, Laser"]:::control
   end
 
   subgraph sg_framework["qitech_framework"]
@@ -55,19 +55,6 @@ flowchart TB
   style sg_lib fill:none,stroke:#6d28d9,stroke-width:2px
   style sg_hw fill:none,stroke:#475569,stroke-width:2px
 ```
-
-**Source map**
-
-| Component | Code |
-|---|---|
-| Operator UI | [electron/](https://github.com/qitechgmbh/control/tree/master/electron) |
-| API (REST + Socket.IO) | [qitech_control/src/api](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/api) |
-| Machines | [qitech_control/src/machines](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/machines) |
-| Controllers (PID, heating, motion) | [qitech_control_core](https://github.com/qitechgmbh/control/tree/master/qitech_control_core) |
-| Hub | [qitech_framework_hub](https://github.com/qitechgmbh/qitech_framework/tree/main/qitech_framework_hub) |
-| Runtime | [qitech_framework/src/runtime](https://github.com/qitechgmbh/qitech_framework/tree/main/qitech_framework/src/runtime) |
-| EtherCAT, drivers, IO | [ethercat_hal](https://github.com/qitechgmbh/qitech_lib/tree/main/ethercat_hal) |
-| Modbus | [modbus](https://github.com/qitechgmbh/qitech_lib/tree/main/modbus) |
 
 The runtime steps every machine once per cycle and exchanges process data with the hardware. The API, the live-data feed and the UI run on a separate async side, which talks to the runtime only through messages. A slow client or network therefore never stalls the machine cycle. See [Architecture](Architecture) for the details.
 

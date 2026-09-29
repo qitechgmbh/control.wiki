@@ -31,7 +31,7 @@ A wrong port or a broken link stops the whole line, see [Troubleshooting](Troubl
 
 ## How control finds the hardware
 
-1. **Interfaces up.** At startup the backend sets every `en*`/`eth*` interface up ([`interface.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control_core/src/interface.rs)).
+1. **Interfaces up.** At startup the backend sets every `en*`/`eth*` interface up ([`interface.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control_core/src/interface.rs)).
 2. **Interface discovery.** The runtime sends an EtherCAT test frame on every wired interface that has a link and takes the first one that answers ([`interface_discovery.rs`](https://github.com/qitechgmbh/qitech_lib/blob/main/ethercat_hal/src/interface_discovery.rs)). If none answers, it retries every 2 s. You don't configure the port.
 3. **Terminal drivers.** The EtherCAT master reads each terminal's identity (vendor, product code, revision) from its EEPROM and picks the matching driver.
 4. **Machines.** Each terminal also carries a machine identification (machine type, serial number and role) in its EEPROM. Terminals with the same machine and serial form one machine instance, see [Identification](Identification#ethercat-terminals).

@@ -12,11 +12,11 @@ Presets let an operator save a machine's settings under a name, apply them later
 | Operator actions | Save the current settings as a new preset, apply, overwrite with the current settings, delete, export to `<name>.preset.json`, import from a file. Import rejects presets of another machine type. |
 | Active marker | A preset is marked active when its data equals the current state. |
 
-The code is split into the UI in [`electron/src/components/preset/`](https://github.com/qitechgmbh/control/tree/master/electron/src/components/preset) (`PresetsPage`, cards, dialogs, preview table) and the logic in [`electron/src/lib/preset/`](https://github.com/qitechgmbh/control/tree/master/electron/src/lib/preset) (`preset.ts`, `presetStore.ts`, `usePresets.ts`).
+The code is split into the UI in [`electron/src/components/preset/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/electron/src/components/preset) (`PresetsPage`, cards, dialogs, preview table) and the logic in [`electron/src/lib/preset/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/electron/src/lib/preset) (`preset.ts`, `presetStore.ts`, `usePresets.ts`).
 
 ## Add presets to a machine UI
 
-A machine gets presets through one page component that renders `PresetsPage`. The steps below follow [`Laser1PresetsPage.tsx`](https://github.com/qitechgmbh/control/blob/master/electron/src/machines/laser/laser1/Laser1PresetsPage.tsx); the winder and extruder pages work the same way.
+A machine gets presets through one page component that renders `PresetsPage`. The steps below follow [`Laser1PresetsPage.tsx`](https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/src/machines/laser/laser1/Laser1PresetsPage.tsx); the winder and extruder pages work the same way.
 
 ### 1. Define the preset data
 

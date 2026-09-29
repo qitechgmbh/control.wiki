@@ -13,9 +13,9 @@ Both extruders use the same inverter driver. For the extruder software as a whol
 flowchart TB
     subgraph SW["QiTech Control, extruder act loop"]
         direction LR
-        SSC["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/extruder1/screw_speed_controller.rs'>ScrewSpeedController</a>"]:::control
-        CS80["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/extruder1/mitsubishi_cs80/mod.rs'>MitsubishiCS80</a><br/>requests, priorities"]:::control
-        MSI["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/modbus/modbus_serial_interface.rs'>ModbusSerialInterface</a><br/>RTU framing, timing"]:::control
+        SSC["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/extruder1/screw_speed_controller.rs'>ScrewSpeedController</a>"]:::control
+        CS80["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/extruder1/mitsubishi_cs80/mod.rs'>MitsubishiCS80</a><br/>requests, priorities"]:::control
+        MSI["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/modbus/modbus_serial_interface.rs'>ModbusSerialInterface</a><br/>RTU framing, timing"]:::control
         EL["<a href='https://github.com/qitechgmbh/qitech_lib/blob/main/ethercat_hal/src/devices/beckhoff_modules/el6021.rs'>EL6021 driver</a>"]:::lib
         SSC -- "start, stop, Hz" --> CS80
         CS80 --> MSI
@@ -37,16 +37,7 @@ flowchart TB
     classDef hardware fill:#f1f5f9,stroke:#475569,color:#0f172a
 ```
 
-**Source map**
-
-| Component | Code |
-|---|---|
-| ScrewSpeedController | [screw_speed_controller.rs](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/extruder1/screw_speed_controller.rs) |
-| MitsubishiCS80 | [mitsubishi_cs80/mod.rs](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/extruder1/mitsubishi_cs80/mod.rs) |
-| ModbusSerialInterface | [modbus_serial_interface.rs](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/modbus/modbus_serial_interface.rs) |
-| EL6021 driver | [el6021.rs](https://github.com/qitechgmbh/qitech_lib/blob/main/ethercat_hal/src/devices/beckhoff_modules/el6021.rs) |
-
-- The Modbus RTU framing is QiTech Control's own ([modbus/](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/modbus)). It runs synchronously inside the extruder's `act` loop and exchanges bytes through the EL6021's process data. The async Modbus client in qitech_lib (used for host serial ports) is not involved.
+- The Modbus RTU framing is QiTech Control's own ([modbus/](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/modbus)). It runs synchronously inside the extruder's `act` loop and exchanges bytes through the EL6021's process data. The async Modbus client in qitech_lib (used for host serial ports) is not involved.
 - When the machine is built, the software writes the EL6021's CoE configuration: RS-485 half duplex, 19200 baud, 8E1, RTS on, transfer-rate optimisation on, standard 22-byte process data.
 - As soon as the serial link is up, the software sends an inverter reset. After that, every `act` cycle queues a status read and a motor-status read; start, stop and frequency writes are queued when the screw controller asks for them.
 
@@ -170,13 +161,3 @@ Work through these in order:
 8. **Link stalled:** if the inverter stopped answering (cable unplugged, inverter switched off), the software keeps waiting for the missing reply and does not re-establish the link, so **Reset Inverter** cannot get through either. After fixing the cause, restart QiTech Control; it resets the inverter when the link comes up.
 
 For EtherCAT problems (no terminals found) see [Troubleshooting](Troubleshooting).
-
-## Source map
-
-| Component | Code |
-|---|---|
-| Inverter driver (registers, requests, status bits) | [mitsubishi_cs80/mod.rs](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/extruder1/mitsubishi_cs80/mod.rs) |
-| Modbus RTU framing, CRC, timing | [modbus/](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/modbus) |
-| Screw speed and pressure control | [screw_speed_controller.rs](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/extruder1/screw_speed_controller.rs) |
-| EL6021 setup, motor poles, gearbox | [build.rs](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/extruder1/build.rs) |
-| EL6021 terminal driver | [el6021.rs](https://github.com/qitechgmbh/qitech_lib/blob/main/ethercat_hal/src/devices/beckhoff_modules/el6021.rs) |

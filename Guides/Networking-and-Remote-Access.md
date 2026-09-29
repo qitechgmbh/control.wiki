@@ -10,15 +10,15 @@ How the panel is connected to networks, and how another computer reaches the mac
 | TCP 3001 | The backend's REST and Socket.IO port. It listens on all interfaces, but the firewall blocks it, so only the panel itself reaches it. |
 | UDP 53, 67, 69 | Open in the firewall (DNS, DHCP, TFTP). The panel's configuration sets up no service for them. |
 
-The settings are in [`nixos/os/configuration.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/os/configuration.nix); see [NixOS](NixOS).
+The settings are in [`nixos/os/configuration.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/os/configuration.nix); see [NixOS](NixOS).
 
 ```mermaid
 flowchart LR
     PC["Computer in the<br/>company network"]:::hardware
-    WiFi["Wi-Fi, NetworkManager"]:::hardware
-    Caddy["Caddy on :443<br/>HTTPS and Basic Auth"]:::control
-    Backend["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/server.rs'>Backend on :3001</a>"]:::control
-    App["<a href='https://github.com/qitechgmbh/control/tree/master/electron'>Electron app on the panel</a>"]:::frontend
+    WiFi["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/os/configuration.nix'>Wi-Fi, NetworkManager</a>"]:::hardware
+    Caddy["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/os/configuration.nix'>Caddy on :443<br/>HTTPS and Basic Auth</a>"]:::control
+    Backend["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/api/server.rs'>Backend on :3001</a>"]:::control
+    App["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/electron'>Electron app on the panel</a>"]:::frontend
     Bus["EtherCAT port"]:::hardware
     Terminals["Machine terminals"]:::hardware
 
@@ -32,15 +32,6 @@ flowchart LR
     classDef lib fill:#ede9fe,stroke:#6d28d9,color:#4c1d95
     classDef hardware fill:#f1f5f9,stroke:#475569,color:#0f172a
 ```
-
-**Source map**
-
-| Component | Code |
-|---|---|
-| Caddy, NetworkManager, firewall | [`nixos/os/configuration.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/os/configuration.nix) |
-| Backend service | [`nixos/modules/qitech.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/modules/qitech.nix) |
-| Backend HTTP server | [`qitech_control/src/api/server.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/server.rs) |
-| Electron app | [`electron`](https://github.com/qitechgmbh/control/tree/master/electron) |
 
 ## Wi-Fi
 
@@ -71,7 +62,7 @@ curl -k -u machine:<PASSWORD> \
 
 ## HTTPS and Basic Auth
 
-Caddy is configured in [`nixos/os/configuration.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/os/configuration.nix):
+Caddy is configured in [`nixos/os/configuration.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/os/configuration.nix):
 
 | Setting | Effect |
 |---|---|
@@ -116,7 +107,7 @@ Copy it to the client, for example with a USB stick, and add it as a trusted roo
 | UDP 53, 67, 69 | Open |
 | Everything else, including TCP 3001 | Closed |
 
-The rules are `networking.firewall.allowedTCPPorts` and `networking.firewall.allowedUDPPorts` in [`nixos/os/configuration.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/os/configuration.nix).
+The rules are `networking.firewall.allowedTCPPorts` and `networking.firewall.allowedUDPPorts` in [`nixos/os/configuration.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/os/configuration.nix).
 
 ### Open port 3001 without HTTPS
 

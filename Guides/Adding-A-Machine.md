@@ -16,19 +16,19 @@ A new machine is a schema, a Rust type that the framework builds and runs, a leg
 flowchart LR
     subgraph BE["backend: qitech_control"]
         direction TB
-        S["1. <a href='https://github.com/qitechgmbh/control/tree/master/qitech_control/schemas'>schema YAML</a>"]:::control
+        S["1. <a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/schemas'>schema YAML</a>"]:::control
         T["2. struct with<br/>derive Machine"]:::control
         B["3. <a href='https://github.com/qitechgmbh/qitech_framework/tree/main/qitech_framework/src/machine/build'>impl MachineBuild</a>"]:::framework
         A["4. impl Machine<br/>act dt"]:::framework
-        R["5. <a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/main.rs'>register in main.rs</a>"]:::control
-        L["6. <a href='https://github.com/qitechgmbh/control/tree/master/qitech_control/src/api/legacy/adapter'>legacy adapter</a>"]:::control
+        R["5. <a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/main.rs'>register in main.rs</a>"]:::control
+        L["6. <a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/api/legacy/adapter'>legacy adapter</a>"]:::control
         S --> T --> B --> A --> R --> L
     end
     subgraph FE["frontend: electron"]
         direction TB
-        P["1. <a href='https://github.com/qitechgmbh/control/blob/master/electron/src/machines/properties.ts'>properties.ts</a>"]:::frontend
+        P["1. <a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/src/machines/properties.ts'>properties.ts</a>"]:::frontend
         N["2. namespace, hook,<br/>pages"]:::frontend
-        RT["3. <a href='https://github.com/qitechgmbh/control/blob/master/electron/src/routes/routes.tsx'>routes.tsx</a>"]:::frontend
+        RT["3. <a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/src/routes/routes.tsx'>routes.tsx</a>"]:::frontend
         P --> N --> RT
     end
     H["assign hardware<br/>and test"]:::hardware
@@ -42,30 +42,19 @@ flowchart LR
     classDef hardware fill:#f1f5f9,stroke:#475569,color:#0f172a
 ```
 
-**Source map**
-
-| Component | Code |
-|---|---|
-| schema YAML | [qitech_control/schemas](https://github.com/qitechgmbh/control/tree/master/qitech_control/schemas) |
-| impl MachineBuild | [qitech_framework/src/machine/build](https://github.com/qitechgmbh/qitech_framework/tree/main/qitech_framework/src/machine/build) |
-| register in main.rs | [qitech_control/src/main.rs](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/main.rs) |
-| legacy adapter | [qitech_control/src/api/legacy/adapter](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/api/legacy/adapter) |
-| properties.ts | [electron/src/machines/properties.ts](https://github.com/qitechgmbh/control/blob/master/electron/src/machines/properties.ts) |
-| routes.tsx | [electron/src/routes/routes.tsx](https://github.com/qitechgmbh/control/blob/master/electron/src/routes/routes.tsx) |
-
 The existing machines, from simple to complex:
 
 | Machine | Code | Shows |
 |---|---|---|
-| Laser V1 (`LaserV1`) | [`laser_v1.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/laser_v1.rs), [`laser_v1.yaml`](https://github.com/qitechgmbh/control/blob/master/qitech_control/schemas/laser_v1.yaml) | The smallest real machine: one Modbus RTU device, config, state, measurements and an event, in one file. |
-| Aquapath V1 (`AquapathV1`) | [`aquapath/`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/machines/aquapath) | EtherCAT terminals found by role, DC sync0 setup, commands, `#[machine_build]` on a helper function. |
-| Extruder V2 / V3, Winder V2 | [`extruder1/`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/machines/extruder1), [`winder_v2/`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/machines/winder_v2) | One generic struct for several machine variants, controllers, and a subscription to another machine. |
+| Laser V1 (`LaserV1`) | [`laser_v1.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/laser_v1.rs), [`laser_v1.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/laser_v1.yaml) | The smallest real machine: one Modbus RTU device, config, state, measurements and an event, in one file. |
+| Aquapath V1 (`AquapathV1`) | [`aquapath/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines/aquapath) | EtherCAT terminals found by role, DC sync0 setup, commands, `#[machine_build]` on a helper function. |
+| Extruder V2 / V3, Winder V2 | [`extruder1/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines/extruder1), [`winder_v2/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines/winder_v2) | One generic struct for several machine variants, controllers, and a subscription to another machine. |
 
 ## Backend steps
 
 ### 1. Write the schema
 
-Create `qitech_control/schemas/<snake_case_type>.yaml`. `#[derive(Machine)]` finds the file by the struct name in snake case: `LaserV1` → `laser_v1.yaml`. This is the laser's schema, [`laser_v1.yaml`](https://github.com/qitechgmbh/control/blob/master/qitech_control/schemas/laser_v1.yaml):
+Create `qitech_control/schemas/<snake_case_type>.yaml`. `#[derive(Machine)]` finds the file by the struct name in snake case: `LaserV1` → `laser_v1.yaml`. This is the laser's schema, [`laser_v1.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/laser_v1.yaml):
 
 ```yaml
 qms_version: 1.0
@@ -99,7 +88,7 @@ events:
 
 - **Paths**: nested keys become dotted paths, for example `diameter.tolerance.upper`.
 - **Leaf types**: `!boolean`, `!integer`, `!float`, `!string`, `!enum [a, b]`, or a unit such as `!millimeter`. A `?` makes a leaf nullable: `!?millimeter` is an `Option<Length>` in Rust.
-- **Events** are `!event` and can carry typed fields. **Commands** are `!command`, see [`aquapath_v1.yaml`](https://github.com/qitechgmbh/control/blob/master/qitech_control/schemas/aquapath_v1.yaml).
+- **Events** are `!event` and can carry typed fields. **Commands** are `!command`, see [`aquapath_v1.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/aquapath_v1.yaml).
 - **`vendor_id`** is 1 for QiTech. **`machine_id`** must be a number no machine has used before, see [Rules](#rules).
 
 ### 2. Declare the struct
@@ -119,7 +108,7 @@ pub struct LaserV1 {
 
 `#[derive(Machine)]` implements `MachineDescriptor`: it embeds the schema and takes `IDENTIFICATION` from it.
 
-For one generic struct with several variants, implement `MachineDescriptor` by hand for each variant, as the winder does ([`winder_v2/mod.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/mod.rs)). Keep `IDENTIFICATION` equal to the schema's `identification`:
+For one generic struct with several variants, implement `MachineDescriptor` by hand for each variant, as the winder does ([`winder_v2/mod.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/mod.rs)). Keep `IDENTIFICATION` equal to the schema's `identification`:
 
 ```rust
 impl MachineDescriptor for WinderV1<VARIANT_REGULAR> {
@@ -173,9 +162,9 @@ impl MachineBuild for LaserV1 {
 | `event(path)` | An `EventEmitter`. |
 | `command(path)` | A command. Builder: `.execute(fn)`, `.can_execute(fn)`. |
 
-`#[machine_build(T)]` checks at compile time that every `ctx.config("…")` path exists in `T`'s schema and that the type argument matches it. It works on any function that gets the `BuildContext`. The Aquapath finds its terminals by role in `build` and puts `#[machine_build(AquapathV1)]` on its `new` helper, which registers the properties ([`aquapath/new.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/new.rs)).
+`#[machine_build(T)]` checks at compile time that every `ctx.config("…")` path exists in `T`'s schema and that the type argument matches it. It works on any function that gets the `BuildContext`. The Aquapath finds its terminals by role in `build` and puts `#[machine_build(AquapathV1)]` on its `new` helper, which registers the properties ([`aquapath/new.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/aquapath/new.rs)).
 
-EtherCAT terminals are configured here, while the bus is still in PRE-OP. CoE settings go through the driver's `write_config` (trait `ethercat_hal::coe::ConfigurableDevice`). The Winder V2 sets up one of its stepper terminals like this ([`winder_v2/new.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/new.rs)):
+EtherCAT terminals are configured here, while the bus is still in PRE-OP. CoE settings go through the driver's `write_config` (trait `ethercat_hal::coe::ConfigurableDevice`). The Winder V2 sets up one of its stepper terminals like this ([`winder_v2/new.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/new.rs)):
 
 ```rust
 fn init_el7031_0030(
@@ -223,14 +212,14 @@ impl Machine for LaserV1 {
 
 ### 5. Export and register
 
-Export the type in [`qitech_control/src/machines/mod.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/mod.rs):
+Export the type in [`qitech_control/src/machines/mod.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/mod.rs):
 
 ```rust
 pub mod laser_v1;
 pub use laser_v1::LaserV1;
 ```
 
-Add it to the runtime configuration in [`qitech_control/src/main.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/main.rs):
+Add it to the runtime configuration in [`qitech_control/src/main.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/main.rs):
 
 ```rust
 let mut config_rt = RuntimeConfiguration::new()
@@ -253,7 +242,7 @@ config_rt = if assignment.machine.machine == LaserV1::IDENTIFICATION {
 
 ### 6. Add the legacy adapter
 
-The UI speaks the legacy API, so every machine needs an adapter in `qitech_control/src/api/legacy/adapter/<m>.rs` ([`laser_v1.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/legacy/adapter/laser_v1.rs)):
+The UI speaks the legacy API, so every machine needs an adapter in `qitech_control/src/api/legacy/adapter/<m>.rs` ([`laser_v1.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/api/legacy/adapter/laser_v1.rs)):
 
 ```rust
 pub const ADAPTER: MachineLegacyDataAdapter = MachineLegacyDataAdapter {
@@ -273,7 +262,7 @@ Mutation::SetTargetDiameter(v) => RuntimeRequestKind::SetConfigProperty {
 },
 ```
 
-List the adapter in `adapter::get` in [`adapter/mod.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/legacy/adapter/mod.rs):
+List the adapter in `adapter::get` in [`adapter/mod.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/api/legacy/adapter/mod.rs):
 
 ```rust
 LaserV1::IDENTIFICATION => Some(laser_v1::ADAPTER),
@@ -285,7 +274,7 @@ Without it the UI gets no events for the machine, and every mutation fails with 
 
 ### 1. Add the machine entry
 
-Add a `MachineProperties` entry to [`electron/src/machines/properties.ts`](https://github.com/qitechgmbh/control/blob/master/electron/src/machines/properties.ts), and add it to the `machineProperties` list at the end of the file:
+Add a `MachineProperties` entry to [`electron/src/machines/properties.ts`](https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/src/machines/properties.ts), and add it to the `machineProperties` list at the end of the file:
 
 ```ts
 export const aquapath1: MachineProperties = {
@@ -313,7 +302,7 @@ export const aquapath1: MachineProperties = {
 
 ### 2. Add the machine module
 
-Create `electron/src/machines/<family>/<slug>/`, for example [`laser/laser1/`](https://github.com/qitechgmbh/control/tree/master/electron/src/machines/laser/laser1):
+Create `electron/src/machines/<family>/<slug>/`, for example [`laser/laser1/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/electron/src/machines/laser/laser1):
 
 | File | Content |
 |---|---|
@@ -333,7 +322,7 @@ The Zod schemas are written by hand. They must match what the adapter's `init_st
 
 ### 3. Add the routes
 
-In [`electron/src/routes/routes.tsx`](https://github.com/qitechgmbh/control/blob/master/electron/src/routes/routes.tsx), add a route `<slug>/$serial` under `machinesRoute`, child routes for the tabs, and add them to the route tree:
+In [`electron/src/routes/routes.tsx`](https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/src/routes/routes.tsx), add a route `<slug>/$serial` under `machinesRoute`, child routes for the tabs, and add them to the route tree:
 
 ```tsx
 export const laser1SerialRoute = createRoute({
