@@ -95,7 +95,7 @@ State: `spool.mode` (`standby` / `hold` / `wind`), `spool.speed_controller.enabl
 
 **Output chain.** The target is used only while the puller is in Pull mode (winder Pull or Wind); otherwise it is 0. It is multiplied by the gear ratio (1, 5 or 10) and the direction sign, then a `LinearJerkSpeedControllerDT` limits it to ±50 m/min, ±5 m/min/s and ±10 m/min/s². The limited value is `puller.speed`. It is converted to steps (8 cm wheel, 200 steps/rev) and written to the puller stepper. The motor is enabled in Hold and Pull and disabled in Standby. The UI caps the target speed at 50 m/min divided by the gear ratio.
 
-**Laser-adaptive mode.** When the winder is subscribed to a [Laser V1](Laser-DRE), `subscribe()` in `mod.rs` binds two `RemoteProperty` values of the laser: the measurement `diameter` and the config `diameter.target`. While the subscription exists, the modulation is updated every cycle, whichever algorithm is selected:
+**Laser-adaptive mode.** When the winder is subscribed to a [Laser V1](Laser), `subscribe()` in `mod.rs` binds two `RemoteProperty` values of the laser: the measurement `diameter` and the config `diameter.target`. While the subscription exists, the modulation is updated every cycle, whichever algorithm is selected:
 
 1. If `|diameter − target| ≤ tolerance_limit`: reset the distance counter and change nothing.
 2. Otherwise add the pulled distance (`|puller.speed| × Δt`) to `puller.speed_controller.adaptive.distance_since_adjustment`.

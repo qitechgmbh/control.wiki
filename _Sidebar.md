@@ -20,7 +20,7 @@
 - [Extruder](Extruder) · [Manual](Extruder-Manual)
 - [Mitsubishi Inverter](Mitsubishi-Inverter)
 - [Aquapath](Aquapath)
-- [Laser DRE](Laser-DRE)
+- [Laser](Laser)
 
 **Developers**
 - [Architecture](Architecture)

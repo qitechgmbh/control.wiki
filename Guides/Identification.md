@@ -124,7 +124,7 @@ The new assignment replaces the entry with the same `device_address` (the termin
 
 ## Modbus devices
 
-Modbus RTU devices, currently only the laser ([Laser-DRE](Laser-DRE)), have no identity EEPROM. The panel stores which USB serial port belongs to which machine instead ([`qitech_control/src/modbus/assignments.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/modbus/assignments.rs)).
+Modbus RTU devices, currently only the [Laser](Laser), have no identity EEPROM. The panel stores which USB serial port belongs to which machine instead ([`qitech_control/src/modbus/assignments.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/modbus/assignments.rs)).
 
 1. Connect the USB serial adapter to the panel.
 2. Open **Setup → Modbus**. The **USB Serial Ports** table lists every port. Press **Rescan ports** if the adapter isn't shown yet.

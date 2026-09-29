@@ -48,7 +48,7 @@ Usually the inverter's serial settings (baud rate, parity, station number) don't
   sudo systemctl restart qitech-control-server
   ```
 
-- Device details: [Laser DRE](Laser-DRE).
+- Device details: [Laser](Laser).
 
 ## The panel freezes or crashes
 

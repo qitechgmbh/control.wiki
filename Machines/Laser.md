@@ -1,4 +1,4 @@
-The Laser DRE is QiTech's laser diameter gauge, available with one or two measuring axes. QiTech Control runs both variants as the same machine, **Laser V1**, over Modbus RTU on a USB serial port.
+The Laser is QiTech's laser diameter gauge, available with one or two measuring axes. QiTech Control runs both variants as the same machine, **Laser V1**, over Modbus RTU on a USB serial port.
 
 | | |
 |---|---|

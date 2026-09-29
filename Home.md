@@ -20,7 +20,7 @@ flowchart TB
     subgraph sg_control["<span style='padding-right:120px'><span style='color:#22c55e'>control</span></span>"]
       UI["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/electron' style='color:#1d4ed8'><u>Operator UI</u></a><br/>Electron + React"]:::control
       API["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/api' style='color:#1d4ed8'><u>API</u></a><br/>REST commands in<br/>Socket.IO live data out"]:::control
-      MACH["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines' style='color:#1d4ed8'><u>Machines</u></a> + <a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control_core' style='color:#1d4ed8'><u>controllers</u></a><br/>Winder, Extruder,<br/>Aquapath, Laser DRE"]:::control
+      MACH["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines' style='color:#1d4ed8'><u>Machines</u></a> + <a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control_core' style='color:#1d4ed8'><u>controllers</u></a><br/>Winder, Extruder,<br/>Aquapath, Laser"]:::control
     end
 
     subgraph sg_framework["qitech_framework"]
@@ -65,7 +65,7 @@ The runtime steps every machine once per cycle and exchanges process data with t
 | Connect hardware and assign it to a machine | [Hardware Setup](Hardware-Setup), [Identification](Identification) |
 | Control a machine from my own software | [API](API) |
 | Build a new machine | [Adding a Machine](Adding-A-Machine) |
-| Understand how a QiTech machine works | [All Machines](QiTech-Machines): [Winder](Winder), [Extruder](Extruder), [Aquapath](Aquapath), [Laser DRE](Laser-DRE) |
+| Understand how a QiTech machine works | [All Machines](QiTech-Machines): [Winder](Winder), [Extruder](Extruder), [Aquapath](Aquapath), [Laser](Laser) |
 | Work on control itself | [Architecture](Architecture), [Contributing](Contributing), [Code Style](Code-Style) |
 | Fix a problem on a machine | [Troubleshooting](Troubleshooting) |
 

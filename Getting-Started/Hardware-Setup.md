@@ -16,7 +16,7 @@ This page lists the hardware a QiTech Control setup needs and explains how the b
 | Dedicated Ethernet port | Used only for EtherCAT. Don't connect it to a network switch or your LAN. |
 | EK1100 EtherCAT coupler + terminals | One coupler per machine, with the digital, analog, temperature and motor terminals that machine needs (see [QiTech machines](QiTech-Machines)). The end of the rail is closed with an end terminal. |
 | EL6021 serial terminal | RS-485 link from the EtherCAT bus to the Mitsubishi inverter on the extruders ([Mitsubishi inverter](Mitsubishi-Inverter)). |
-| USB–RS485 adapter | Modbus RTU devices on a USB port, such as the laser ([Laser DRE](Laser-DRE)). |
+| USB–RS485 adapter | Modbus RTU devices on a USB port, such as the [Laser](Laser). |
 | 24 V power supply | Powers the coupler, the terminals and the field side. |
 
 ## Wiring the EtherCAT line
