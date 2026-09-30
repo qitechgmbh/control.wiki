@@ -436,7 +436,7 @@ Then start the machine as follows:
 **4. Starting the extrusion**
 
 - Set the screw speed via the "Screw Speed" slider
-- Press the "Extrude" button in the “mode” box
+- Press the "Extrude" button in the “mode” box. The software only accepts it once every heated zone has reached the "Minimum Extrusion Temperature" (settings page, default 150 °C). Adjust this value to the material you are using.
 - Wait until old melt has been "flushed" out of the extruder, i.e. no more discolouration of the filament is no longer discoloured and a constant material flow has been achieved
 
 ![screenshot: adjust screw speed](assets/extruder/screenshot_extruder_adjustscrew_speed.png)

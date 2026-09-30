@@ -35,7 +35,8 @@ A machine that reports an unrecoverable error is removed until the backend resta
 
 ## Extruder motor doesn't start
 
-Usually the inverter's serial settings (baud rate, parity, station number) don't match. The required parameters are on [Mitsubishi inverter](Mitsubishi-Inverter).
+- **Extrude is refused:** a heated zone is below the minimum extrusion temperature (default 150 °C, settings page). The refusal names the cold zones. A zone showing 0 °C usually has an unplugged thermocouple. Details: [Extruder](Extruder#screw-speed-and-pressure).
+- **Extrude mode is on but the screw doesn't turn:** usually the inverter's serial settings (baud rate, parity, station number) don't match. The required parameters are on [Mitsubishi inverter](Mitsubishi-Inverter).
 
 ## Laser shows no values
 

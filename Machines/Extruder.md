@@ -132,7 +132,7 @@ The algorithm is a config property on both variants and can be changed at runtim
 |---|---|---|---|
 | `heating.algorithm` | `pid` / `observer_pi` | Extruder V2: `pid`, Extruder V3: `observer_pi` | Control law of all four zones |
 | `heating.<zone>.target_temperature` | °C | 0 | 0 to 300 |
-| `heating.nozzle.target_enabled` | bool | `true` | UI flag: show the nozzle target setter. The control loop ignores it. |
+| `heating.nozzle.target_enabled` | bool | `true` | Whether the nozzle is heated: shows the nozzle target setter and includes the nozzle in the minimum extrusion temperature check. The control loop ignores it. |
 | `pid.temperature.<zone>.kp` / `ki` / `kd` | — | `pid`: 0.16 / 0 / 0.008 for every zone; `observer_pi`: see below | Gains of the zone's outer loop. A change resets the loop's integral. |
 
 `observer_pi` defaults per zone (only kp and ki are config properties; the rest are fixed in [`heating_params.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/extruder1/heating_params.rs)):
@@ -151,6 +151,7 @@ The algorithm is a config property on both variants and can be changed at runtim
 | `rpm` (default) | Converts `screw.target_rpm` through the gearbox and motor poles into a frequency and writes it to the inverter. It writes only when the target rpm or the regulation changes. |
 | `pressure` | Every cycle the pressure PID adds `(kp·e + ki·∫e + kd·de/dt) × dt` to the commanded frequency, with `e` = target − measured pressure in bar, and clamps the result to 0–60 Hz. Switching to pressure starts from the inverter's current output frequency; changing the target pressure resets the PID. The motor is stopped whenever the machine is not extruding. |
 
+- **Minimum extrusion temperature:** the machine only enters Extrude when every heated zone reads at least `extrusion.min_temperature` (default 150 °C). The nozzle counts only while `heating.nozzle.target_enabled` is on. Otherwise the Extrude command is refused, and the message names the zones that are still cold. An unplugged thermocouple reads 0 °C, so a wiring error also blocks Extrude. The check runs only when entering Extrude; a zone cooling down later doesn't stop the motor.
 - **Motor on/off:** entering Extrude sends the run command in `screw.direction`; leaving Extrude sends stop. Changing the direction while the motor runs sends the new direction immediately. The gearbox inverts the rotation (details on [Mitsubishi-Inverter](Mitsubishi-Inverter)).
 - **Pressure measurement:** EL3021 channel 1, 4–20 mA mapped linearly to 0–350 bar. A read error sets `pressure.wiring_error` and reports 0 bar.
 - **Pressure limit:** at or above `pressure.limit` (when `pressure.limit_enabled`), the motor is switched off and the machine drops from Extrude to Heat.
@@ -168,6 +169,7 @@ The algorithm is a config property on both variants and can be changed at runtim
 | `screw.direction` | `forward` / `reverse` | `forward` | Screw rotation direction |
 | `screw.target_rpm` | rpm | 0 | Minimum 0. The UI allows up to 44 rpm (Extruder V2) or 100 rpm (Extruder V3). |
 | `screw.target_pressure` | bar | 0 | Minimum 0; also the setpoint of an auto-tune run. The UI allows up to 270 bar. |
+| `extrusion.min_temperature` | °C | 150 | Temperature every heated zone must reach before Extrude is allowed. 0 up to the maximum zone target (300 °C). Set per material in the settings page, *Minimum Extrusion Temperature*. |
 | `pressure.limit` | bar | 100 | Motor cutoff pressure. The UI allows up to 350 bar. |
 | `pressure.limit_enabled` | bool | `true` | Enables the pressure limit |
 | `pid.pressure.kp` / `ki` / `kd` | — | 0.01 / 0 / 0.02 | Pressure PID gains (Hz per bar and second). Overwritten by a successful auto-tune. |
