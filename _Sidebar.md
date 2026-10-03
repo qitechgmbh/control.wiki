@@ -20,6 +20,8 @@
 - [Mitsubishi Inverter](Mitsubishi-Inverter)
 - [Aquapath](Aquapath)
 - [Laser](Laser)
+- [Dryer](Dryer)
+- [Mixer](Mixer)
 
 **Developers**
 - [Architecture](Architecture)

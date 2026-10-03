@@ -18,9 +18,10 @@ The operator UI shows the product names below. The backend uses its own software
 | **WAGO Power V1**<br>WAGO power distribution | – | 1 / 10 | `wago_power1` | Not yet | – | – |
 | **Gluetex**<br>Special winder | – | 1 / 11 | – | Not yet | – | [Video](https://youtu.be/xyaHwxXguw4?t=32) |
 | **Pelletizer V1**<br>Filament chopper | – | 1 / 15 | – | Not yet | – | [Video](https://youtu.be/O8YuS5hTkvQ?si=jSsUonc55LB66rOE) |
-| **Dryer V1**<br>Polymer dryer | – | 1 / 16 | – | Not yet | – | [Video](https://youtu.be/6hdmUUAdZp0?si=eKOW1WlgkqTpnfdS) |
+| **Dryer V1**<br>Polymer dryer | `DryerV1`<br>`dryer_v1.yaml` | 1 / 16 | `dryerV1` | On branch | [Dryer](Dryer) | [Video](https://youtu.be/6hdmUUAdZp0?si=eKOW1WlgkqTpnfdS) |
+| **Mixer V1**<br>Dual-hopper masterbatch mixer | `MixerV1`<br>`mixer_v1.yaml` | 1 / 18 | `mixerV1` | On branch | [Mixer](Mixer) | – |
 
-- **Supported**: *Yes* means the backend registers the machine type in [`qitech_control/src/main.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/main.rs) with its schema in [`qitech_control/schemas/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/schemas). *Not yet* means there is no backend for it; a frontend slug means the UI still has its pages.
+- **Supported**: *Yes* means the backend registers the machine type in [`qitech_control/src/main.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/main.rs) with its schema in [`qitech_control/schemas/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/schemas). *Not yet* means there is no backend for it; a frontend slug means the UI still has its pages. *On branch* means it's implemented but not yet merged into `jse-control-v2` — Dryer V1 on `dryer-v2-pr`, Mixer V1 on `mixer-v2-pr`.
 - **XL Winder V1** is a Winder V2 with XL mode switched on in the winder settings, which raises the traverse limit to 385 mm.
 - **Laser V1** is a Modbus RTU device: assign its serial port once on Setup → Modbus.
 - The **Winder V2 (EL7031-0030 spool)** variant drives the spool motor through an EL7031-0030 stepper terminal instead of the EL7041-0052 of the regular Winder V2.
@@ -41,7 +42,7 @@ Every machine type has a vendor ID and a machine ID. The backend reads them from
 
 ## Reserved machine IDs
 
-Never reuse a machine ID, even after a machine is dropped: panels and saved presets still refer to it. The frontend registry assigns the IDs below, including test and example machines. IDs 11, 15 and 16 belong to machines from the overview that have no registry entry. Pick a new ID that appears nowhere in this table.
+Never reuse a machine ID, even after a machine is dropped: panels and saved presets still refer to it. The frontend registry assigns the IDs below, including test and example machines. ID 15 belongs to a machine from the overview that has no registry entry. Pick a new ID that appears nowhere in this table.
 
 | ID | Hex | Registry name | Slug | Kind |
 |---|---|---|---|---|
@@ -56,8 +57,9 @@ Never reuse a machine ID, even after a machine is dropped: panels and saved pres
 | 11 | `0x000B` | Gluetex | – | Product (no registry entry) |
 | 14 | `0x000E` | Wago DO Test V1 | `wagodotestmachine` | Test |
 | 15 | `0x000F` | Pelletizer V1 | – | Product (no registry entry) |
-| 16 | `0x0010` | Dryer V1 | – | Product (no registry entry) |
+| 16 | `0x0010` | Dryer V1 | `dryerV1` | Product (registry entry on `dryer-v2-pr`) |
 | 17 | `0x0011` | TestMotor V1 | `testmotor` | Test |
+| 18 | `0x0012` | Mixer V1 | `mixerV1` | Product (registry entry on `mixer-v2-pr`) |
 | 22 | `0x0016` | Extruder V3 | `extruder3` | Product |
 | 51 | `0x0033` | TestMachine V1 | `testmachine` | Test |
 | 52 | `0x0034` | IP20 Test V1 | `ip20testmachine` | Test |
