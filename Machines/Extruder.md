@@ -7,9 +7,9 @@ The QiTech single-screw extruders run four heating zones and a Mitsubishi-driven
 | Nozzle heater | 200 W | 150 W |
 | Motor, gearbox (motor : screw) | 4-pole, 34 : 1 | 2-pole, 30 : 1 |
 | Default heating algorithm | `pid` | `observer_pi` |
-| Schema | [`extruder_v1.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/extruder_v1.yaml) | [`extruder_v2.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/extruder_v2.yaml) |
+| Schema | [`extruder_v1.yaml`](https://github.com/qitechgmbh/control/blob/master/qitech_control/schemas/extruder_v1.yaml) | [`extruder_v2.yaml`](https://github.com/qitechgmbh/control/blob/master/qitech_control/schemas/extruder_v2.yaml) |
 
-Both run the same code in [`extruder1/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines/extruder1); only the terminal roles differ. The screw motor is driven by a Mitsubishi FR-CS80, see [Mitsubishi-Inverter](Mitsubishi-Inverter). Operating instructions: [Extruder-Manual](Extruder-Manual).
+Both run the same code in [`extruder1/`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/machines/extruder1); only the terminal roles differ. The screw motor is driven by a Mitsubishi FR-CS80, see [Mitsubishi-Inverter](Mitsubishi-Inverter). Operating instructions: [Extruder-Manual](Extruder-Manual).
 
 ## Hardware
 
@@ -45,10 +45,10 @@ flowchart TB
     subgraph CTRL["One heating zone"]
         direction LR
         SP["Target temperature"]:::control
-        PID["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control_core/src/controllers/heating/mod.rs'>PidBaseline</a><br/>pid"]:::control
-        OBS["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control_core/src/controllers/heating/sensor_lag_observer.rs'>SensorLagObserver</a><br/>estimated metal temperature"]:::control
-        OPI["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control_core/src/controllers/heating/observer_pi.rs'>ObserverPi</a><br/>observer_pi"]:::control
-        TC["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/extruder1/temperature_controller.rs'>TemperatureController</a><br/>cutout 303 °C<br/>slow PWM 500 ms"]:::control
+        PID["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control_core/src/controllers/heating/mod.rs'>PidBaseline</a><br/>pid"]:::control
+        OBS["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control_core/src/controllers/heating/sensor_lag_observer.rs'>SensorLagObserver</a><br/>estimated metal temperature"]:::control
+        OPI["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control_core/src/controllers/heating/observer_pi.rs'>ObserverPi</a><br/>observer_pi"]:::control
+        TC["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/extruder1/temperature_controller.rs'>TemperatureController</a><br/>cutout 303 °C<br/>slow PWM 500 ms"]:::control
         SP --> PID
         SP --> OPI
         OBS --> OPI
@@ -78,14 +78,14 @@ flowchart TB
         CS80 --> MOT
         MOT -- "melt pressure" --> PS
     end
-    subgraph CTRL["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/extruder1/screw_speed_controller.rs'>Screw controller</a>, one of two regulations"]
+    subgraph CTRL["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/extruder1/screw_speed_controller.rs'>Screw controller</a>, one of two regulations"]
         direction LR
         RPM["Target rpm"]:::control
-        TR["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/transmission/fixed.rs'>FixedTransmission</a><br/>screw rpm to motor Hz"]:::control
+        TR["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/transmission/fixed.rs'>FixedTransmission</a><br/>screw rpm to motor Hz"]:::control
         PSET["Target pressure"]:::control
-        PPID["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control_core/src/controllers/clamping_timeagnostic_pid.rs'>Pressure PID</a><br/>adjusts Hz, 0 to 60 Hz"]:::control
-        TUNE["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control_core/src/controllers/pid_autotuner.rs'>PidAutoTuner</a><br/>relay auto-tune"]:::control
-        INV["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/extruder1/mitsubishi_cs80/mod.rs'>MitsubishiCS80</a><br/>Modbus RTU"]:::control
+        PPID["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control_core/src/controllers/clamping_timeagnostic_pid.rs'>Pressure PID</a><br/>adjusts Hz, 0 to 60 Hz"]:::control
+        TUNE["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control_core/src/controllers/pid_autotuner.rs'>PidAutoTuner</a><br/>relay auto-tune"]:::control
+        INV["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/extruder1/mitsubishi_cs80/mod.rs'>MitsubishiCS80</a><br/>Modbus RTU"]:::control
         RPM -- "rpm" --> TR
         TR --> INV
         PSET -- "pressure" --> PPID
@@ -135,7 +135,7 @@ The algorithm is a config property on both variants and can be changed at runtim
 | `heating.nozzle.target_enabled` | bool | `true` | Whether the nozzle is heated: shows the nozzle target setter and includes the nozzle in the minimum extrusion temperature check. The control loop ignores it. |
 | `pid.temperature.<zone>.kp` / `ki` / `kd` | — | `pid`: 0.16 / 0 / 0.008 for every zone; `observer_pi`: see below | Gains of the zone's outer loop. A change resets the loop's integral. |
 
-`observer_pi` defaults per zone (only kp and ki are config properties; the rest are fixed in [`heating_params.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/extruder1/heating_params.rs)):
+`observer_pi` defaults per zone (only kp and ki are config properties; the rest are fixed in [`heating_params.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/extruder1/heating_params.rs)):
 
 | Zone | kp | ki | Filter time constant | Probe time constant | Feedforward duty per K |
 |---|---|---|---|---|---|
@@ -178,7 +178,7 @@ The algorithm is a config property on both variants and can be changed at runtim
 
 ### Inverter communication
 
-The screw controller talks to the Mitsubishi FR-CS80 over Modbus RTU (slave 1, 19200 baud, 8E1) through the EL6021, using QiTech Control's own RTU framing in [`modbus/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/modbus). Every cycle it polls the inverter status and the output frequency, current and voltage; start, stop, frequency and reset are sent by priority. Registers, required inverter parameters and wiring: [Mitsubishi-Inverter](Mitsubishi-Inverter).
+The screw controller talks to the Mitsubishi FR-CS80 over Modbus RTU (slave 1, 19200 baud, 8E1) through the EL6021, using QiTech Control's own RTU framing in [`modbus/`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/modbus). Every cycle it polls the inverter status and the output frequency, current and voltage; start, stop, frequency and reset are sent by priority. Registers, required inverter parameters and wiring: [Mitsubishi-Inverter](Mitsubishi-Inverter).
 
 ### Power and energy
 

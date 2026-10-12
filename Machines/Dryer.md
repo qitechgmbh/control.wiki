@@ -6,7 +6,7 @@ The Dryer V1 dries plastic granulate before extrusion, holding a target temperat
 | Schema | [`dryer_v1.yaml`](https://github.com/qitechgmbh/control/blob/dryer-v2-pr/qitech_control/schemas/dryer_v1.yaml) |
 | Code | [`dryer_v1/`](https://github.com/qitechgmbh/control/tree/dryer-v2-pr/qitech_control/src/machines/dryer_v1) |
 
-> Not yet merged into `jse-control-v2` — links above point at `dryer-v2-pr`. Update them once the branch lands.
+> Not yet merged into `master` — links above point at `dryer-v2-pr`. Update them once the branch lands.
 
 ## Communication
 

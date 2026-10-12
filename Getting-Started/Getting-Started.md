@@ -2,7 +2,7 @@ This page gets a developer from a fresh clone to a running QiTech Control backen
 
 ## Prerequisites
 
-The easiest route is [Nix](https://nixos.org/download/) with [flakes](https://nixos.wiki/wiki/Flakes) enabled. The repository's dev shell ([`flake.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/flake.nix)) provides everything else:
+The easiest route is [Nix](https://nixos.org/download/) with [flakes](https://nixos.wiki/wiki/Flakes) enabled. The repository's dev shell ([`flake.nix`](https://github.com/qitechgmbh/control/blob/master/flake.nix)) provides everything else:
 
 | Tool | Provided by the dev shell |
 |---|---|
@@ -14,7 +14,7 @@ The easiest route is [Nix](https://nixos.org/download/) with [flakes](https://ni
 
 Without Nix, install these yourself:
 
-- Rust via [rustup](https://rustup.rs/). [`rust-toolchain.toml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/rust-toolchain.toml) pins **1.90.0** with `rustfmt`, `clippy` and `rust-analyzer`; rustup picks it up automatically.
+- Rust via [rustup](https://rustup.rs/). [`rust-toolchain.toml`](https://github.com/qitechgmbh/control/blob/master/rust-toolchain.toml) pins **1.90.0** with `rustfmt`, `clippy` and `rust-analyzer`; rustup picks it up automatically.
 - Node.js **24** and npm.
 - On Linux: `pkg-config` and the udev development headers (the serial-port crate needs them).
 
@@ -42,7 +42,7 @@ It serves the REST API and Socket.IO on port **3001** (all interfaces) and waits
 
 | Capability | Needed for |
 |---|---|
-| `CAP_NET_ADMIN` | Setting every `en*`/`eth*` interface up at startup ([`interface.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control_core/src/interface.rs)) |
+| `CAP_NET_ADMIN` | Setting every `en*`/`eth*` interface up at startup ([`interface.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control_core/src/interface.rs)) |
 | `CAP_NET_RAW` | Raw EtherCAT frames |
 | `CAP_SYS_NICE` | Real-time priority for the EtherCAT threads |
 | `CAP_IPC_LOCK` | Locking memory (`mlockall`) |

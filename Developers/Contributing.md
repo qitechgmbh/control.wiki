@@ -11,11 +11,11 @@ New to the code? Set up your machine with [Getting-Started](Getting-Started), re
 
 1. **Open an issue** with one of the templates: *Bug report* (title prefix `BUG: `, asks for machine type, software version, steps and error messages) or *Feature request* (title prefix `Feat: `).
 2. **Create a branch from `staging`** named after the issue, as GitHub's "Create a branch" button does: `<issue number>-<short title>`, for example `1057-retrieve-live-data-from-dryer`.
-3. **Open the pull request against `staging`** and link the issue. The [pull request template](https://github.com/qitechgmbh/control/blob/jse-control-v2/.github/PULL_REQUEST_TEMPLATE.md) asks for:
+3. **Open the pull request against `staging`** and link the issue. The [pull request template](https://github.com/qitechgmbh/control/blob/master/.github/PULL_REQUEST_TEMPLATE.md) asks for:
    - what the pull request does, and screenshots for UI changes;
    - tested locally, and tested on the machine if hardware is involved;
    - no format errors (`cargo fmt`, `npm run format`) and no build errors (`cargo build`, `npm run build`).
-4. **Keep the issue alive.** Every Sunday, [`issue-status-check.yml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/.github/workflows/issue-status-check.yml) asks the assignees of open issues for a status update when an issue has no linked pull request and no activity for a week.
+4. **Keep the issue alive.** Every Sunday, [`issue-status-check.yml`](https://github.com/qitechgmbh/control/blob/master/.github/workflows/issue-status-check.yml) asks the assignees of open issues for a status update when an issue has no linked pull request and no activity for a week.
 
 ## Run the checks locally
 
@@ -28,7 +28,7 @@ cargo test                                 # all workspace tests
 cargo test -p qitech_control extruder_v1   # only the extruder adapter contract tests
 ```
 
-The contract tests in [`qitech_control/src/api/legacy/adapter/extruder_v1.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/api/legacy/adapter/extruder_v1.rs) pin the legacy adapter that serves both extruders to the schemas and to the frontend:
+The contract tests in [`qitech_control/src/api/legacy/adapter/extruder_v1/mod.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/api/legacy/adapter/extruder_v1/mod.rs) pin the legacy adapter that serves both extruders to the schemas and to the frontend:
 
 - the test fixtures cover exactly the paths in `extruder_v1.yaml`, and `extruder_v2.yaml` exposes the same paths;
 - every command the adapter emits exists in the schema;
@@ -58,7 +58,7 @@ nix flake check --impure
 
 ## What CI checks
 
-The workflows live in [`.github/workflows/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/.github/workflows). `rust.yml`, `electron.yml` and `nix.yml` run on every push and pull request to `master` and `staging`.
+The workflows live in [`.github/workflows/`](https://github.com/qitechgmbh/control/tree/master/.github/workflows). `rust.yml`, `electron.yml` and `nix.yml` run on every push and pull request to `master` and `staging`.
 
 | Workflow | Job | What it runs |
 |---|---|---|
@@ -99,8 +99,8 @@ cd electron && npm run sbom
 ## Releasing
 
 1. Merge `staging` into `master` with a "Staging into master" pull request.
-2. Bump `version` in `electron/package.json` and `electron/package-lock.json`. The Nix packages take their version from there: [`nixos/packages/server.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/packages/server.nix) reads `electron/package.json`, [`nixos/packages/electron.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/packages/electron.nix) reads `electron/package-lock.json`.
-3. Add the release to the top of [`CHANGELOG.md`](https://github.com/qitechgmbh/control/blob/jse-control-v2/CHANGELOG.md) (format below) in a pull request.
+2. Bump `version` in `electron/package.json` and `electron/package-lock.json`. The Nix packages take their version from there: [`nixos/packages/server.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/packages/server.nix) reads `electron/package.json`, [`nixos/packages/electron.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/packages/electron.nix) reads `electron/package-lock.json`.
+3. Add the release to the top of [`CHANGELOG.md`](https://github.com/qitechgmbh/control/blob/master/CHANGELOG.md) (format below) in a pull request.
 4. Tag the release commit on `master` with the bare version, for example `3.2.0` or `4.0.0-rc1` (no `v` prefix), and publish a GitHub release for the tag. Mark release candidates as pre-release.
 5. Panels install the release from **Setup → Update**: the page lists the repository's tags, checks out the chosen one and runs `nixos-install.sh`. See [Installation-and-Updates](Installation-and-Updates).
 6. The installation ISO comes from `iso.yml`, which builds it on every push to `master`.
@@ -129,7 +129,7 @@ The newest release goes first. The heading is the tag in backticks, the date is 
 
 ## Dependabot
 
-[`.github/dependabot.yml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/.github/dependabot.yml) opens update pull requests:
+[`.github/dependabot.yml`](https://github.com/qitechgmbh/control/blob/master/.github/dependabot.yml) opens update pull requests:
 
 | Ecosystem | Directory | Schedule | Target branch | Notes |
 |---|---|---|---|---|
@@ -138,4 +138,4 @@ The newest release goes first. The heading is the tag in backticks, the date is 
 | GitHub Actions | `/` | Weekly | `master` | |
 | Nix flake inputs | `/` | Weekdays at 08:00 UTC | `master` | Merged automatically, see below. |
 
-[Mergify](https://github.com/qitechgmbh/control/blob/jse-control-v2/.mergify.yml) approves and merges a Dependabot pull request on its own when it only changes `flake.lock` and the `nix-check` job passed.
+[Mergify](https://github.com/qitechgmbh/control/blob/master/.mergify.yml) approves and merges a Dependabot pull request on its own when it only changes `flake.lock` and the `nix-check` job passed.

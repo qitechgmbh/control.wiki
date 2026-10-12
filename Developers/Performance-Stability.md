@@ -4,7 +4,7 @@ The thread model is on [Architecture](Architecture#threads-and-real-time); the i
 
 ## Timing
 
-Set in `ETHERCAT_CONFIG` and `RuntimeConfiguration` in [`qitech_control/src/main.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/main.rs):
+Set in `ETHERCAT_CONFIG` and `RuntimeConfiguration` in [`qitech_control/src/main.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/main.rs):
 
 | Setting | Value | Meaning |
 |---|---|---|

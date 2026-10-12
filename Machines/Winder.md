@@ -4,9 +4,9 @@ The Winder V2 winds filament onto a spool: a puller draws the filament at a set 
 |---|---|---|
 | Machine ID | 2 | 98 |
 | Spool stepper | EL7041-0052 | EL7031-0030 |
-| Schema | [`winder_v1.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/winder_v1.yaml) | [`winder_v1_7031_0030_spool.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/winder_v1_7031_0030_spool.yaml) |
+| Schema | [`winder_v1.yaml`](https://github.com/qitechgmbh/control/blob/master/qitech_control/schemas/winder_v1.yaml) | [`winder_v1_7031_0030_spool.yaml`](https://github.com/qitechgmbh/control/blob/master/qitech_control/schemas/winder_v1_7031_0030_spool.yaml) |
 
-Both variants run the same code in [`winder_v2/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines/winder_v2). The **XL Winder** is a Winder V2 with *Settings → Traverse Size → XL*, which raises the outer traverse limit in the UI from 180 mm to 385 mm. Operating instructions: [Winder-Manual](Winder-Manual).
+Both variants run the same code in [`winder_v2/`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/machines/winder_v2). The **XL Winder** is a Winder V2 with *Settings → Traverse Size → XL*, which raises the outer traverse limit in the UI from 180 mm to 385 mm. Operating instructions: [Winder-Manual](Winder-Manual).
 
 ## Hardware
 
@@ -26,11 +26,11 @@ Wiring is in the [Winder-Manual](Winder-Manual); assigning roles in [Identificat
 flowchart TB
     subgraph CTRL["Winder V2 control"]
         direction LR
-        LA["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/laser_v1.rs'>Laser V1</a>, optional<br/>via <a href='https://github.com/qitechgmbh/qitech_framework/blob/main/qitech_framework/src/machine/subscribe.rs'>RemoteProperty</a>"]:::framework
-        PSC["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/puller/speed_controller.rs'>Puller speed controller</a><br/>direct or adaptive, jerk-limited"]:::control
-        TA["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/tension_arm.rs'>Tension arm</a><br/>angle"]:::control
-        SSC["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/spool/speed_controller.rs'>Spool speed controller</a><br/>min/max or adaptive"]:::control
-        TR["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/traverse/mod.rs'>Traverse</a><br/>homing and traversing"]:::control
+        LA["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/laser_v1.rs'>Laser V1</a>, optional<br/>via <a href='https://github.com/qitechgmbh/qitech_framework/blob/main/qitech_framework/src/machine/subscribe.rs'>RemoteProperty</a>"]:::framework
+        PSC["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/puller/speed_controller.rs'>Puller speed controller</a><br/>direct or adaptive, jerk-limited"]:::control
+        TA["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/tension_arm.rs'>Tension arm</a><br/>angle"]:::control
+        SSC["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/spool/speed_controller.rs'>Spool speed controller</a><br/>min/max or adaptive"]:::control
+        TR["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/traverse/mod.rs'>Traverse</a><br/>homing and traversing"]:::control
         LA -. "diameter" .-> PSC
         PSC -- "puller speed" --> SSC
         TA -- "arm angle" --> SSC
@@ -47,7 +47,7 @@ flowchart TB
 
 ### Tension arm
 
-[`tension_arm.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/tension_arm.rs) turns the voltage of the arm's angle sensor into an angle. The operating manual calls the arm the *load arm*.
+[`tension_arm.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/tension_arm.rs) turns the voltage of the arm's angle sensor into an angle. The operating manual calls the arm the *load arm*.
 
 - **Input:** the analog input of the puller terminal EL7031-0030, in volts. 0–5 V maps to 0–1 revolution (modulo one revolution).
 - **Zero:** `tension_arm.set_zero` (UI: *Set Zero Point*) stores the current raw angle as the zero point, `tension_arm.zero` (revolutions, `null` until the arm is zeroed).
@@ -57,14 +57,14 @@ Winding requires a zeroed arm. The zero point lives in memory only and is lost w
 
 ### Spool speed controller
 
-[`spool/speed_controller.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/spool/speed_controller.rs) sets the spool speed from the tension arm.
+[`spool/speed_controller.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/spool/speed_controller.rs) sets the spool speed from the tension arm.
 
-**Filament tension.** [`utils/filament_tension.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/utils/filament_tension.rs) converts the arm angle into a normalised tension, `spool.speed_controller.filament_tension`. It computes the filament path length puller → arm tip → traverse from fixed geometry and scales it so that 20° = 0.0 (slack, spool speeds up) and 90° = 1.0 (tight, spool slows down). Outside 20°–90° the tension is `null` and both algorithms target 0 rpm.
+**Filament tension.** [`utils/filament_tension.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/utils/filament_tension.rs) converts the arm angle into a normalised tension, `spool.speed_controller.filament_tension`. It computes the filament path length puller → arm tip → traverse from fixed geometry and scales it so that 20° = 0.0 (slack, spool speeds up) and 90° = 1.0 (tight, spool slows down). Outside 20°–90° the tension is `null` and both algorithms target 0 rpm.
 
 **Algorithms** (`spool.speed_controller.algorithm`):
 
-- **Min/max** ([`speed_algorithm_min_max.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/spool/speed_algorithm_min_max.rs)): target = `speed_min + f(1 − tension) × (speed_max − speed_min)` with the exponential curve `f(x) = (e^(2x) − 1) / (e^2 − 1)`, which makes the speed more sensitive at low tension. An [`AngularAccelerationSpeedController`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control_core/src/controllers/first_degree_motion/angular_acceleration_speed_controller.rs) limits the acceleration to 0.5/s × the higher of the target speed and the highest output speed of the last 5 s.
-- **Adaptive** ([`speed_algorithm_adaptive.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/spool/speed_algorithm_adaptive.rs)): learns an effective spool radius, `spool.speed_controller.adaptive.speed_factor` (starts at 4.25 cm, limited to 4.25–20 cm). Whenever the tension is valid, also outside Wind mode, the factor changes by `(tension − tension_target) × radius_learning_rate × Δt` (cm, Δt in s): too much tension makes it larger and the spool slower. The adaptive maximum speed is `puller.speed / speed_factor × max_speed_multiplier`, and the target is `speed_min + (1 − tension) × (adaptive maximum − speed_min)`. The acceleration limit is `adaptive maximum × acceleration_factor`; below a target of 0.1 rad/s it is multiplied by `deacceleration_urgency_multiplier / (|target| + 0.01)`. It is never lower than 0.5 rad/s².
+- **Min/max** ([`speed_algorithm_min_max.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/spool/speed_algorithm_min_max.rs)): target = `speed_min + f(1 − tension) × (speed_max − speed_min)` with the exponential curve `f(x) = (e^(2x) − 1) / (e^2 − 1)`, which makes the speed more sensitive at low tension. An [`AngularAccelerationSpeedController`](https://github.com/qitechgmbh/control/blob/master/qitech_control_core/src/controllers/first_degree_motion/angular_acceleration_speed_controller.rs) limits the acceleration to 0.5/s × the higher of the target speed and the highest output speed of the last 5 s.
+- **Adaptive** ([`speed_algorithm_adaptive.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/spool/speed_algorithm_adaptive.rs)): learns an effective spool radius, `spool.speed_controller.adaptive.speed_factor` (starts at 4.25 cm, limited to 4.25–20 cm). Whenever the tension is valid, also outside Wind mode, the factor changes by `(tension − tension_target) × radius_learning_rate × Δt` (cm, Δt in s): too much tension makes it larger and the spool slower. The adaptive maximum speed is `puller.speed / speed_factor × max_speed_multiplier`, and the target is `speed_min + (1 − tension) × (adaptive maximum − speed_min)`. The acceleration limit is `adaptive maximum × acceleration_factor`; below a target of 0.1 rad/s it is multiplied by `deacceleration_urgency_multiplier / (|target| + 0.01)`. It is never lower than 0.5 rad/s².
 
 **Output.** The controller is enabled only in Wind mode; otherwise both algorithms ramp towards 0. The result is always clamped to `speed_min`…`speed_max`, stored as `spool.speed_controller.speed`, multiplied by the direction sign, converted to steps (200 steps/rev) and written to the spool stepper. `spool.rpm` is its absolute value.
 
@@ -86,7 +86,7 @@ State: `spool.mode` (`standby` / `hold` / `wind`), `spool.speed_controller.enabl
 
 ### Puller
 
-[`puller/mod.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/puller/mod.rs) and [`puller/speed_controller.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/puller/speed_controller.rs) drive the puller wheel.
+[`puller/mod.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/puller/mod.rs) and [`puller/speed_controller.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/puller/speed_controller.rs) drive the puller wheel.
 
 **Speed controller** (`puller.speed_controller.algorithm`, UI: *Speed Regulation* with the options *Fixed* and *Adaptive*):
 
@@ -118,7 +118,7 @@ The speed, acceleration and jerk limits and the wheel size are constants in `pul
 
 ### Traverse
 
-[`traverse/mod.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/traverse/mod.rs) moves the filament guide between the inner and the outer limit. Position 0 is the end stop; positive is outward.
+[`traverse/mod.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/traverse/mod.rs) moves the filament guide between the inner and the outer limit. Position 0 is the end stop; positive is outward.
 
 - **Inputs:** the end stop (first digital input of the EL7031), the EL7031 step counter (`traverse.position`, mm) and the spool rpm.
 - **Homing** (UI: *Go to Home*): moves to the end stop fast, backs off, approaches it again slowly, sets the counter to 0 and checks after 100 ms that the position is still 0 (±0.01 mm). Then `traverse.homed` is true.
@@ -145,11 +145,11 @@ State: `traverse.mode` (`standby` / `hold` / `traverse`), `traverse.state`, `tra
 
 ### Laser pointer
 
-[`laser_pointer.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/laser_pointer.rs) switches output 1 of the EL2002 with `laser_pointer.enable` / `laser_pointer.disable` and reports `laser_pointer.enabled`. It is independent of the mode.
+[`laser_pointer.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/laser_pointer.rs) switches output 1 of the EL2002 with `laser_pointer.enable` / `laser_pointer.disable` and reports `laser_pointer.enabled`. It is independent of the mode.
 
 ### Automatic spool action
 
-`check_spool_automatic_action` in [`mod.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/mod.rs) stops or pulls after a set length. Every cycle, if the action isn't `no_action` and `spool.progress` ≥ `required_meters`, it sets the winder mode to Hold or Pull, the same way the mode commands do. In the UI this is the **Spool Autostop** card on the control page.
+`check_spool_automatic_action` in [`mod.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/mod.rs) stops or pulls after a set length. Every cycle, if the action isn't `no_action` and `spool.progress` ≥ `required_meters`, it sets the winder mode to Hold or Pull, the same way the mode commands do. In the UI this is the **Spool Autostop** card on the control page.
 
 | Parameter | Unit | Default | Description |
 |---|---|---|---|

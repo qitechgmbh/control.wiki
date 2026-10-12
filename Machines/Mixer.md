@@ -6,7 +6,7 @@ The Mixer V1 doses two masterbatch/additive hoppers into a mixing chamber with a
 | Schema | [`mixer_v1.yaml`](https://github.com/qitechgmbh/control/blob/mixer-v2-pr/qitech_control/schemas/mixer_v1.yaml) |
 | Code | [`mixer_v1.rs`](https://github.com/qitechgmbh/control/blob/mixer-v2-pr/qitech_control/src/machines/mixer_v1.rs) |
 
-> Not yet merged into `jse-control-v2` — links above point at `mixer-v2-pr`. Update them once the branch lands.
+> Not yet merged into `master` — links above point at `mixer-v2-pr`. Update them once the branch lands.
 
 In the tables below, `<hopper>` stands for `hopper_a` or `hopper_b`: every dosing setting exists once per hopper.
 

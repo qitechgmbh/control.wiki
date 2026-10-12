@@ -3,8 +3,8 @@ The Aquapath V1 keeps two independent water reservoirs (left and right) at a tar
 | | |
 |---|---|
 | Machine ID | 9 |
-| Schema | [`aquapath_v1.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/aquapath_v1.yaml) |
-| Code | [`aquapath/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines/aquapath) |
+| Schema | [`aquapath_v1.yaml`](https://github.com/qitechgmbh/control/blob/master/qitech_control/schemas/aquapath_v1.yaml) |
+| Code | [`aquapath/`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/machines/aquapath) |
 
 In the tables below, `<side>` stands for `left` or `right`: every reservoir setting exists once per side.
 
@@ -27,9 +27,9 @@ Each reservoir runs the same controller. The rule it exists to enforce: **never 
 flowchart LR
   subgraph TEMP["Temperature"]
     TS["AS006 temperature<br/>EL3024"]:::hardware
-    D["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/aquapath/controller/mod.rs'>Demand</a><br/>target vs. actual"]:::control
-    H["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/aquapath/controller/heater.rs'>Heater</a><br/><a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control_core/src/controllers/pid.rs'>PID</a> duty, 12 s PWM<br/>only with proven flow"]:::control
-    C["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/aquapath/controller/cooling.rs'>Cooling</a><br/>fan ramp: Low, Ramp, Max<br/>only with flow"]:::control
+    D["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/mod.rs'>Demand</a><br/>target vs. actual"]:::control
+    H["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/heater.rs'>Heater</a><br/><a href='https://github.com/qitechgmbh/control/blob/master/qitech_control_core/src/controllers/pid.rs'>PID</a> duty, 12 s PWM<br/>only with proven flow"]:::control
+    C["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/cooling.rs'>Cooling</a><br/>fan ramp: Low, Ramp, Max<br/>only with flow"]:::control
     HR["Heating relay EL2008"]:::hardware
     CR["Cooling relay EL2008<br/>fan speed EL4002"]:::hardware
     TS --> D
@@ -40,7 +40,7 @@ flowchart LR
   end
   subgraph FLOW["Flow"]
     FS["AS006 flow<br/>EL3024"]:::hardware
-    P["<a href='https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/aquapath/controller/pump.rs'>Pump controller</a><br/>priming, low-flow trip,<br/>after-run"]:::control
+    P["<a href='https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/pump.rs'>Pump controller</a><br/>priming, low-flow trip,<br/>after-run"]:::control
     PR["Pump relay EL2008"]:::hardware
     FS --> P --> PR
   end
@@ -55,11 +55,11 @@ flowchart LR
 
 ## Controllers
 
-Defaults marked *fixed* are constants in [`controller/config.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/aquapath/controller/config.rs) and can't be changed at runtime. The other parameters are config properties. Config writes outside the listed range are rejected; the controller additionally clamps some values, as noted.
+Defaults marked *fixed* are constants in [`controller/config.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/config.rs) and can't be changed at runtime. The other parameters are config properties. Config writes outside the listed range are rejected; the controller additionally clamps some values, as noted.
 
 ### Reservoir controller
 
-`Controller` ([`controller/mod.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/aquapath/controller/mod.rs)) computes the error `target − actual` and picks the demand:
+`Controller` ([`controller/mod.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/mod.rs)) computes the error `target − actual` and picks the demand:
 
 - **Heat** if the error is above the heating tolerance,
 - **Cool** if the water is warmer than target plus the cooling tolerance,
@@ -80,9 +80,9 @@ Writing a target temperature, a tolerance or a PID gain resets that side's PID s
 
 ### Heater
 
-`HeaterController` ([`controller/heater.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/aquapath/controller/heater.rs)) drives the heating relay:
+`HeaterController` ([`controller/heater.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/heater.rs)) drives the heating relay:
 
-- The PID ([`pid.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control_core/src/controllers/pid.rs), plain `update` without anti-windup) turns the error into a duty cycle, clamped to 0–1.
+- The PID ([`pid.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control_core/src/controllers/pid.rs), plain `update` without anti-windup) turns the error into a duty cycle, clamped to 0–1.
 - The heater is on for `duty × 12 s` at the start of each 12 s PWM window.
 - If the error is 4 °C or more, the heater skips the duty cycle and runs continuously.
 - In the deadband the heater is switched off and the PID is reset, so the integral can't wind up.
@@ -102,7 +102,7 @@ The *Reset to Default* buttons on the Config tab write 0.16 / 0.02 / 0.0 for the
 
 ### Cooling
 
-`CoolingController` ([`controller/cooling.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/aquapath/controller/cooling.rs)) switches the cooling relay and sets the fan speed. It only runs when the demand is Cool, the machine is in Auto and flow is present (at least 0.2 l/min with the pump on). The fan is only driven once the relay has really closed; the relay dwell can delay that.
+`CoolingController` ([`controller/cooling.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/cooling.rs)) switches the cooling relay and sets the fan speed. It only runs when the demand is Cool, the machine is in Auto and flow is present (at least 0.2 l/min with the pump on). The fan is only driven once the relay has really closed; the relay dwell can delay that.
 
 The fan speed follows how far the water is above target (`actual − target`):
 
@@ -124,7 +124,7 @@ When cooling stops, the fan is set to 0 and the mode becomes empty (`null`).
 
 ### Pump
 
-`PumpController` ([`controller/pump.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/aquapath/controller/pump.rs)) owns the pump relay, the flow probe and the flow timers:
+`PumpController` ([`controller/pump.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/pump.rs)) owns the pump relay, the flow probe and the flow timers:
 
 - **Request**: the Control tab's *Pump* switch sends `pump.start_<side>_pump` or `pump.stop_<side>_pump`. A change of the request resets the PID and PWM window.
 - **Permission**: the relay only closes when the pump is allowed. Entering Auto grants the permission; nothing withdraws it again.
@@ -143,7 +143,7 @@ When cooling stops, the fan is set to 0 and the mode becomes empty (`null`).
 
 ### Dwell relays and I/O
 
-[`controller/io.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/aquapath/controller/io.rs) wraps the terminals:
+[`controller/io.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/io.rs) wraps the terminals:
 
 - `Relay`: one EL2008 output that remembers its last command. The pump uses a plain relay.
 - `DwellRelay`: the heating and cooling relays. After a switch, the relay holds its state for a minimum time, so the contacts don't chatter. Safety cut-offs (flow interlock, hard limits, Standby) use `force_off`, which ignores the dwell.
@@ -157,7 +157,7 @@ When cooling stops, the fan is set to 0 and the mode becomes empty (`null`).
 
 ### Timers
 
-`Timer` ([`controller/timing.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/aquapath/controller/timing.rs)) is a restartable one-shot timer. The durations are passed in on every call, so settings changed at runtime apply immediately.
+`Timer` ([`controller/timing.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/aquapath/controller/timing.rs)) is a restartable one-shot timer. The durations are passed in on every call, so settings changed at runtime apply immediately.
 
 | Timer | Owner | Starts | Used for |
 |---|---|---|---|

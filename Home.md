@@ -18,9 +18,9 @@ flowchart TB
 
   subgraph sg_pc["<span style='display:inline-block;width:800px;text-align:left;color:#94a3b8'>Panel PC with QiTech OS</span>"]
     subgraph sg_control["<span style='display:inline-block;width:680px;text-align:left;color:#22c55e'>control</span>"]
-      UI["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/electron' style='color:#1d4ed8'><u>Operator UI</u></a><br/>Electron + React"]:::control
-      API["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/api' style='color:#1d4ed8'><u>API</u></a><br/>REST commands in<br/>Socket.IO live data out"]:::control
-      MACH["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines' style='color:#1d4ed8'><u>Machines</u></a><br/>business logic for Winder,<br/>Extruder, Aquapath, Laser"]:::control
+      UI["<a href='https://github.com/qitechgmbh/control/tree/master/electron' style='color:#1d4ed8'><u>Operator UI</u></a><br/>Electron + React"]:::control
+      API["<a href='https://github.com/qitechgmbh/control/tree/master/qitech_control/src/api' style='color:#1d4ed8'><u>API</u></a><br/>REST commands in<br/>Socket.IO live data out"]:::control
+      MACH["<a href='https://github.com/qitechgmbh/control/tree/master/qitech_control/src/machines' style='color:#1d4ed8'><u>Machines</u></a><br/>business logic for Winder,<br/>Extruder, Aquapath, Laser"]:::control
     end
 
     subgraph sg_framework["<span style='display:inline-block;width:680px;text-align:left;color:#eab308'>qitech_framework</span>"]

@@ -6,7 +6,7 @@ Each layer depends only on the layers below it. `qitech_lib` knows nothing about
 
 | Layer | Repository | What it owns |
 |---|---|---|
-| Control | [control](https://github.com/qitechgmbh/control) | `qitech_control`: startup ([`main.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/main.rs)), the machines and their schemas, the REST and Socket.IO API, Modbus port assignments. `qitech_control_core`: controllers, converters, Ethernet bring-up. `electron/`: the operator UI. |
+| Control | [control](https://github.com/qitechgmbh/control) | `qitech_control`: startup ([`main.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/main.rs)), the machines and their schemas, the REST and Socket.IO API, Modbus port assignments. `qitech_control_core`: controllers, converters, Ethernet bring-up. `electron/`: the operator UI. |
 | Framework | [qitech_framework](https://github.com/qitechgmbh/qitech_framework) | The runtime (tick loop, requests, reports), the machine traits and macros (`Machine`, `MachineBuild`, `#[derive(Machine)]`, `#[machine_build]`), core types (identification, schema, report, session), the hub (session manager, actors, listeners) and the TUI. |
 | Lib | [qitech_lib](https://github.com/qitechgmbh/qitech_lib) | `ethercat_hal`: the EtherCAT master, terminal drivers, typed IO and the EEPROM machine identity. `modbus`: Modbus RTU devices. `units`: physical quantities. |
 | Hardware | | EtherCAT terminals and Modbus RTU devices such as the laser. |
@@ -14,9 +14,9 @@ Each layer depends only on the layers below it. `qitech_lib` knows nothing about
 ```mermaid
 flowchart TB
     subgraph CTRL["control"]
-        UI["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/electron'>electron</a><br/>operator UI"]:::frontend
-        API["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/api'>qitech_control api</a><br/>REST and Socket.IO server"]:::control
-        MACH["<a href='https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines'>machines</a><br/>business logic and schemas"]:::control
+        UI["<a href='https://github.com/qitechgmbh/control/tree/master/electron'>electron</a><br/>operator UI"]:::frontend
+        API["<a href='https://github.com/qitechgmbh/control/tree/master/qitech_control/src/api'>qitech_control api</a><br/>REST and Socket.IO server"]:::control
+        MACH["<a href='https://github.com/qitechgmbh/control/tree/master/qitech_control/src/machines'>machines</a><br/>business logic and schemas"]:::control
     end
     subgraph FW["qitech_framework"]
         HUB["<a href='https://github.com/qitechgmbh/qitech_framework/tree/main/qitech_framework_hub'>hub</a><br/>session, actors, listeners"]:::framework
@@ -59,7 +59,7 @@ The endpoints and events are in [API](API).
 
 ## Startup
 
-[`qitech_control/src/main.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/main.rs) does this, in order:
+[`qitech_control/src/main.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/main.rs) does this, in order:
 
 1. **Bring up the network.** `interface::bring_up_all_ethernet()` from `qitech_control_core` sets every interface named `en*` or `eth*` up, so the EtherCAT scan can find the bus.
 2. **Configure the runtime.** `RuntimeConfiguration::new()` with at most 10 requests per tick, a report every 1/32 s, and one `.machine::<T>()` per machine type: `AquapathV1`, `WinderV1_Regular`, `WinderV1_7031_Spool`, `ExtruderV1`, `ExtruderV2` and `LaserV1`.
@@ -89,7 +89,7 @@ The framework's runtime then finds the EtherCAT bus, reads each terminal's machi
 
 ## Threads and real-time
 
-In hub mode the process has these threads. The real-time settings come from `RtOptimizationConfig` in [`main.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/main.rs).
+In hub mode the process has these threads. The real-time settings come from `RtOptimizationConfig` in [`main.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/main.rs).
 
 | Thread | Started by | Runs | Scheduling |
 |---|---|---|---|
@@ -98,7 +98,7 @@ In hub mode the process has these threads. The real-time settings come from `RtO
 | `EthercatStateMachine` | `ethercat_hal::init_ethercat` | The EtherCAT state machine; in OP the 1 ms bus loop | In OP: `SCHED_FIFO` priority 99, pinned to core 3, memory locked on Linux |
 | `EthercatTxRxThread` | The state machine, when leaving INIT | ethercrab frame TX/RX, io_uring on Linux | `SCHED_FIFO` priority 50, pinned to core 3; pins the NIC's IRQ to core 3 |
 
-On the machine, [`nixos/os/configuration.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/os/configuration.nix) boots the kernel with `preempt=full`, `isolcpus=2,3`, `nohz_full=2,3` and `rcu_nocbs=2,3`. The scheduler doesn't place unpinned threads on isolated cores, so the runtime thread and the Tokio threads run on the other cores. The service `qitech-control-server` ([`nixos/modules/qitech.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/modules/qitech.nix)) gets `CAP_SYS_NICE`, `CAP_IPC_LOCK`, `CAP_NET_RAW`, `CAP_NET_ADMIN` and write access to `/proc/irq`, which the settings above need.
+On the machine, [`nixos/os/configuration.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/os/configuration.nix) boots the kernel with `preempt=full`, `isolcpus=2,3`, `nohz_full=2,3` and `rcu_nocbs=2,3`. The scheduler doesn't place unpinned threads on isolated cores, so the runtime thread and the Tokio threads run on the other cores. The service `qitech-control-server` ([`nixos/modules/qitech.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/modules/qitech.nix)) gets `CAP_SYS_NICE`, `CAP_IPC_LOCK`, `CAP_NET_RAW`, `CAP_NET_ADMIN` and write access to `/proc/irq`, which the settings above need.
 
 Without these rights, setting the priority fails with a printed warning and the thread keeps running at normal priority. A failed `mlockall` ends the EtherCAT loop. On macOS the priority, IRQ pinning and memory locking are skipped, and TX/RX uses ethercrab's portable task.
 
@@ -129,23 +129,23 @@ A machine can read another machine's properties through a subscription ([`subscr
 2. The runtime calls the subscriber's `Machine::subscribe(ctx)`. There the machine takes `RemoteProperty<T>` handles with `ctx.config`, `ctx.state` or `ctx.measurement`.
 3. In `act`, the machine reads them with `get()` or `get_as::<unit>()`. The values come from the cache that is synced at the end of every tick, so they are one tick old.
 
-The Winder V2 uses this for the adaptive puller: when the operator picks a laser as reference machine, the winder's adapter sends `SubscribeMachine`. The winder then takes the laser's `diameter` measurement and `diameter.target` config ([`winder_v2/mod.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/winder_v2/mod.rs)). A handle is only valid while its subscription lives. Reading it after the subscription was removed panics.
+The Winder V2 uses this for the adaptive puller: when the operator picks a laser as reference machine, the winder's adapter sends `SubscribeMachine`. The winder then takes the laser's `diameter` measurement and `diameter.target` config ([`winder_v2/mod.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/winder_v2/mod.rs)). A handle is only valid while its subscription lives. Reading it after the subscription was removed panics.
 
 ## Frontend
 
-The operator UI in [`electron/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/electron) is an Electron app with React. It reads live data over Socket.IO and writes through REST mutations. Its stack and layout are on [Frontend](Frontend).
+The operator UI in [`electron/`](https://github.com/qitechgmbh/control/tree/master/electron) is an Electron app with React. It reads live data over Socket.IO and writes through REST mutations. Its stack and layout are on [Frontend](Frontend).
 
 ## Where to find things
 
 | What | Where |
 |---|---|
-| Startup, runtime and hub configuration | [control `qitech_control/src/main.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/main.rs) |
-| Machines | [control `qitech_control/src/machines`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/machines) |
-| Machine schemas | [control `qitech_control/schemas`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/schemas) |
-| REST, Socket.IO, legacy adapters | [control `qitech_control/src/api`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/api) |
-| Modbus port assignments and discovery | [control `qitech_control/src/modbus`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/src/modbus) |
-| Controllers and converters | [control `qitech_control_core/src`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control_core/src) |
-| Operator UI | [control `electron/src`](https://github.com/qitechgmbh/control/tree/jse-control-v2/electron/src) |
-| OS image and service | [control `nixos`](https://github.com/qitechgmbh/control/tree/jse-control-v2/nixos) |
+| Startup, runtime and hub configuration | [control `qitech_control/src/main.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/main.rs) |
+| Machines | [control `qitech_control/src/machines`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/machines) |
+| Machine schemas | [control `qitech_control/schemas`](https://github.com/qitechgmbh/control/tree/master/qitech_control/schemas) |
+| REST, Socket.IO, legacy adapters | [control `qitech_control/src/api`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/api) |
+| Modbus port assignments and discovery | [control `qitech_control/src/modbus`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/modbus) |
+| Controllers and converters | [control `qitech_control_core/src`](https://github.com/qitechgmbh/control/tree/master/qitech_control_core/src) |
+| Operator UI | [control `electron/src`](https://github.com/qitechgmbh/control/tree/master/electron/src) |
+| OS image and service | [control `nixos`](https://github.com/qitechgmbh/control/tree/master/nixos) |
 | Runtime, hub, machine traits | [qitech_framework](https://github.com/qitechgmbh/qitech_framework) and its [wiki](https://github.com/qitechgmbh/qitech_framework/wiki) |
 | EtherCAT, Modbus, units | [qitech_lib](https://github.com/qitechgmbh/qitech_lib) and its [wiki](https://github.com/qitechgmbh/qitech_lib/wiki) |

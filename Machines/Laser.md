@@ -3,8 +3,8 @@ The Laser is QiTech's laser diameter gauge, available with one or two measuring 
 | | |
 |---|---|
 | Machine ID | 6 |
-| Schema | [`laser_v1.yaml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/schemas/laser_v1.yaml) |
-| Code | [`laser_v1.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/laser_v1.rs), driver [`qitech_laser`](https://github.com/qitechgmbh/qitech_lib/blob/main/modbus/src/devices/qitech_laser/mod.rs) in qitech_lib |
+| Schema | [`laser_v1.yaml`](https://github.com/qitechgmbh/control/blob/master/qitech_control/schemas/laser_v1.yaml) |
+| Code | [`laser_v1.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/laser_v1.rs), driver [`qitech_laser`](https://github.com/qitechgmbh/qitech_lib/blob/main/modbus/src/devices/qitech_laser/mod.rs) in qitech_lib |
 
 ## Specifications
 
@@ -46,7 +46,7 @@ To remove a binding, open the dialog again, click **Unassign**, and restart the 
 
 ### Where the assignment is stored
 
-The backend writes the assignments to `$STATE_DIRECTORY/modbus_assignments.json` ([`assignments.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/modbus/assignments.rs)). On the QiTech NixOS image that's `/var/lib/qitech/modbus_assignments.json`. Without `STATE_DIRECTORY` (development), the backend falls back to `$XDG_STATE_HOME`, then `$HOME`, then the working directory.
+The backend writes the assignments to `$STATE_DIRECTORY/modbus_assignments.json` ([`assignments.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/modbus/assignments.rs)). On the QiTech NixOS image that's `/var/lib/qitech/modbus_assignments.json`. Without `STATE_DIRECTORY` (development), the backend falls back to `$XDG_STATE_HOME`, then `$HOME`, then the working directory.
 
 ```json
 [
@@ -64,7 +64,7 @@ The backend writes the assignments to `$STATE_DIRECTORY/modbus_assignments.json`
 
 ## What the software computes
 
-`LaserV1` ([`laser_v1.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/machines/laser_v1.rs)) does this every cycle:
+`LaserV1` ([`laser_v1.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/laser_v1.rs)) does this every cycle:
 
 1. **Polling.** It asks the laser for a new reading at most every 6 ms, and only once the previous request has been answered. Each request reads up to three input registers from address `0x0E`: diameter, X and Y, in µm. The values are converted to mm. A one-axis laser only returns the diameter, so X and Y stay empty.
 2. **Roundness** (two-axis only). `roundness = min(X, Y) / max(X, Y)`, a ratio from 0 to 1 (the Control tab shows it in %). It's 0 when both axes read 0, and empty when only one of them is 0 or an axis is missing. The Control tab shows the X, Y and roundness values only when the laser reports them.

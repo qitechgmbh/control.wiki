@@ -16,7 +16,7 @@ To hand logs to support without a terminal, use **Setup → Troubleshoot → Exp
 
 ## Log level and format
 
-The service sets two variables in [`nixos/modules/qitech.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/modules/qitech.nix):
+The service sets two variables in [`nixos/modules/qitech.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/modules/qitech.nix):
 
 | Variable | Value | Effect |
 |---|---|---|

@@ -21,7 +21,7 @@ The operator UI shows the product names below. The backend uses its own software
 | **Dryer V1**<br>Polymer dryer | `DryerV1`<br>`dryer_v1.yaml` | 1 / 16 | `dryerV1` | On branch | [Dryer](Dryer) | [Video](https://youtu.be/6hdmUUAdZp0?si=eKOW1WlgkqTpnfdS) |
 | **Mixer V1**<br>Dual-hopper masterbatch mixer | `MixerV1`<br>`mixer_v1.yaml` | 1 / 18 | `mixerV1` | On branch | [Mixer](Mixer) | – |
 
-- **Supported**: *Yes* means the backend registers the machine type in [`qitech_control/src/main.rs`](https://github.com/qitechgmbh/control/blob/jse-control-v2/qitech_control/src/main.rs) with its schema in [`qitech_control/schemas/`](https://github.com/qitechgmbh/control/tree/jse-control-v2/qitech_control/schemas). *Not yet* means there is no backend for it; a frontend slug means the UI still has its pages. *On branch* means it's implemented but not yet merged into `jse-control-v2` — Dryer V1 on `dryer-v2-pr`, Mixer V1 on `mixer-v2-pr`.
+- **Supported**: *Yes* means the backend registers the machine type in [`qitech_control/src/main.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/main.rs) with its schema in [`qitech_control/schemas/`](https://github.com/qitechgmbh/control/tree/master/qitech_control/schemas). *Not yet* means there is no backend for it; a frontend slug means the UI still has its pages. *On branch* means it's implemented but not yet merged into `master` — Dryer V1 on `dryer-v2-pr`, Mixer V1 on `mixer-v2-pr`.
 - **XL Winder V1** is a Winder V2 with XL mode switched on in the winder settings, which raises the traverse limit to 385 mm.
 - **Laser V1** is a Modbus RTU device: assign its serial port once on Setup → Modbus.
 - The **Winder V2 (EL7031-0030 spool)** variant drives the spool motor through an EL7031-0030 stepper terminal instead of the EL7041-0052 of the regular Winder V2.
@@ -38,7 +38,7 @@ These machines are not controlled by QiTech Control.
 
 ## Machine IDs
 
-Every machine type has a vendor ID and a machine ID. The backend reads them from the schema's `identification` block, EtherCAT machines store them in the terminal EEPROM when they are assigned (see [Identification](Identification)), and the frontend registry [`electron/src/machines/properties.ts`](https://github.com/qitechgmbh/control/blob/jse-control-v2/electron/src/machines/properties.ts) uses them to pick the UI.
+Every machine type has a vendor ID and a machine ID. The backend reads them from the schema's `identification` block, EtherCAT machines store them in the terminal EEPROM when they are assigned (see [Identification](Identification)), and the frontend registry [`electron/src/machines/properties.ts`](https://github.com/qitechgmbh/control/blob/master/electron/src/machines/properties.ts) uses them to pick the UI.
 
 ## Reserved machine IDs
 

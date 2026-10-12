@@ -13,17 +13,17 @@ Installing and updating a panel is on [Installation and updates](Installation-an
 
 | File | Role |
 |---|---|
-| [`flake.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/flake.nix) | Entry point. Inputs: `nixpkgs` (`nixos-26.05`) and `home-manager` (`release-26.05`). Outputs: packages `server`, `electron` and `iso-x86_64`, the dev shell, the overlay `qitechPackages`, the module `nixosModules.qitech`, and the system `nixosConfigurations.nixos`. |
-| [`nixos/os/configuration.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/os/configuration.nix) | The system: kernel and parameters, users, GNOME with autologin, NetworkManager, Caddy, firewall, installed packages, `QITECH_OS_*` variables. Enables `services.qitech`. |
-| [`nixos/os/bare-metal.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/os/bare-metal.nix) | Used by `nixosConfigurations.nixos`: systemd-boot on EFI, plus `configuration.nix` and `/etc/nixos/hardware-configuration.nix` (or the CI stand-in when that file is missing). |
-| [`nixos/os/iso.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/os/iso.nix) | The live/installer ISO: `configuration.nix` plus the NixOS installation-CD base, Calamares, and the **Install QiTech Control** desktop item that runs `nixos-setup.sh`. |
-| [`nixos/os/home.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/os/home.nix) | Home Manager config of the `qitech` user: app autostart, dock, wallpaper, on-screen keyboard, no screen lock or sleep. |
-| [`nixos/os/ci-hardware-configuration.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/os/ci-hardware-configuration.nix) | Placeholder hardware config so CI can evaluate the system. |
-| [`nixos/modules/qitech.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/modules/qitech.nix) | The `services.qitech` module: service user, udev rules, the `qitech-control-server` systemd unit. |
-| [`nixos/packages/server.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/packages/server.nix) | Builds the backend with `rustPlatform.buildRustPackage`; the binary is `bin/qitech_control`. |
-| [`nixos/packages/electron.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/packages/electron.nix) | Builds the frontend with `buildNpmPackage` (Node.js 24) and creates the `qitech-control-electron` launcher and desktop entry. |
-| [`nixos/gitInfo.nix`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/gitInfo.nix) | Reads the `GIT_*` environment variables at evaluation time (hence `--impure`) for the version variables and boot labels. |
-| [`nixos-install.sh`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos-install.sh), [`nixos/nixos-setup.sh`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/nixos-setup.sh), [`nixos/nixos-build-iso.sh`](https://github.com/qitechgmbh/control/blob/jse-control-v2/nixos/nixos-build-iso.sh) | Install or update from a clone, install from the ISO, build the ISO. All three export the `GIT_*` variables first. |
+| [`flake.nix`](https://github.com/qitechgmbh/control/blob/master/flake.nix) | Entry point. Inputs: `nixpkgs` (`nixos-26.05`) and `home-manager` (`release-26.05`). Outputs: packages `server`, `electron` and `iso-x86_64`, the dev shell, the overlay `qitechPackages`, the module `nixosModules.qitech`, and the system `nixosConfigurations.nixos`. |
+| [`nixos/os/configuration.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/os/configuration.nix) | The system: kernel and parameters, users, GNOME with autologin, NetworkManager, Caddy, firewall, installed packages, `QITECH_OS_*` variables. Enables `services.qitech`. |
+| [`nixos/os/bare-metal.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/os/bare-metal.nix) | Used by `nixosConfigurations.nixos`: systemd-boot on EFI, plus `configuration.nix` and `/etc/nixos/hardware-configuration.nix` (or the CI stand-in when that file is missing). |
+| [`nixos/os/iso.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/os/iso.nix) | The live/installer ISO: `configuration.nix` plus the NixOS installation-CD base, Calamares, and the **Install QiTech Control** desktop item that runs `nixos-setup.sh`. |
+| [`nixos/os/home.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/os/home.nix) | Home Manager config of the `qitech` user: app autostart, dock, wallpaper, on-screen keyboard, no screen lock or sleep. |
+| [`nixos/os/ci-hardware-configuration.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/os/ci-hardware-configuration.nix) | Placeholder hardware config so CI can evaluate the system. |
+| [`nixos/modules/qitech.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/modules/qitech.nix) | The `services.qitech` module: service user, udev rules, the `qitech-control-server` systemd unit. |
+| [`nixos/packages/server.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/packages/server.nix) | Builds the backend with `rustPlatform.buildRustPackage`; the binary is `bin/qitech_control`. |
+| [`nixos/packages/electron.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/packages/electron.nix) | Builds the frontend with `buildNpmPackage` (Node.js 24) and creates the `qitech-control-electron` launcher and desktop entry. |
+| [`nixos/gitInfo.nix`](https://github.com/qitechgmbh/control/blob/master/nixos/gitInfo.nix) | Reads the `GIT_*` environment variables at evaluation time (hence `--impure`) for the version variables and boot labels. |
+| [`nixos-install.sh`](https://github.com/qitechgmbh/control/blob/master/nixos-install.sh), [`nixos/nixos-setup.sh`](https://github.com/qitechgmbh/control/blob/master/nixos/nixos-setup.sh), [`nixos/nixos-build-iso.sh`](https://github.com/qitechgmbh/control/blob/master/nixos/nixos-build-iso.sh) | Install or update from a clone, install from the ISO, build the ISO. All three export the `GIT_*` variables first. |
 
 ## The qitech service
 
@@ -79,9 +79,9 @@ Inside the repository:
 | `./nixos/nixos-build-iso.sh` | `result/iso/*.iso` (runs `nix build -L --impure .#iso-x86_64`) |
 | `nixos-rebuild build --flake .#nixos --impure` | The complete system, without installing it |
 
-`server.nix` builds with 2 cargo jobs unless `CARGO_BUILD_JOBS` is set. On every push and pull request to `master` and `staging`, CI ([`nix.yml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/.github/workflows/nix.yml)) builds the server, the app and the complete system, checks formatting with `nix fmt -- --fail-on-change` and runs `nix flake check --impure`. [`iso.yml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/.github/workflows/iso.yml) builds the ISO on pushes to `master`, every Monday and on demand. Run `nix fmt` before you push.
+`server.nix` builds with 2 cargo jobs unless `CARGO_BUILD_JOBS` is set. On every push and pull request to `master` and `staging`, CI ([`nix.yml`](https://github.com/qitechgmbh/control/blob/master/.github/workflows/nix.yml)) builds the server, the app and the complete system, checks formatting with `nix fmt -- --fail-on-change` and runs `nix flake check --impure`. [`iso.yml`](https://github.com/qitechgmbh/control/blob/master/.github/workflows/iso.yml) builds the ISO on pushes to `master`, every Monday and on demand. Run `nix fmt` before you push.
 
-Rust: [`rust-toolchain.toml`](https://github.com/qitechgmbh/control/blob/jse-control-v2/rust-toolchain.toml) pins 1.90.0 for rustup users. Nix builds and the dev shell use the Rust compiler of the pinned nixpkgs instead.
+Rust: [`rust-toolchain.toml`](https://github.com/qitechgmbh/control/blob/master/rust-toolchain.toml) pins 1.90.0 for rustup users. Nix builds and the dev shell use the Rust compiler of the pinned nixpkgs instead.
 
 ## Version information
 
