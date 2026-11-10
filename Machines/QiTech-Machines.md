@@ -11,8 +11,8 @@ The operator UI shows the product names below. The backend uses its own software
 | **Winder V2 (EL7031-0030 spool)**<br>Winder with EL7031-0030 spool drive | `WinderV1_7031_Spool`<br>`winder_v1_7031_0030_spool.yaml` | 1 / 98 | `winder2_7031` | Yes | [Winder](Winder) · [Manual](Winder-Manual) | – |
 | **Extruder V2**<br>Single-screw extruder | `ExtruderV1`<br>`extruder_v1.yaml` | 1 / 4 | `extruder2` | Yes | [Extruder](Extruder) · [Manual](Extruder-Manual) · [Inverter](Mitsubishi-Inverter) | [Video](https://youtu.be/gchoG-yGczI?si=bEM4daf5eOVaU5_2) |
 | **Extruder V3**<br>Single-screw extruder | `ExtruderV2`<br>`extruder_v2.yaml` | 1 / 22 | `extruder3` | Yes | [Extruder](Extruder) · [Manual](Extruder-Manual) · [Inverter](Mitsubishi-Inverter) | [Video](https://youtu.be/ipHHuPzCvn4?si=iey24wbox8853kPh) |
-| **Aquapath V1**<br>Filament water cooling | `AquapathV1`<br>`aquapath_v1.yaml` | 1 / 9 | `aquapath1` | Yes | [Aquapath](Aquapath) | [Video](https://youtu.be/_T5z1J8bl_k?si=uOC1hIQ1EAP0cHIF) |
-| **Laser V1**<br>Diameter measuring laser | `LaserV1`<br>`laser_v1.yaml` | 1 / 6 | `laser1` | Yes | [Laser](Laser) | [Video](https://youtu.be/WDM34lj4afM?si=MZzUKkHCrzH4P0aA) |
+| **Aquapath V1**<br>Filament water cooling | `AquapathV1`<br>`aquapath_v1.yaml` | 1 / 9 | `aquapath1` | Yes | [Aquapath](Aquapath) · [Manual](Aquapath-Manual) | [Video](https://youtu.be/_T5z1J8bl_k?si=uOC1hIQ1EAP0cHIF) |
+| **Laser V1**<br>Diameter measuring laser | `LaserV1`<br>`laser_v1.yaml` | 1 / 6 | `laser1` | Yes | [Laser](Laser) · [Manual](Laser-Manual) | [Video](https://youtu.be/WDM34lj4afM?si=MZzUKkHCrzH4P0aA) |
 | **Rewinder V1**<br>Rewinds spools | – | 1 / 3 | `rewinder` | Not yet | – | – |
 | **Buffer V1**<br>Filament buffering system | – | 1 / 8 | `buffer1` | Not yet | – | [Video](https://youtu.be/VR5mEdZDPA0?si=eip7dQXU4zaXK7Ev) |
 | **WAGO Power V1**<br>WAGO power distribution | – | 1 / 10 | `wago_power1` | Not yet | – | – |

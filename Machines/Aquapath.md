@@ -5,6 +5,7 @@ The Aquapath V1 keeps two independent water reservoirs (left and right) at a tar
 | Machine ID | 9 |
 | Schema | [`aquapath_v1.yaml`](https://github.com/qitechgmbh/control/blob/master/qitech_control/schemas/aquapath_v1.yaml) |
 | Code | [`aquapath/`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/machines/aquapath) |
+| Operating instructions | [Aquapath-Manual](Aquapath-Manual) |
 
 In the tables below, `<side>` stands for `left` or `right`: every reservoir setting exists once per side.
 

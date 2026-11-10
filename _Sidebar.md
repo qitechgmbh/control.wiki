@@ -17,8 +17,8 @@
 - [All Machines](QiTech-Machines)
 - [Winder](Winder) · [Manual](Winder-Manual)
 - [Extruder](Extruder) · [Manual](Extruder-Manual) · [Inverter](Mitsubishi-Inverter)
-- [Aquapath](Aquapath)
-- [Laser](Laser)
+- [Aquapath](Aquapath) · [Manual](Aquapath-Manual)
+- [Laser](Laser) · [Manual](Laser-Manual)
 - [Dryer](Dryer)
 - [Mixer](Mixer)
 

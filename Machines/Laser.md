@@ -5,6 +5,7 @@ The Laser is QiTech's laser diameter gauge, available with one or two measuring 
 | Machine ID | 6 |
 | Schema | [`laser_v1.yaml`](https://github.com/qitechgmbh/control/blob/master/qitech_control/schemas/laser_v1.yaml) |
 | Code | [`laser_v1.rs`](https://github.com/qitechgmbh/control/blob/master/qitech_control/src/machines/laser_v1.rs), driver [`qitech_laser`](https://github.com/qitechgmbh/qitech_lib/blob/main/modbus/src/devices/qitech_laser/mod.rs) in qitech_lib |
+| Operating instructions | [Laser-Manual](Laser-Manual) |
 
 ## Specifications
 
