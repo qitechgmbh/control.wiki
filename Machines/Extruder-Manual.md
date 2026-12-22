@@ -3,7 +3,7 @@ Official operating instructions for the QiTech Extruder according to the Machine
 | Language | Version | Date | Pages | Download |
 | --- | --- | --- | --- | --- |
 | English | V 1.0 | 08.09.2026 | 51 | [Operating instructions (PDF)](https://raw.githubusercontent.com/wiki/qitechgmbh/control/Machines/manuals/extruder/QiTech_Extruder_Operating_Instructions_EN.pdf) |
-| Deutsch | V 1.0 | 08.09.2026 | 53 | [Betriebsanleitung (PDF)](https://raw.githubusercontent.com/wiki/qitechgmbh/control/Machines/manuals/extruder/QiTech_Extruder_Betriebsanleitung_DE.pdf) |
+| Deutsch | V 1.0 | 08.09.2026 | 54 | [Betriebsanleitung (PDF)](https://raw.githubusercontent.com/wiki/qitechgmbh/control/Machines/manuals/extruder/QiTech_Extruder_Betriebsanleitung_DE.pdf) |
 
 Keep a copy of these operating instructions at the machine. Everyone who operates, maintains or repairs the machine must read them, in particular the safety chapter, before commissioning.
 

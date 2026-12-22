@@ -40,7 +40,7 @@ flowchart TB
 - `MitsubishiCS80` is not the inverter or a hardware driver. It's the software side of the inverter protocol, in the extruder's code: it turns start, stop and a frequency in Hz into Modbus register requests, queues them by priority, and keeps the last status it read back. The only hardware driver in the chain is the EL6021 driver, which moves the bytes into the terminal's process data.
 - The Modbus RTU framing is QiTech Control's own ([modbus/](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/modbus)). It runs synchronously inside the extruder's `act` loop and exchanges bytes through the EL6021's process data. The async Modbus client in qitech_lib (used for host serial ports) is not involved.
 - When the machine is built, the software writes the EL6021's CoE configuration: RS-485 half duplex, 19200 baud, 8E1, RTS on, transfer-rate optimisation on, standard 22-byte process data.
-- As soon as the serial link is up, the software sends an inverter reset. After that, every `act` cycle queues a status read and a motor-status read; start, stop and frequency writes are queued when the screw controller asks for them.
+- As soon as the serial link is up, the software sends an inverter reset. After that, every `act` cycle queues a status read and a motor-status read; start, stop and frequency writes are queued when the screw controller asks for them. The thermal load and `Pr. 9` are read once per second, the fault code only while a fault is active.
 
 ## Serial settings
 
@@ -64,7 +64,10 @@ Register numbers follow Mitsubishi's numbering; the address in the Modbus frame 
 | 40009 | `0x0008` | write | Run command: `1` = stop, `2` = forward rotation (STF), `4` = reverse rotation (STR) |
 | 40009 | `0x0008` | read | Inverter status bits, polled every cycle |
 | 40014 | `0x000D` | write | Running frequency (RAM), in 0.01 Hz |
-| 40201–40203 | `0x00C8`–`0x00CA` | read | Output frequency (0.01 Hz), output current (0.01 A), output voltage (read as 0.01 V) |
+| 40201–40203 | `0x00C8`–`0x00CA` | read | Output frequency (0.01 Hz), output current (0.01 A), output voltage (0.1 V) |
+| 40261–40262 | `0x0104`–`0x0105` | read | Thermal load of the motor and of the inverter, in % of the trip level |
+| 40501 | `0x01F4` | read | Code of the latest fault |
+| 41009 | `0x03F0` | read | `Pr. 9`, the current the motor overload protection is set to (0.01 A) |
 
 **Direction:** the gearbox inverts the rotation. A screw direction of `forward` sends *reverse rotation* (STR) to the inverter, `reverse` sends *forward rotation* (STF). The inverter must therefore allow both directions (`Pr. 78` = 0).
 
@@ -76,20 +79,21 @@ Register numbers follow Mitsubishi's numbering; the address in the Modbus frame 
 | b1 | `inverter.forward_running` | Forward rotation |
 | b2 | `inverter.reverse_running` | Reverse rotation |
 | b3 | `inverter.up_to_frequency` | SU: output has reached the set frequency |
-| b4 | `inverter.overload_warning` | OL: overload warning |
+| b4 | `inverter.overload_warning` | OL: stall prevention is active, the inverter slows the motor down to limit the current |
 | b5 | `inverter.no_function` | Not assigned |
 | b6 | `inverter.output_frequency_detection` | FU: output frequency detection |
 | b7 | `inverter.abc_fault` | ABC: fault output |
 | b15 | `inverter.fault_occurence` | A fault has occurred |
 
-The motor readings end up in the measurements `motor.frequency`, `motor.current`, `motor.voltage`, `motor.power` (voltage × current) and `motor.rpm` (screw speed derived from the output frequency, the motor poles and the gearbox).
+The motor readings end up in the measurements `motor.frequency`, `motor.current`, `motor.voltage`, `motor.power` (voltage × current) and `motor.rpm` (screw speed derived from the output frequency, the motor poles and the gearbox). The overload values are described under [Overload protection](#overload-protection).
 
 ### Request scheduling
 
 - Each request type has one slot. Queuing a request that is already waiting replaces its data (for example the newest frequency), so nothing piles up.
 - The waiting request with the highest priority is sent next. Every time a request is passed over, its priority goes up by one, so low-priority reads still get through.
-- Priorities, highest first: stop and reset; start and frequency write; motor-status read; status read.
-- Between frames the software waits the transmission time of the last frame, a 3.5-character silent time (computed from the EL6021's baud rate and data frame) and the inverter's processing time: 12 ms for commands and monitoring, 900 ms after a reset.
+- Priorities, highest first: stop and reset; start and frequency write; motor-status read; status, fault code, thermal load and `Pr. 9` reads.
+- Between frames the software waits the transmission time of the last frame, a 3.5-character silent time (computed from the EL6021's baud rate and data frame) and the inverter's processing time: 12 ms for commands and monitoring, 30 ms for reading a parameter (`Pr. 9`), 900 ms after a reset.
+- If the inverter rejects a request with a Modbus exception, the software drops that request and carries on.
 
 ## Wiring
 
@@ -142,10 +146,53 @@ Parameters are set on the inverter's operation panel (`MODE` to reach parameter 
 | `Pr. 1` | Maximum frequency | 50 Hz | 50 Hz |
 | `Pr. 2` | Minimum frequency | 0 Hz | 0 Hz |
 | `Pr. 3` | Base frequency | 50 Hz | 50 Hz |
-| `Pr. 9` | Electronic thermal O/L relay | 3.30 A | 4.40 A |
+| `Pr. 9` | Electronic thermal O/L relay (rated motor current, see [Overload protection](#overload-protection)) | 3.30 A | 4.40 A |
 | `Pr. 19` | Base frequency voltage | 400 V | 380 V |
 
 The software limits the frequency it commands in pressure regulation to 0–60 Hz; the inverter additionally caps the output at `Pr. 1`.
+
+### PWM frequency (`Pr. 72`)
+
+`Pr. 72` sets how fast the inverter switches its output, in kHz. The factory setting is 2.
+
+| Value | Motor noise | Inverter |
+|---|---|---|
+| Low (2) | Audible, high-pitched whine | Stays cooler |
+| High (8) | Quieter | Heats up more, so its own overload protection (`E.THT`) trips earlier; more electrical interference and leakage current |
+
+Set it to 8 if the whine is a problem. It is a noise setting and doesn't help against motor overload trips (`E.THM`), which depend on the current and `Pr. 9`. Only a qualified electrician may change it, with the motor stopped.
+
+## Overload protection
+
+The inverter protects the motor and itself separately. Both add up heat over time, so a moderate overload trips after a while and a high one quickly.
+
+| Trip | Fault code | Protects | Limit |
+|---|---|---|---|
+| `E.THM` | H31 | Motor | `Pr. 9`: 3.30 A (Extruder V2), 4.40 A (Extruder V3) |
+| `E.THT` | H30 | Inverter | Rated 5.0 A (4.3 A at 50 °C ambient); 150 % for 60 s, 200 % for 0.5 s |
+
+At low speed the motor cools itself less, so `E.THM` trips below `Pr. 9`. Read off the curve in the inverter manual, the limit is about 105 % of `Pr. 9` from 30 Hz and about 86 % at 10 Hz.
+
+### What the UI shows
+
+| Where | What | Source |
+|---|---|---|
+| **Motor Current** graph | Red dashed line at `Pr. 9`. No line if `Pr. 9` is 0 or hasn't been read. | `inverter.motor_current_limit` |
+| Status badge, warning | Motor or inverter is at 85 % of its trip level or more | `inverter.motor_thermal_warning`, `inverter.inverter_thermal_warning` |
+| Status badge, warning | Stall prevention is active (150 % of the rated current by default, `Pr. 22`). A slow overload can trip without it. | `inverter.overload_warning` |
+| Status badge, error | Cause of the trip with its fault code. Faults take priority over warnings. | `inverter.fault_code` |
+
+The thermal loads are recorded as the measurements `motor.thermal_load` and `motor.inverter_thermal_load`. The message for each fault code is in [inverterFault.ts](https://github.com/qitechgmbh/control/blob/master/electron/src/machines/extruder/inverterFault.ts).
+
+### After an overload trip
+
+1. Find the cause:
+   - **Melt too viscous:** the temperature is too low or the extruder wasn't preheated long enough. Raise the temperature or preheat longer.
+   - **Screw blocked or hard to turn:** check it for blockage and foreign objects.
+   - **Permanently high load, especially at low speed:** reduce the load and keep the motor current below the dashed line.
+2. Let the motor cool down. A reset also clears the heat the inverter has added up, so resetting repeatedly without cooling down can overheat the motor.
+3. Press **Reset Inverter** in the extruder's **Config** page and start Extrude again.
+4. If the motor still doesn't start, restart the machine completely.
 
 ## Motor doesn't start
 
@@ -153,7 +200,7 @@ Work through these in order:
 
 1. **Machine mode:** the motor only runs in **Extrude** mode. If the nozzle pressure reaches the pressure limit (default 100 bar, when enabled), the software stops the motor and drops back to **Heat**.
 2. **Speed target:** in rpm regulation the inverter gets a new frequency only when the target rpm or the regulation mode changes. Re-enter the target rpm if the motor stays still.
-3. **Inverter fault:** if the inverter display shows an error, or `inverter.fault_occurence` / `inverter.abc_fault` is set, press **Reset Inverter** in the extruder settings (or `STOP/RESET` on the inverter).
+3. **Inverter fault:** if the status badge or the inverter display shows an error, fix the cause, then press **Reset Inverter** in the extruder's **Config** page (or `STOP/RESET` on the inverter). For H30 and H31 see [After an overload trip](#after-an-overload-trip).
 4. **Serial settings:** the most common cause is wrong communication parameters on the inverter. Check `Pr. 117`, `Pr. 118`, `Pr. 119`, `Pr. 120`, `Pr. 549` and `Pr. 340` against the table above.
 5. **Network mode:** the `PU` and `EXT` LEDs must blink (network operation mode). Otherwise check `Pr. 79` and `Pr. 340`.
 6. **Direction:** `Pr. 78` must be 0; with reverse rotation blocked, the screw cannot turn forward.

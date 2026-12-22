@@ -37,6 +37,7 @@ A machine that reports an unrecoverable error is removed until the backend resta
 
 - **Extrude is refused:** a heated zone is below the minimum extrusion temperature (default 150 °C, settings page). The refusal names the cold zones. A zone showing 0 °C usually has an unplugged thermocouple. Details: [Extruder](Extruder#screw-speed-and-pressure).
 - **Extrude mode is on but the screw doesn't turn:** usually the inverter's serial settings (baud rate, parity, station number) don't match. The required parameters are on [Mitsubishi inverter](Mitsubishi-Inverter).
+- **The motor switches off while running (fault code H31 or H30):** the motor or the inverter was overloaded. Fix the cause and let the motor cool down before pressing **Reset Inverter**. Steps: [Mitsubishi inverter](Mitsubishi-Inverter#after-an-overload-trip).
 
 ## Laser shows no values
 

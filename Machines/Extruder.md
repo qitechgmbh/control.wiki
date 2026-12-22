@@ -178,7 +178,7 @@ The algorithm is a config property on both variants and can be changed at runtim
 
 ### Inverter communication
 
-The screw controller talks to the Mitsubishi FR-CS80 over Modbus RTU (slave 1, 19200 baud, 8E1) through the EL6021, using QiTech Control's own RTU framing in [`modbus/`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/modbus). Every cycle it polls the inverter status and the output frequency, current and voltage; start, stop, frequency and reset are sent by priority. Registers, required inverter parameters and wiring: [Mitsubishi-Inverter](Mitsubishi-Inverter).
+The screw controller talks to the Mitsubishi FR-CS80 over Modbus RTU (slave 1, 19200 baud, 8E1) through the EL6021, using QiTech Control's own RTU framing in [`modbus/`](https://github.com/qitechgmbh/control/tree/master/qitech_control/src/modbus). Every cycle it polls the inverter status and the output frequency, current and voltage, and once per second how close the motor and the inverter are to an overload trip; start, stop, frequency and reset are sent by priority. Registers, required inverter parameters, overload protection and wiring: [Mitsubishi-Inverter](Mitsubishi-Inverter).
 
 ### Power and energy
 
